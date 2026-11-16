@@ -129,6 +129,9 @@
   font: 12px ui-monospace,monospace;
   color: var(--accent);
 }
+:root[data-theme='light'] .architecture-controls button.selected>span {
+  color: var(--ink);
+}
 .architecture-controls button>strong {
   font-size: 22px;
   letter-spacing: -.035em;

@@ -6,7 +6,7 @@ import { Intro } from '../components/layout/Intro';
 import { NotFound } from '../components/ui/NotFound';
 import { RouteErrorBoundary } from '../components/ui/RouteErrorBoundary';
 import HomePage from '../features/home/HomePage';
-import { ui, profile } from '../content';
+import { ui, profile, projects, jobs, notes, isProjectId, isJobId, isNoteId } from '../content';
 import type { HomeSection } from '../content';
 import { focusSection, getPreference, getRoute, savePreference } from './navigation';
 import { useHashRoute } from './useHashRoute';
@@ -74,9 +74,16 @@ export default function App() {
   }, [route, intro, scrollToSection]);
 
   useEffect(() => {
-    const kind = route.startsWith('/notes') ? 'Engineering Notes' : route.startsWith('/projects/') ? 'Case Study' : route.startsWith('/experience/') ? 'Experience' : 'Portfolio';
-    document.title = `${kind} | ${profile.name}`;
-  }, [route]);
+    const segments = route.split('/').filter(Boolean);
+    const [section, id] = segments;
+    let title = route === '/' ? 'Portfolio' : route === '/notes' ? ui[lang].notes.title : '404';
+    if (segments.length === 2) {
+      if (section === 'projects' && isProjectId(id)) title = projects[id][lang].title;
+      else if (section === 'experience' && isJobId(id)) title = `${ui[lang].nav.experience} · ${jobs[id].company} · ${jobs[id][lang].role}`;
+      else if (section === 'notes' && isNoteId(id)) title = notes[id][lang].title;
+    }
+    document.title = `${title} | ${profile.name}`;
+  }, [route, lang]);
 
   const segments = route.split('/').filter(Boolean);
   let page;
