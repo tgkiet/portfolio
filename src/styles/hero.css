@@ -1,0 +1,100 @@
+.hero {
+  padding-top: clamp(70px,7vw,105px);
+  padding-bottom: clamp(82px,9vw,116px);
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  gap: 0;
+}
+.hero-copy {
+  padding-right: clamp(22px,5vw,65px);
+  min-width: 0;
+}
+.hero-copy h1 {
+  font-size: clamp(46px,5.65vw,75px);
+  letter-spacing: -.075em;
+  font-weight: 610;
+  line-height: 1.06;
+  max-width: 640px;
+  margin: 24px 0 24px;
+}
+.hero-copy h1 em {
+  color: var(--accent);
+  letter-spacing: -.075em;
+}
+.hero-copy>p {
+  font-size: clamp(14px,1.25vw,16px);
+  line-height: 1.86;
+  color: var(--muted);
+  max-width: 450px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 19px;
+  margin-top: 29px;
+}
+.button-main {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent);
+  padding: 12px 18px;
+  border-radius: 3px;
+  min-height: 45px;
+  font-size: 13px;
+  font-weight: 720;
+  transition: transform .22s,box-shadow .22s;
+}
+.button-main:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 color-mix(in srgb,var(--accent) 20%,transparent);
+}
+.button-main svg {
+  transition: transform .22s;
+}
+.button-main:hover svg {
+  transform: translate(3px,-3px);
+}
+.button-text {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  background: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 0 2px;
+  font-size: 13px;
+}
+.button-text:hover {
+  border-color: var(--accent);
+}
+.hero-details {
+  border-top: 1px solid var(--line);
+  margin-top: 37px;
+  padding-top: 17px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--muted);
+  font: 10px/1.6 ui-monospace,monospace;
+  letter-spacing: .045em;
+}
+.presence-dot {
+  height: 7px;
+  width: 7px;
+  background: var(--lime);
+  border-radius: 50%;
+}
+.hero-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--line);
+}

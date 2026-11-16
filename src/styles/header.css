@@ -1,0 +1,124 @@
+.site-header {
+  position: relative;
+  z-index: 30;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.logo {
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-weight: 850;
+  letter-spacing: -.09em;
+  font-size: 26px;
+  min-height: 44px;
+  padding: 0;
+}
+.logo span {
+  color: var(--accent);
+}
+.main-navigation {
+  display: flex;
+  gap: clamp(14px,2.2vw,31px);
+  align-items: center;
+  margin-left: auto;
+}
+.main-navigation a,.main-navigation button {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  border: 0;
+  background: none;
+  min-height: 44px;
+  padding: 0 1px;
+  position: relative;
+  white-space: nowrap;
+}
+.main-navigation a:hover,.main-navigation button:hover,.main-navigation a:focus-visible,.main-navigation button:focus-visible {
+  color: var(--ink);
+}
+.main-navigation a:after,.main-navigation button:after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  left: 0;
+  bottom: 4px;
+  right: 100%;
+  background: var(--accent);
+  transition: right .22s;
+}
+.main-navigation a:hover:after,.main-navigation button:hover:after {
+  right: 0;
+}
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.square-tool {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 9px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  border-radius: 3px;
+  transition: background .2s,border-color .2s;
+}
+.square-tool:hover {
+  background: var(--panel);
+  border-color: var(--muted);
+}
+.square-tool.language {
+  font-family: ui-monospace,monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+.resume-tool {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 43px;
+  padding: 0 11px;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.resume-tool:hover {
+  border-color: var(--accent);
+}
+.nav-toggle {
+  display: none;
+}
+.mobile-navigation[hidden] {
+  display: none !important;
+}
+.mobile-navigation {
+  padding: 12px 22px 24px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+}
+.mobile-navigation button,.mobile-navigation a {
+  min-height: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 9px 3px;
+  background: none;
+  color: var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  text-align: left;
+}

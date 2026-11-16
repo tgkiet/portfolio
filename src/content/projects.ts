@@ -1,0 +1,34 @@
+export const projects = {
+  weather: {    
+kind: 'personal', period: 'March 2026 to June 2026', stack: ['Python', 'Apache Airflow', 'PostgreSQL', 'dbt', 'Superset', 'Telegram', 'Docker'],
+    en: {      
+title: 'Vietnam Weather & Air Quality Platform', intro: 'An hourly data platform for 52 configured locations in Hanoi and Ho Chi Minh City. Weather and air quality forecasts become queryable datasets, dashboards and Telegram briefings.', problem: 'Weather and air quality APIs return complex, time indexed forecasts. To make that data useful, a pipeline must preserve place, time and provenance, make failures visible and provide understandable results.',
+      stages: [['Source', 'Open Meteo weather and air quality forecasts for 30 query locations in Hanoi and 22 in Ho Chi Minh City; an archive API supports historical backfills.'], ['Bronze', 'Store API responses as JSONB and preserve historical records in PostgreSQL. Use unique constraints and upserts so repeated ingestions do not silently create duplicates.'], ['Silver', 'dbt incremental models flatten and deduplicate weather and PM2.5 forecasts. Data is aligned by explicit time keys rather than position in API arrays.'], ['Gold', 'Join prepared weather and air quality into an hourly conditions mart with derived alert flags and a local display time for Superset.']],
+      quality: ['32 dbt tests cover not null constraints, accepted values and source uniqueness.', 'Airflow organizes hourly updates. Backfill history requires a deliberate model refresh before historical records appear in downstream marts.', 'Monitor freshness and coverage separately. Structural tests alone do not prove data is recent or available for every location.'],
+      serving: ['Superset supports trend exploration and comparison between locations.', 'The Telegram bot supports on demand lookups, periodic briefings and configured alerts.', 'Weather and air quality alert thresholds are project configured, not official medical guidance.'],
+      limitations: 'The 52 locations are query coordinates, not 52 independent monitoring stations. PM2.5 is a model forecast based on CAMS Global, and nearby coordinates may share a grid cell. Historical coverage depends on actual backfill runs. The CV reports a 1.8 million record mart; that figure is not a live metric.', stats: [['52', 'Query locations'], ['32', 'dbt tests'], ['Hourly', 'Scheduled ingestion']], repoLabel: 'View GitHub repository'    
+},
+    vi: {      
+title: 'Nền tảng Thời tiết và Chất lượng không khí Việt Nam', intro: 'Nền tảng dữ liệu theo giờ cho 52 điểm tra cứu tại Hà Nội và TP. Hồ Chí Minh. Dữ liệu dự báo được tổ chức thành mô hình phân tích, dashboard và bản tin Telegram.', problem: 'API thời tiết và chất lượng không khí trả về dữ liệu dự báo theo giờ với nhiều địa điểm. Pipeline cần giữ đúng thời gian, tọa độ, nguồn dữ liệu và trạng thái xử lý để kết quả có thể sử dụng.',
+      stages: [['Nguồn dữ liệu', 'Open Meteo cung cấp dự báo thời tiết và chất lượng không khí cho 30 điểm tại Hà Nội và 22 điểm tại TP. Hồ Chí Minh. Archive API hỗ trợ backfill lịch sử.'], ['Bronze', 'Lưu phản hồi API dưới dạng JSONB và dữ liệu lịch sử trong PostgreSQL. Unique constraint và upsert hạn chế tạo bản ghi trùng khi chạy lại.'], ['Silver', 'Các mô hình dbt incremental làm phẳng và loại trùng dữ liệu dự báo. Dữ liệu thời tiết và PM2.5 được ghép theo khóa thời gian tường minh.'], ['Gold', 'Kết hợp dữ liệu thời tiết và chất lượng không khí thành mart theo giờ, có các cờ cảnh báo và thời gian hiển thị địa phương cho Superset.']],
+      quality: ['32 dbt tests kiểm tra trường bắt buộc, giá trị cho phép và tính duy nhất tại nguồn.', 'Airflow điều phối cập nhật theo giờ. Sau khi backfill, cần refresh mô hình có chủ đích để dữ liệu lịch sử xuất hiện ở mart.', 'Độ mới và độ phủ dữ liệu cần được kiểm tra riêng vì dữ liệu đúng cấu trúc vẫn có thể đã cũ.'],
+      serving: ['Superset hỗ trợ xem xu hướng và so sánh các địa điểm.', 'Telegram bot hỗ trợ tra cứu theo yêu cầu, bản tin theo lịch và cảnh báo cấu hình.', 'Ngưỡng cảnh báo trong dự án là quy tắc cấu hình, không phải hướng dẫn y khoa chính thức.'],
+      limitations: '52 địa điểm là tọa độ tra cứu, không phải 52 trạm quan trắc độc lập. PM2.5 là dự báo mô hình dựa trên CAMS Global; các tọa độ gần nhau có thể cùng ô lưới. Độ phủ lịch sử phụ thuộc lần backfill thực tế. CV ghi mart có 1,8 triệu bản ghi; đây không phải số liệu thời gian thực.', stats: [['52', 'Điểm tra cứu'], ['32', 'dbt tests'], ['Theo giờ', 'Lịch cập nhật']], repoLabel: 'Xem repository GitHub'    
+}
+  },
+  tiki: {    
+kind: 'internship', period: 'September 2025 to March 2026', stack: ['Python', 'Selenium', 'Apache Kafka', 'MongoDB', 'MinIO'],
+    en: {      
+title: 'Tiki Catalog Streaming Pipeline', intro: 'Internship work at SGOD on a catalog collection pipeline. Selenium discovers product URLs, Kafka carries jobs, and consumers prepare metadata and images for storage.', problem: 'Browser automation is not predictable in duration. A slow Selenium task can outlast Kafka polling expectations, trigger a rebalance and make offset commits fail.',
+      steps: [['Discover', 'Discover product URLs by category with Python and Selenium.'], ['Queue', 'Publish URLs to Apache Kafka and process them with consumer workers.'], ['Persist', 'Keep product metadata in MongoDB and downloaded images in MinIO.']],
+      decisions: [['Observed', 'A long running Selenium task can cause the consumer group to rebalance while a job is still in flight.'], ['Response', 'Manual offset commits after successful work, URL deduplication and MongoDB upserts make replay and retries safer.']],
+      limitations: 'This describes engineering work during an SGOD internship. It is not a claim of commercial deployment, guaranteed exactly once processing or measured throughput. The diary is summarized, not published verbatim.'    
+},
+    vi: {      
+title: 'Pipeline Streaming danh mục sản phẩm Tiki', intro: 'Công việc thực tập tại SGOD với pipeline thu thập dữ liệu sản phẩm. Selenium tìm URL, Kafka truyền tác vụ và consumer chuẩn bị metadata, hình ảnh để lưu trữ.', problem: 'Tác vụ trình duyệt có thời gian xử lý khó đoán. Selenium chạy lâu có thể vượt khoảng poll của Kafka, dẫn đến rebalance và commit offset thất bại.',
+      steps: [['Thu thập', 'Tìm URL sản phẩm theo danh mục bằng Python và Selenium.'], ['Truyền tác vụ', 'Gửi URL qua Apache Kafka và xử lý bằng consumer.'], ['Lưu trữ', 'Lưu metadata vào MongoDB và ảnh đã tải về vào MinIO.']],
+      decisions: [['Vấn đề', 'Một tác vụ Selenium kéo dài có thể làm consumer group rebalance khi công việc vẫn đang chạy.'], ['Giải pháp', 'Manual offset commit sau khi xử lý thành công, loại trùng URL và MongoDB upsert giúp xử lý lại an toàn hơn.']],
+      limitations: 'Đây là công việc trong kỳ thực tập SGOD, không phải tuyên bố về sản phẩm thương mại, exactly once tuyệt đối hay throughput đã đo. Nhật ký chỉ được tóm lược.'    
+}  
+}
+};

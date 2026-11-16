@@ -1,0 +1,49 @@
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.intro-inner {
+  width: 100%;
+}
+.intro-inner h1 {
+  font-size: clamp(33px,5.6vw,72px);
+  max-width: 940px;
+  letter-spacing: -.064em;
+  line-height: 1.44;
+  font-weight: 550;
+  margin: 35px 0;
+  min-height: 270px;
+  white-space: pre-line;
+}
+.typing-caret {
+  display: inline-block;
+  background: var(--accent);
+  width: 2px;
+  height: .85em;
+  vertical-align: middle;
+  animation: caretBlink .78s steps(1) infinite;
+}
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
+}
+.intro-inner button {
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  padding: 11px 16px;
+  min-height: 46px;
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+}
+.intro-inner button:hover {
+  border-color: var(--accent);
+}

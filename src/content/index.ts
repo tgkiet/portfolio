@@ -1,0 +1,20 @@
+export { profile } from './profile';
+export { ui } from './ui';
+export { toolGroups } from './toolkit';
+export { research } from './research';
+export { projects } from './projects';
+export { jobs } from './experience';
+export { notes } from './notes';
+export type { Language, Theme, HomeSection, ScrollToSection } from './types';
+
+import { ui } from './ui';
+import { projects } from './projects';
+import { jobs } from './experience';
+import { notes } from './notes';
+export type Copy = (typeof ui)['en'] | (typeof ui)['vi'];
+export type ProjectId = keyof typeof projects;
+export type JobId = keyof typeof jobs;
+export type NoteId = keyof typeof notes;
+export const isProjectId = (id: string): id is ProjectId => Object.hasOwn(projects, id);
+export const isJobId = (id: string): id is JobId => Object.hasOwn(jobs, id);
+export const isNoteId = (id: string): id is NoteId => Object.hasOwn(notes, id);
