@@ -1,5 +1,7 @@
 # Independent post-package audit and migration verification
 
+For current production build and browser results, see [v8.1 verification](V8_1_POLISH.md). This document records the original archived-source audit.
+
 Date: 2026-11-16. Scope: source originally distributed as `Tran_Gia_Kiet_Portfolio_v8_Production_Source.zip`. This audit does not claim a successful Vite production build.
 
 ## Verified directly against the archived source

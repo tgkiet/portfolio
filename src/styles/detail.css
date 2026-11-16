@@ -37,19 +37,6 @@
 .case-visual .work-art {
   min-height: 400px;
 }
-.case-visual .forecast-ui,.case-visual .catalog-ui {
-  max-width: 700px;
-}
-.case-visual .telegram-ui {
-  right: 10%;
-  bottom: 13%;
-  transform: rotate(6deg) scale(1.1);
-}
-.case-visual .stream-ui {
-  right: 10%;
-  bottom: 13%;
-  transform: rotate(-4deg) scale(1.1);
-}
 .case-stats {
   display: grid;
   grid-template-columns: repeat(3,1fr);
@@ -123,12 +110,12 @@
   display: flex;
   flex-direction: column;
   text-align: left;
-  gap: 15px;
+  gap: 12px;
   border: 1px solid var(--line);
   color: var(--ink);
   background: var(--panel);
   padding: 20px 18px;
-  min-height: 168px;
+  min-height: 132px;
   transition: transform .22s,background .22s,border-color .22s;
 }
 .architecture-controls button:hover {
@@ -426,3 +413,34 @@
   color: var(--muted);
   line-height: 1.9;
 }
+
+.case-contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  border-block: 1px solid var(--line);
+  padding-block: 8px;
+  margin-bottom: 28px;
+}
+.case-contents button {
+  min-height: 44px;
+  border: 0;
+  padding: 8px 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: left;
+}
+.case-contents button:hover { color: var(--accent); }
+.architecture-explanation { min-height: 136px; }
+.case-reading { min-width: 0; }
+.case-reading>p,.case-point p,.decisions-grid p { max-width: 66ch; }
+.decisions-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); }
+.decisions-grid h3 { font-size: 20px; line-height: 1.3; letter-spacing: -.035em; margin: 0 0 12px; font-weight: 600; }
+.case-limits:focus-visible,h2:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+
+.role-art,.case-limits,.architecture-explanation,.tiki-stages>div,.decisions-grid>div {
+  border-radius: var(--radius-panel);
+}
+.note-article p,.note-card p { max-width: 66ch; }
+.note-card:focus-visible>svg { transform: translate(4px,-4px); }

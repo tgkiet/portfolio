@@ -1,5 +1,7 @@
 # QA and remaining verification
 
+**v8.1 update:** The production build and real Chrome verification now pass. See [the latest refinement checks](V8_1_REFINEMENT.md) and [the initial v8.1 report](V8_1_POLISH.md). The packaging-era results and limitations below are retained as historical context.
+
 This report distinguishes checks actually run during v8 packaging from checks that require dependencies or user-machine access.
 
 ## Completed in the packaging environment

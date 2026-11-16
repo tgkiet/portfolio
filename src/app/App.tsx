@@ -8,9 +8,10 @@ import { RouteErrorBoundary } from '../components/ui/RouteErrorBoundary';
 import HomePage from '../features/home/HomePage';
 import { ui, profile } from '../content';
 import type { HomeSection } from '../content';
-import { getPreference, getRoute, savePreference } from './navigation';
+import { focusSection, getPreference, getRoute, savePreference } from './navigation';
 import { useHashRoute } from './useHashRoute';
 import { usePreferences } from './usePreferences';
+import { RouteFocus } from './RouteFocus';
 
 // Split secondary pages into separate JS chunks. Home stays immediately available.
 const ProjectPage = lazy(() => import('../features/projects/ProjectPage'));
@@ -24,27 +25,53 @@ export default function App() {
   const copy = ui[lang];
   const reduce = useReducedMotion();
   const pendingSection = useRef<HomeSection | null>(null);
-  const [intro, setIntro] = useState(() => getRoute() === '/' && getPreference('portfolio-intro', '', true) !== 'seen');
-  const finishIntro = useCallback(() => { setIntro(false); savePreference('portfolio-intro', 'seen', true); }, []);
+  const firstPage = useRef(true);
+  const introSeen = useRef(getPreference('portfolio-intro', '', true) === 'seen');
+  const [intro, setIntro] = useState(() => getRoute() === '/' && !introSeen.current);
+  useEffect(() => {
+    if (route !== '/') { setIntro(false); return; }
+    if (!introSeen.current) {
+      introSeen.current = true;
+      savePreference('portfolio-intro', 'seen', true);
+      setIntro(true);
+    }
+  }, [route]);
+  const finishIntro = useCallback(() => {
+    setIntro(false);
+    savePreference('portfolio-intro', 'seen', true);
+    requestAnimationFrame(() => {
+      const heading = document.querySelector<HTMLElement>('main h1');
+      heading?.setAttribute('tabindex', '-1');
+      heading?.focus({ preventScroll: true });
+    });
+  }, []);
 
   const scrollToSection = useCallback((id: HomeSection) => {
     if (route !== '/') {
       pendingSection.current = id;
       window.location.hash = '#/';
     } else {
-      document.getElementById(id)?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' });
+      focusSection(id, Boolean(reduce));
     }
   }, [route, reduce]);
 
-  useEffect(() => {
+  const pageReady = useCallback(() => {
+    if (intro) return;
     const section = pendingSection.current;
+    if (firstPage.current) {
+      firstPage.current = false;
+      if (route === '/' && !section) return;
+    }
     if (route === '/' && section) {
       pendingSection.current = null;
-      const timer = window.setTimeout(() => document.getElementById(section)?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' }), reduce ? 0 : 260);
-      return () => window.clearTimeout(timer);
+      scrollToSection(section);
+      return;
     }
+    const heading = document.querySelector<HTMLElement>('main h1');
+    heading?.setAttribute('tabindex', '-1');
+    heading?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [route, reduce]);
+  }, [route, intro, scrollToSection]);
 
   useEffect(() => {
     const kind = route.startsWith('/notes') ? 'Engineering Notes' : route.startsWith('/projects/') ? 'Case Study' : route.startsWith('/experience/') ? 'Experience' : 'Portfolio';
@@ -54,18 +81,18 @@ export default function App() {
   const segments = route.split('/').filter(Boolean);
   let page;
   if (route === '/') page = <HomePage copy={copy} scrollTo={scrollToSection} />;
-  else if (segments.length === 2 && segments[0] === 'projects') page = <ProjectPage id={segments[1]} lang={lang} copy={copy} />;
-  else if (segments.length === 2 && segments[0] === 'experience') page = <ExperiencePage id={segments[1]} lang={lang} copy={copy} />;
+  else if (segments.length === 2 && segments[0] === 'projects') page = <ProjectPage id={segments[1]} lang={lang} copy={copy} scrollTo={scrollToSection} />;
+  else if (segments.length === 2 && segments[0] === 'experience') page = <ExperiencePage id={segments[1]} lang={lang} copy={copy} scrollTo={scrollToSection} />;
   else if (route === '/notes') page = <NotesPages lang={lang} copy={copy} />;
   else if (segments.length === 2 && segments[0] === 'notes') page = <NotePage id={segments[1]} lang={lang} copy={copy} />;
   else page = <NotFound copy={copy} />;
 
   return <>
-    <a className="skip-link" href="#main" onClick={(event: MouseEvent<HTMLAnchorElement>) => { event.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
+    <a className="skip-link" href="#main" onClick={(event: MouseEvent<HTMLAnchorElement>) => { event.preventDefault(); document.getElementById('main')?.focus(); }}>{copy.nav.skip}</a>
     <Header copy={copy} lang={lang} theme={theme} setLang={setLang} setTheme={setTheme} route={route} scrollTo={scrollToSection} />
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={route} className="page-transition" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }} transition={{ duration: reduce ? 0 : .22, ease: [.2, .75, .25, 1] }}>
-        <RouteErrorBoundary key={route} language={lang}><Suspense fallback={<main className="container route-loading" role="status" aria-live="polite">{lang === 'vi' ? 'Đang mở nội dung…' : 'Opening content…'}</main>}>{page}</Suspense></RouteErrorBoundary>
+        <RouteErrorBoundary key={route} language={lang}><Suspense fallback={<main className="container route-loading" role="status" aria-live="polite">{lang === 'vi' ? 'Đang mở nội dung…' : 'Opening content…'}</main>}>{page}<RouteFocus onReady={pageReady} /></Suspense></RouteErrorBoundary>
       </motion.div>
     </AnimatePresence>
     {intro && <Intro copy={copy} onDone={finishIntro} />}

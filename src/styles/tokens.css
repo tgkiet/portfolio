@@ -1,4 +1,6 @@
 :root {
+  --radius-panel: 2px;
+  --radius-control: 4px;
   font-family: Inter,'Instrument Sans','Segoe UI',Arial,sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -18,6 +20,20 @@
   --lime: #d1e8ad;
   --shadow: rgba(2,9,12,.26);
   --card-line: #5b7776;
+  --weather-bg: #19363e;
+  --weather-ink: #d6e8e5;
+  --weather-paper: #203f46;
+  --weather-line: #466a70;
+  --weather-chart: #8fd7cc;
+  --weather-secondary: #edb78b;
+  --weather-message: #112d35;
+  --weather-message-ink: #d6e8e5;
+  --tiki-bg: #3e3029;
+  --tiki-ink: #edddd0;
+  --tiki-paper: #49372e;
+  --tiki-line: #806554;
+  --tiki-console: #241f1c;
+  --tiki-console-ink: #e6d2ba;
   --theme: dark;
 }
 :root[data-theme='light'] {
@@ -27,10 +43,24 @@
   --line: #becbc5;
   --panel: #e8e9df;
   --surface: #e2e8df;
-  --accent: #b55133;
+  --accent: #aa482c;
   --accent-ink: #fff9f4;
-  --lime: #557b38;
+  --lime: #4c702f;
   --shadow: rgba(20,40,40,.1);
   --card-line: #a4b7ac;
+  --weather-bg: #dce9e3;
+  --weather-ink: #244b50;
+  --weather-paper: #f1f6ef;
+  --weather-line: #aec7bd;
+  --weather-chart: #286e70;
+  --weather-secondary: #a0522f;
+  --weather-message: #c9ded6;
+  --weather-message-ink: #244b50;
+  --tiki-bg: #e8d7c5;
+  --tiki-ink: #57402f;
+  --tiki-paper: #f8efdf;
+  --tiki-line: #c8ac8d;
+  --tiki-console: #3c3028;
+  --tiki-console-ink: #f5e3c9;
   --theme: light;
 }

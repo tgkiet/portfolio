@@ -6,7 +6,7 @@ The source of truth for written content is **`src/content/`**. Edit the English 
 |---|---|---|
 | Name, email, LinkedIn, GitHub, university, GPA and CV path | `src/content/profile.ts` | `profile.*`, `profile.education` |
 | Navigation, intro and Hero | `src/content/ui.ts` | `ui.en.hero`, `ui.vi.hero`, `intro`, `nav` |
-| ELT Workbench labels and logs | `src/content/ui.ts` | `ui.en.foundry`, `ui.vi.foundry` |
+| ELT Workbench labels and feedback | `src/content/ui.ts` | `ui.en.foundry`, `ui.vi.foundry` |
 | Home project summaries | `src/content/ui.ts` | `work.weather`, `work.tiki` and body copy |
 | Weather case study | `src/content/projects.ts` | `projects.weather.en/vi`, `stages`, `quality`, `serving`, `limitations`, `stats` |
 | Tiki case study | `src/content/projects.ts` | `projects.tiki.en/vi`, `steps`, `decisions`, `limitations` |
@@ -19,7 +19,9 @@ The source of truth for written content is **`src/content/`**. Edit the English 
 | Color, typography, spacing | `src/styles/tokens.css`, `base.css` | Theme variables, global type |
 | Main grid and section rhythm | `src/styles/home.css` | `.split`, `.section`, `.about-content` |
 | Work previews | `src/features/projects/Artwork.tsx`, `src/styles/projects.css` | Layout, SVG, mockup illustration |
-| Foundry behavior | `src/features/home/Foundry.tsx`, `src/styles/foundry.css` | Stage sequence, log, timings |
+| Foundry behavior | `src/features/home/Foundry.tsx`, `foundryModel.ts`, `src/styles/foundry.css` | Stage order, cleaning, aggregation, timings |
+| Foundry sample records | `src/content/foundry.ts` | Synthetic orders; update totals/feedback in both languages and the model tests together |
+| Project illustration labels | `src/content/ui.ts` | `ui.en/vi.artwork`; keep sample-chart and illustration labels explicit |
 | Mobile and reduced motion | `src/styles/responsive.css` | Viewport rules and motion fallback |
 | Resume download | `public/Tran_Gia_Kiet_CV.pdf` | Replace with the same filename |
 | Favicon | `public/favicon.svg` | Vector icon |

@@ -2,19 +2,6 @@
   .hero-copy h1 {
     font-size: clamp(43px,5.3vw,68px);
   }
-  .foundry {
-    padding: 18px;
-    min-height: 445px;
-  }
-  .foundry-title {
-    font-size: clamp(35px,3.8vw,45px);
-  }
-  .foundry-stage {
-    min-height: 116px;
-  }
-  .foundry-stage strong {
-    font-size: 9px;
-  }
   .work-art {
     min-height: 330px;
   }
@@ -47,14 +34,6 @@
   .hero-copy>p {
     max-width: 660px;
   }
-  .foundry {
-    max-width: 650px;
-    min-height: 445px;
-    margin: 0;
-  }
-  .foundry-title {
-    font-size: 44px;
-  }
   .split,.work-intro,.about-intro,.about-content {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -63,7 +42,7 @@
     max-width: 690px;
   }
   .project-showcase .showcase-link,.project-showcase.reversed .showcase-link {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr;
   }
   .project-showcase.reversed .work-art {
     order: 0;
@@ -105,61 +84,6 @@
   .hero-actions {
     gap: 13px;
   }
-  .foundry {
-    min-height: 0;
-    padding: 19px;
-  }
-  .foundry-title {
-    font-size: 40px;
-  }
-  .foundry-stages {
-    gap: 4px;
-  }
-  .foundry-stage {
-    min-height: 116px;
-    padding: 9px 3px;
-  }
-  .foundry-stage .index {
-    font-size: 9px;
-  }
-  .foundry-stage strong {
-    font-size: 9px;
-  }
-  .stage-connector {
-    flex-basis: 6px;
-  }
-  .raw-squares {
-    grid-template-columns: repeat(3,6px);
-    gap: 3px;
-  }
-  .raw-squares i {
-    width: 6px;
-    height: 6px;
-  }
-  .model-cells {
-    grid-template-columns: repeat(3,9px);
-    gap: 3px;
-  }
-  .model-cells i {
-    width: 9px;
-    height: 9px;
-  }
-  .stage-symbol svg {
-    width: 32px;
-  }
-  .report-bars i {
-    width: 6px;
-  }
-  .foundry-log {
-    display: block;
-  }
-  .foundry-log span {
-    display: block;
-    margin-bottom: 7px;
-  }
-  .foundry-disclaimer {
-    margin-top: 12px;
-  }
   .section {
     padding-block: 75px;
   }
@@ -181,40 +105,8 @@
     gap: 22px;
   }
   .showcase-description h3 {
-    font-size: 29px;
+    font-size: clamp(24px,6.8vw,28px);
     margin: 13px 0;
-  }
-  .forecast-ui {
-    top: 22%;
-    height: 63%;
-  }
-  .telegram-ui {
-    transform: rotate(8deg) scale(.78);
-    transform-origin: bottom right;
-    right: 2%;
-    bottom: 5%;
-  }
-  .showcase-link:hover .telegram-ui {
-    transform: rotate(4deg) scale(.79);
-  }
-  .stream-ui {
-    transform: rotate(-5deg) scale(.78);
-    transform-origin: bottom right;
-    right: 1%;
-    bottom: 7%;
-  }
-  .showcase-link:hover .stream-ui {
-    transform: rotate(-2deg) scale(.79);
-  }
-  .catalog-ui .products-ui {
-    gap: 5px;
-    padding: 10px 8px;
-  }
-  .product-tile {
-    padding: 4px;
-  }
-  .product-shape {
-    height: 65px;
   }
   .research-item {
     grid-template-columns: 1fr;
@@ -251,14 +143,6 @@
   }
   .case-visual .work-art {
     min-height: 290px;
-  }
-  .case-visual .telegram-ui,.case-visual .stream-ui {
-    right: 1%;
-    bottom: 5%;
-    transform: scale(.78) rotate(6deg);
-  }
-  .case-visual .catalog-ui,.case-visual .forecast-ui {
-    width: 83%;
   }
   .case-stats strong {
     font-size: 28px;
@@ -330,34 +214,6 @@
   }
 }
 @media (max-width:365px) {
-  .foundry {
-    padding: 14px;
-  }
-  .foundry-stages {
-    gap: 3px;
-  }
-  .foundry-stage {
-    min-height: 105px;
-    padding: 8px 1px;
-  }
-  .foundry-stage strong {
-    font-size: 8px;
-  }
-  .stage-connector {
-    flex-basis: 4px;
-  }
-  .foundry-head {
-    font-size: 9px;
-  }
-  .foundry-title {
-    font-size: 36px;
-  }
-  .telegram-ui {
-    scale: .9;
-  }
-  .stream-ui {
-    scale: .9;
-  }
   .role-art-nodes>div {
     padding: 7px;
   }
@@ -371,8 +227,5 @@
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
-  }
-  .trend-line {
-    stroke-dashoffset: 0 !important;
   }
 }

@@ -48,3 +48,10 @@ An OOP-heavy service/controller/repository stack would be inappropriate for a st
 ## Scale by a real need
 
 Add a case study in `src/content/projects.ts` and a corresponding feature page only when there is content worth showing. Add an external API or backend **only** when the site genuinely needs protected secrets, authentication, writes or a server-managed CMS. Do not introduce dependency injection, microservices, complex state management or a monorepo for this scope.
+
+## v8.1 additions
+
+- `src/content/foundry.ts` owns the synthetic fixture; `src/features/home/foundryModel.ts` owns deterministic cleaning, aggregation and ELT/ETL order. Native tests cover validation, replay removal, total preservation and stage order. UI state and the single cleaned-up timer remain in `Foundry.tsx`.
+- `src/app/RouteFocus.tsx` mounts inside the route Suspense boundary, so heading focus waits for lazy content. Section jumps share `focusSection` in `navigation.ts`; preference and route helpers remain independent of content.
+- Project and Experience pages receive the existing section-navigation callback to restore context when returning Home. Case-section navigation and decision presentation are composed from `DetailUi.tsx`.
+- Illustrations accept localized copy and read contained theme palettes from `tokens.css`. They do not fetch data or simulate external operational metrics.

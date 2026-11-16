@@ -15,7 +15,7 @@ Edit `src/styles/tokens.css`, not scattered inline colors.
 | Background | `#111d22` | `#f3f1e9` |
 | Main text | `#f1f4eb` | `#1c3033` |
 | Secondary text | `#aab9b9` | `#4f6465` |
-| Accent | `#ffa67a` | `#b55133` |
+| Accent | `#ffa67a` | `#aa482c` |
 | Subtle border | `#3a4e52` | `#becbc5` |
 
 The background is continuous across Home, Research and About. Specialized project illustrations use their own **contained** palettes rather than flipping an entire section theme.
@@ -26,7 +26,7 @@ The background is continuous across Home, Research and About. Specialized projec
 
 ## Motion
 
-* Motion library is used only for section reveal and route transition.
+* Motion is used for section reveals, route transitions and the Foundry stage-order change.
 * CSS handles project hover depth and small micro-interactions.
 * ELT Workbench uses timed state updates with cleanup and an explicit completion status.
 * Motion never conceals essential text. Touch visitors can see all content without hover.
@@ -38,3 +38,17 @@ The background is continuous across Home, Research and About. Specialized projec
 Navigation to an Experience or project should take one click from Home. Notes remain an independent reading destination. Interactive controls must have focus indicators and readable labels. The foundry Run button, progress and log stay in normal document flow, so they cannot overlap across breakpoints. Keep EN and VI equal in function, not necessarily identical in length.
 
 Motion and visual audit: see `docs/SKILLS_AUDIT.md` and `docs/QA_REPORT.md`.
+
+## v8.1 polish
+
+The editorial grid, continuous page background and peach accent remain the foundation. The interactive Foundry uses semantic theme colors and a real transformation of an explicitly synthetic five-order fixture. Stage inspection remains available without running the demonstration; changing modes or resetting cancels its timer. The raw, clean and grouped views reserve space to reduce movement during processing.
+
+Weather uses a contained teal forecast workspace with a labeled synthetic chart and Telegram delivery. Tiki uses a warm catalog operations surface with URL discovery, storage and offset commit order. Both illustrations are translated, theme-aware and kept in document flow rather than overlapping tilted windows. Preview details are illustrative, with descriptive accessible names; production facts remain in the adjacent project summaries and case studies.
+
+Desktop Selected Work remains compact. At tablet widths each project becomes a single column before the art or prose is squeezed. Mode controls, stages, navigation tools and case-section controls retain 44px or larger touch heights. Motion uses short transform/color transitions and the existing Motion package; no new animation dependency or continuous preview animation is introduced.
+
+## Selective refinement rules
+
+Foundry is pipeline-first. The four visual stages are the primary interface; sample records are disclosed through stage inspection or a native details control. Reset and mode changes close the inspector. The visible Foundry disclaimer is reduced to the discreet “Sample data” / “Dữ liệu minh họa” text. Stage graphics use the actual sample record/group counts; progress is semantic HTML. Stage reorder uses a short position transition, disabled for reduced motion.
+
+Corners are shared tokens: `--radius-panel: 2px` for large panels/artwork and `--radius-control: 4px` for buttons, tabs, summaries and inputs. Preserve square editorial structures; do not add pills or large-radius cards. Hero desktop typography follows the v8 baseline while keeping the wider container. Research hover does not move text, and contact spacing remains compact without reducing its expressive type scale.

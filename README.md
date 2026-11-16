@@ -1,4 +1,4 @@
-# Tran Gia Kiet Portfolio v8
+# Tran Gia Kiet Portfolio v8.1
 
 Personal portfolio for a Data & Analytics Engineer. Built with **React 19, Vite 7, TypeScript, Motion for React (Framer Motion)** and **Lucide React**. Static frontend only. English and dark theme are the defaults; Vietnamese and light theme are available.
 
@@ -21,7 +21,13 @@ npm run build
 npm run preview
 ```
 
-`npm run check` verifies content, runs 7 native Node tests and typechecks the React code. `npm run check:all` additionally builds the production bundle. **Commit `package-lock.json` after the first successful install** for reproducible deployment; the ZIP does not invent a lockfile that could not be resolved in the packaging environment.
+`npm run check` verifies content, runs the content, navigation, Foundry and theme contrast test files and typechecks the React code. `npm run check:all` additionally builds the production bundle. `package-lock.json` is committed for reproducible deployment. Use `npm ci` for a clean install.
+
+## v8.1 Design & UX Polish
+
+The Data Foundry presents a four-stage ELT/ETL pipeline. Visitors can run or reset it, compare raw versus clean loading, and reveal sample records by inspecting a stage. Weather and Tiki have distinct, localized workflow illustrations. Case studies include section navigation, engineering trade-offs and returns to the relevant Home section. Route headings receive keyboard focus after lazy pages mount.
+
+See [the selective refinement report](docs/V8_1_REFINEMENT.md) and [v8.1 implementation and verification](docs/V8_1_POLISH.md). Earlier packaging reports remain historical records.
 
 ## What's inside
 

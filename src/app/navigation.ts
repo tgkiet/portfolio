@@ -14,3 +14,13 @@ export function savePreference(key: string, value: string, session = false): voi
   try { (session ? sessionStorage : localStorage).setItem(key, value); }
   catch { /* Storage may be disabled. The current session still works. */ }
 }
+
+/** Focus the heading for keyboard users while scrolling the containing section. */
+export function focusSection(id: string, reducedMotion: boolean) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  const heading = section.querySelector<HTMLElement>('h1,h2') ?? section;
+  heading.setAttribute('tabindex', '-1');
+  heading.focus({ preventScroll: true });
+  section.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
+}

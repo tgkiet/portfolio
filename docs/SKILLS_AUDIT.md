@@ -23,3 +23,7 @@ Source skills were **read and their applicable principles applied**. This projec
 ## Further verification in a connected environment
 
 Run `npm run check:all`, the published preview and an actual browser review using Impeccable `/impeccable critique`, `/impeccable audit`, `/impeccable adapt` and `/impeccable polish` if those tools are installed. Fix findings using source-level changes and recheck. Do not claim Lighthouse numbers without a measured report.
+
+## v8.1 installed-skill verification
+
+Ponytail, UI UX Pro Max, frontend-ui-engineering, test-driven-development and code-review-and-quality were available in the implementation environment. Taste and Impeccable were not installed, so no execution of their dedicated commands is claimed. The existing visual contract and relevant installed-skill guidance were used. See [v8.1 verification](V8_1_POLISH.md) for the running production-browser checks that supersede the original static packaging checks.

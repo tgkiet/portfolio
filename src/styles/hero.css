@@ -1,10 +1,13 @@
 .hero {
-  padding-top: clamp(70px,7vw,105px);
-  padding-bottom: clamp(82px,9vw,116px);
+  padding-top: clamp(48px,5vw,72px);
+  padding-bottom: clamp(56px,6vw,88px);
   display: grid;
   grid-template-columns: 46% 54%;
-  align-items: center;
+  align-items: start;
   gap: 0;
+}
+.hero-art {
+  min-width: 0;
 }
 .hero-copy {
   padding-right: clamp(22px,3vw,44px);
@@ -44,15 +47,14 @@
   color: var(--accent-ink);
   border: 1px solid var(--accent);
   padding: 12px 18px;
-  border-radius: 3px;
+  border-radius: var(--radius-control);
   min-height: 45px;
   font-size: 13px;
   font-weight: 720;
-  transition: transform .22s,box-shadow .22s;
+  transition: transform .18s,background .18s;
 }
 .button-main:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 0 color-mix(in srgb,var(--accent) 20%,transparent);
+  transform: translateY(-2px);
 }
 .button-main svg {
   transition: transform .22s;
@@ -68,7 +70,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 43px;
+  min-height: 44px;
   padding: 0 2px;
   font-size: 13px;
 }
