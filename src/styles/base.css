@@ -132,3 +132,7 @@ h1:focus-visible,section[tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 6px;
 }
+/* Static Intro/Hero reading targets keep focus without a control-style outline. */
+.intro-inner h1:focus,.hero-copy h1:focus {
+  outline: none;
+}
