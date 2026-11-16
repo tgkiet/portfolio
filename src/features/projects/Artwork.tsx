@@ -18,7 +18,40 @@ export function TikiArt({ large = false }: { large?: boolean;}) {
   return <div className={cx('work-art tiki-art', large && 'large-art')} role="img" aria-label="Concept illustration of product collection and Kafka consumer messages">
     <div className="art-overline">COMMERCE DATA <span>CONCEPT ILLUSTRATION</span></div>
     <div className="tiki-grid" aria-hidden="true" />
-    <div className="catalog-ui"><div className="ui-top"><span className="ui-dots"><i /><i /><i /></span>PRODUCT COLLECTION <span>CATALOG</span></div><div className="products-ui">{['#e9b69b', '#a3c6ba', '#cbb68f', '#b89bc4'].map((c, i) => <div className="product-tile" key={i}><div className="product-shape" style={{ '--product': c }} /><i /><i /></div>)}</div><div className="ui-footer"><span>DISCOVER URLS</span><span>QUEUE EVENTS</span></div></div>
+
+<div className="catalog-ui">
+  <div className="ui-top">
+    <span className="ui-dots">
+      <i />
+      <i />
+      <i />
+    </span>
+    PRODUCT COLLECTION
+    <span>CATALOG</span>
+  </div>
+
+  <div className="products-ui">
+    {['#e9b69b', '#a3c6ba', '#cbb68f', '#b89bc4'].map(
+      (color, index) => (
+        <div className="product-tile" key={color}>
+          <div
+            className="product-shape"
+            style={
+              { '--product': color } as React.CSSProperties
+            }
+          />
+          <i />
+          <i />
+        </div>
+      )
+    )}
+  </div>
+
+  <div className="ui-footer">
+    <span>DISCOVER URLS</span>
+    <span>QUEUE EVENTS</span>
+  </div>
+</div>
     <div className="stream-ui"><div className="stream-heading"><span className="stream-dot" /> KAFKA CONSUMER</div><div>topic: catalog.urls</div><div className="stream-valid">● message persisted</div><div>metadata → MongoDB</div><div>images → MinIO</div><div className="stream-bottom">COMMIT AFTER PROCESSING</div></div>
   </div>;
 }
