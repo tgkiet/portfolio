@@ -90,6 +90,51 @@
 .showcase-link:hover .open-case svg {
   transform: translate(5px,-5px);
 }
+@media (min-width:851px) {
+  .work-section {
+    padding-block: 48px;
+  }
+  .work-intro {
+    margin-bottom: 24px;
+  }
+  .work-intro h2 {
+    font-size: clamp(30px,2.6vw,36px);
+    margin-block: 12px;
+  }
+  .project-showcase {
+    margin-top: 16px;
+  }
+  .project-showcase .showcase-link,.project-showcase .work-art {
+    min-height: 240px;
+  }
+  .showcase-description {
+    padding: 24px;
+    gap: 16px;
+  }
+  .showcase-description h3 {
+    font-size: clamp(23px,2vw,27px);
+    margin-block: 12px 10px;
+  }
+  .open-case {
+    min-height: 44px;
+    padding-top: 12px;
+  }
+  .project-showcase .forecast-ui,.project-showcase .catalog-ui {
+    top: 20%;
+    height: 70%;
+  }
+  .project-showcase .forecast-ui {
+    top: 22%;
+    width: 70%;
+    height: 62%;
+  }
+  .project-showcase .products-ui {
+    padding: 12px 12px 8px;
+  }
+  .project-showcase .product-shape {
+    height: clamp(48px,4.5vw,64px);
+  }
+}
 /* Designed project illustrations. No fictitious live data or "screenshot" claim. */
 .employer {
   padding-top: 24px;

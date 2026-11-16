@@ -50,7 +50,7 @@ img,svg {
   color: var(--bg);
 }
 .container {
-  max-width: 1230px;
+  max-width: 1440px;
   margin: 0 auto;
   padding-inline: clamp(21px,5vw,70px);
 }

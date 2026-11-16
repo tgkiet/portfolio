@@ -1,7 +1,4 @@
 @media (max-width:1100px) {
-  .hero {
-    grid-template-columns: 46% 54%;
-  }
   .hero-copy h1 {
     font-size: clamp(43px,5.3vw,68px);
   }
