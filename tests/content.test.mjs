@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { ui } from '../src/content/ui.ts';
 import { projects } from '../src/content/projects.ts';
-import { jobs } from '../src/content/experience.ts';
+import { jobs, employers } from '../src/content/experience.ts';
 import { notes } from '../src/content/notes.ts';
 import { toolGroups } from '../src/content/toolkit.ts';
 import { research } from '../src/content/research.ts';
@@ -56,4 +56,37 @@ test('Research and roles stay in scope', () => {
   assert.deepEqual(research.map(r => r.venue), ['STAIS', 'AIKING', 'HUIT']);
   assert.equal(toolGroups.length, 4);
   assert.equal(jobs.bosch.company, 'Bosch');
+});
+
+test('Experience groups the exact internship roles and dates under two employers', () => {
+  assert.deepEqual(employers.map(company => company.roles), [['bosch'], ['sgoddata', 'backend']]);
+  assert.equal(employers[0].fullName, 'Bosch Global Software Technologies Vietnam');
+  assert.equal(employers[1].fullName, 'SGOD Solution And Technology Company Limited');
+  assert.equal(employers[1].period.en, 'March 2025 to March 2026');
+  assert.equal(jobs.bosch.en.role, 'Data Analyst (Audit - Metric)');
+  assert.equal(jobs.sgoddata.en.role, 'Data Engineer');
+  assert.equal(jobs.backend.en.role, 'Back End Developer');
+  assert.deepEqual(Object.values(jobs).map(job => job.period.en), ['August 2026 to Present', 'September 2025 to March 2026', 'March 2025 to August 2025']);
+  for (const job of Object.values(jobs)) {
+    assert.equal(job.employmentType.en, 'Internship');
+    assert.equal(job.employmentType.vi, 'Thực tập');
+  }
+});
+
+test('Experience includes owner-confirmed tools, recovery limits and architecture boundaries', () => {
+  for (const technology of ['PySpark', 'Microsoft Fabric Notebooks', 'SQL']) assert(jobs.bosch.stack.includes(technology));
+  for (const lang of ['en', 'vi']) {
+    assert.match(JSON.stringify(jobs.bosch[lang]), /PySpark/);
+    assert.match(JSON.stringify(jobs.bosch[lang]), /Notebooks/);
+    assert.equal(jobs.bosch[lang].points.length, 3);
+    assert.equal(jobs.sgoddata[lang].points.length, 4);
+    assert.equal(jobs.backend[lang].points.length, 4);
+  }
+  const data = jobs.sgoddata.en.points.flat().join(' ');
+  assert.match(data, /rebalance/i);
+  assert.match(data, /upsert/i);
+  assert.match(data, /configuration.*crawling.*API clients.*persistence/);
+  assert.match(jobs.sgoddata.en.note, /not.*exactly.once/i);
+  assert.match(jobs.backend.en.points.flat().join(' '), /Clean.*Hexagonal/);
+  assert.match(jobs.backend.en.points.flat().join(' '), /HTTP.*gRPC/);
 });

@@ -123,24 +123,6 @@
   .tool-grid {
     grid-template-columns: 1fr;
   }
-  .role-art {
-    min-height: 235px;
-    padding: 18px;
-  }
-  .role-art-nodes {
-    gap: 8px;
-  }
-  .role-art-nodes>div {
-    padding: 10px;
-    min-height: 83px;
-    width: 31%;
-  }
-  .role-art-nodes svg {
-    width: 17px;
-  }
-  .role-art-nodes strong {
-    font-size: 12px;
-  }
   .case-header h1 {
     font-size: clamp(36px,9vw,52px);
   }
@@ -213,14 +195,6 @@
   }
   .footer-foot {
     align-items: flex-start;
-  }
-}
-@media (max-width:365px) {
-  .role-art-nodes>div {
-    padding: 7px;
-  }
-  .role-art-nodes strong {
-    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion:reduce) {

@@ -3,7 +3,7 @@ export { ui } from './ui';
 export { toolGroups } from './toolkit';
 export { research } from './research';
 export { projects } from './projects';
-export { jobs } from './experience';
+export { jobs, employers } from './experience';
 export { notes } from './notes';
 export type { Language, Theme, HomeSection, ScrollToSection } from './types';
 
