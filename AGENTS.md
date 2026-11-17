@@ -24,6 +24,7 @@ No AI-slop gradients, glassmorphism, gratuitous badges/cards, fake stats, filler
 * **Audit before editing.** Explain the scope and impact, including EN/VI and mobile.
 * **Ponytail:** reuse existing helpers, CSS and dependencies; avoid speculative architecture.
 * **Taste/UI UX Pro Max/Impeccable:** follow purpose, semantic design tokens, distinctive but comprehensible motion, visual inspection and a11y review.
+* Keep browser QA screenshots and temporary QA JSON in `/tmp` by default; inspect only representative images. Do not add generated QA artifacts to Git.
 * Run `npm run check:content`, `npm run test`, `npm run typecheck`, `npm run build` and inspect the built site before reporting completion.
 * If npm/network prevents running a build, do not claim successful production verification.
 * Never overwrite `.git`. Use `scripts/install_into_repo.py` from a clean working tree on a separate branch.

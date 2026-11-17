@@ -62,10 +62,17 @@
 .sample-flagged td { color: var(--accent); }
 .foundry-quality { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 10px 0 0; }
 @media (max-width:620px) {
-  .foundry-stages { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-block: 18px; }
+  .foundry { padding: 16px; }
+  .foundry-heading { margin: 14px 0 10px; gap: 12px; }
+  .foundry-title { font-size: 28px; }
+  .foundry-mode button { min-width: 54px; }
+  .foundry-stages { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin-block: 14px; }
   .foundry-stages li:after { display: none; }
-  .foundry-stage { min-height: 128px; gap: 4px; padding: 10px; }
-  .stage-figure { height: 44px; }
+  .foundry-stage { min-height: 96px; gap: 4px; padding: 8px; position: relative; }
+  .stage-index { position: absolute; top: 7px; left: 7px; }
+  .stage-figure { height: 32px; transform: scale(.7); }
+  .foundry-actions { margin-top: 14px; }
+  .foundry-state { margin-top: 8px; }
 }
 @media (max-width:365px) {
   .inspector-content { padding: 10px 8px; }

@@ -1,4 +1,4 @@
-# Tran Gia Kiet Portfolio v8.1
+# Tran Gia Kiet Portfolio v8.1.1
 
 Personal portfolio for a Data & Analytics Engineer. Built with **React 19, Vite 7, TypeScript, Motion for React (Framer Motion)** and **Lucide React**. Static frontend only. English and dark theme are the defaults; Vietnamese and light theme are available.
 
@@ -24,6 +24,8 @@ npm run preview
 `npm run check` verifies content, runs the content, navigation, Foundry and theme contrast test files and typechecks the React code. `npm run check:all` additionally builds the production bundle. `package-lock.json` is committed for reproducible deployment. Use `npm ci` for a clean install.
 
 ## v8.1 Design & UX Polish
+
+The scoped v8.1.1 update shortens the three-line introduction, compacts the mobile Hero/Foundry, improves phone illustration labels and adds a homepage social preview. The approved desktop composition and factual content are preserved. See [v8.1.1 changes and QA](docs/V8_1_1_PRODUCTION_IMPROVEMENTS.md).
 
 The Data Foundry presents a four-stage ELT/ETL pipeline. Visitors can run or reset it, compare raw versus clean loading, and reveal sample records by inspecting a stage. Weather and Tiki have distinct, localized workflow illustrations. Case studies include section navigation, engineering trade-offs and returns to the relevant Home section. Route headings receive keyboard focus after lazy pages mount.
 

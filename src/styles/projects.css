@@ -66,6 +66,13 @@
 .large-art .catalog-row { padding-block: 18px; }
 .large-art .stream-ui { padding: 24px; }
 @media (max-width:620px) {
+  .art-overline,.art-overline>span:last-child,.art-foot,.ui-top,
+  .chart-legend,.chart-legend small,.chart-times,.telegram-ui>span:first-child,
+  .catalog-row,.catalog-index,.catalog-row code,.catalog-note,
+  .stream-heading,.stream-ui>div>span,.stream-ui small { font-size: 11px; }
+  .stream-ui strong { font-size: 12px; }
+  .catalog-row { display: grid; grid-template-columns: auto minmax(0,1fr); }
+  .catalog-row>span:last-child { grid-column: 2; margin-left: 0; }
   .work-art { padding: 18px; gap: 14px; }
   .weather-workspace,.catalog-workspace { grid-template-columns: 1fr; }
   .telegram-ui { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; align-items: center; padding: 10px 12px; }

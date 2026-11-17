@@ -75,15 +75,18 @@
     padding-inline: 21px;
   }
   .hero {
-    padding-top: 61px;
-    padding-bottom: 70px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+    gap: 24px;
   }
   .hero-copy h1 {
     font-size: clamp(43px,11.5vw,60px);
   }
   .hero-actions {
     gap: 13px;
+    margin-top: 20px;
   }
+  .hero-details { margin-top: 24px; padding-top: 12px; }
   .section {
     padding-block: 75px;
   }
@@ -207,7 +210,6 @@
   }
   .intro-inner h1 {
     font-size: clamp(32px,7vw,47px);
-    min-height: 240px;
   }
   .footer-foot {
     align-items: flex-start;
