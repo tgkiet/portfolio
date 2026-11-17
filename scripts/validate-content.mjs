@@ -15,7 +15,7 @@ check(existsSync(new URL('../public/favicon.svg', import.meta.url)), 'The favico
 check(profile.github.startsWith('https://'), 'GitHub must be an HTTPS link');
 check(profile.weatherRepository.startsWith('https://'), 'Weather source repository link missing');
 for (const lang of ['en', 'vi']) {
-  check(ui[lang].intro.lines.length === 4, `${lang}: Introduction must have four lines`);
+  check(ui[lang].intro.lines.length === 3, `${lang}: Introduction must have three greeting lines`);
   check(ui[lang].hero.body.length >= 60, `${lang}: Hero needs substantive copy`);
   for (const [key, project] of Object.entries(projects)) {
     check(project[lang].intro.length >= 45, `${lang}: ${key} overview`);

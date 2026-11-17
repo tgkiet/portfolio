@@ -9,7 +9,7 @@ export function Intro({ copy, onDone }: { copy: Copy; onDone: () => void ;}) {
   useEffect(() => {
     const old = document.activeElement as HTMLElement | null; document.body.classList.add('intro-visible'); heading.current?.focus(); let timer: ReturnType<typeof setTimeout> | undefined, i = 0;
     if (reduce) { setTyped(all); timer = setTimeout(onDone, 1050) ;}
-    else { const type = () => { if (i < all.length) { const char = all[i++]; setTyped(all.slice(0, i)); timer = setTimeout(type, char === '\n' ? 260 : char === '.' || char === '?' ? 200 : 43) ;} else timer = setTimeout(onDone, 1050) ;}; type() ;}
+    else { const type = () => { if (i < all.length) { const char = all[i++]; setTyped(all.slice(0, i)); timer = setTimeout(type, char === '\n' ? 180 : char === '.' || char === '?' ? 140 : 36) ;} else timer = setTimeout(onDone, 650) ;}; type() ;}
     return () => { clearTimeout(timer); document.body.classList.remove('intro-visible'); old?.focus?.() ;};
   }, [all, reduce, onDone]);
   useEffect(() => { const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onDone(); if (e.key === 'Tab') { e.preventDefault(); skip.current?.focus() ;} }; window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key) ;}, [onDone]);

@@ -29,3 +29,6 @@ yarn-debug.log*
 
 # Deployment
 .vercel/
+
+# Generated QA artifacts (use /tmp by default)
+artifacts/
