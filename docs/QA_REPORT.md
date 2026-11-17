@@ -1,5 +1,7 @@
 # QA and remaining verification
 
+**Experience refinement:** See [Experience redesign verification](#experience-redesign-verification) for the owner-verified content update and its local production-build/browser checks.
+
 **v8.1 update:** The production build and real Chrome verification now pass. See [the latest refinement checks](V8_1_REFINEMENT.md) and [the initial v8.1 report](V8_1_POLISH.md). The packaging-era results and limitations below are retained as historical context.
 
 This report distinguishes checks actually run during v8 packaging from checks that require dependencies or user-machine access.
@@ -33,3 +35,28 @@ This report distinguishes checks actually run during v8 packaging from checks th
 5. Use DevTools or Lighthouse for measured web vitals before publishing.
 
 Do not mark the production build 'passed' until steps 1 and 2 are completed.
+
+## Experience redesign verification
+
+Scope: Home Experience and `/experience/bosch`, `/experience/sgoddata`, `/experience/backend`. The owner-supplied brief is the factual authority; no additional screenshots or prototype were required. No commit, push, merge or deployment was performed.
+
+Before: Home repeated role copy separately from detail records, omitted internship status for individual roles, and used a generic introduction. Detail illustrations showed three generic nodes on fixed gradients; Bosch lacked the owner-confirmed Notebooks/PySpark workflow, and the SGOD pages did not fully explain replay trade-offs, modularity or service boundaries.
+
+After: Home and details share typed job records. Bosch remains one company group and SGOD one group with two roles. Each role displays its exact title, period, internship status and approved EN/VI summary. Legal company names and location are available without replacing short brand headings. The editorial timeline, palette and radii are retained. Details use three Bosch responsibility sections and four for each SGOD role, localized workflow diagrams, section navigation, stack and concise scope notes. The existing generic role illustration and its unused styles/copy were replaced rather than layered with another implementation.
+
+Facts checked: Bosch Data Analyst (Audit - Metric), August 2026 to Present; SGOD Data Engineer, September 2025 to March 2026; SGOD Back End Developer, March to August 2025; company period March 2025 to March 2026. All are internships. Bosch includes Fabric Notebooks and PySpark without invented achievements. Kafka persistence/manual commits are described with the replay window after storage and before commit, without exactly-once or duplicate-elimination guarantees. Backend explains NestJS, Speech-to-Text, Elasticsearch, HTTP/gRPC and Clean/Hexagonal boundaries without invented infrastructure or metrics. No unresolved conflict with the supplied brief was found; the existing public CV was not regenerated.
+
+Verification completed:
+
+- `npm run check:all`: content validation, four native test files, TypeScript and Vite build pass. New regression checks cover employer grouping, role titles/types/dates, confirmed technologies, section counts and recovery/architecture content. The initial regression run failed before the new content model existed.
+- Chrome 157.0.8103.78: Home and three detail pages at 320, 390, 768 and 1440px × EN/VI × Dark/Light (64 layouts); no document overflow or checked text escaping its section/figure. Each Home variant has two employers, three roles and three localized internship labels. Details have the expected section count, heading focus and 2px figure radius.
+- Additional layout checks at 620, 621, 850, 851 and 1920px on all four surfaces with VI copy (20 layouts).
+- Interaction checks at 390px across EN/VI × Dark/Light × normal/reduced motion: all three Home role links, section-heading focus, preference changes retaining the current route, related Tiki link and browser Back, contextual returns to the Home Experience heading. Native Enter activation of a Home role link also passes.
+- Representative images inspected: Home before/after desktop, Bosch desktop, Home VI/light mobile, SGOD Data Engineer VI/light mobile, Backend EN/light tablet. Seven screenshots and temporary raw results are stored only under `/tmp/portfolio-experience-qa`; no repository links depend on them.
+- No uncaught runtime exceptions in the completed interaction run. `git diff --check` passes. Unrelated EN/VI UI records were compared structurally with the baseline; project, research, education, Notes, Contact, Hero and Foundry modules have no changes.
+
+Changed files: `src/content/experience.ts`, `src/content/index.ts`, `src/content/ui.ts`, `src/features/home/ExperienceSection.tsx`, `src/features/experience/ExperiencePage.tsx`, `src/features/experience/RoleIllustration.tsx`, `src/styles/home.css`, `src/styles/detail.css`, `src/styles/responsive.css`, `tests/content.test.mjs`, `docs/CONTENT_SOURCES.md`, `docs/DESIGN_SYSTEM.md`, `docs/QA_REPORT.md`.
+
+Workflow: Ponytail reuse of current components, native semantic HTML, content module and route/focus helpers; Taste/Impeccable visual and responsive review within the approved identity; UI UX Pro Max heading-hierarchy guidance. No dependencies or new runtime abstractions were added. The existing Impeccable engine availability limit remains; no generic detector/gate score is claimed.
+
+Limits: browser checks used local headless Chrome with emulated viewports and pointer/keyboard input. Physical touch devices, Safari/Firefox, a full assistive-technology session, Lighthouse/field performance and deployed production pages were not tested. Screenshots prove layout, not physical-device behavior.

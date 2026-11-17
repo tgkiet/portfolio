@@ -1,17 +1,147 @@
-export const jobs = {
-  bosch: {    
-company: 'Bosch', period: { en: 'August 2026 to Present', vi: '08/2026 đến hiện tại' }, stack: ['Microsoft Fabric', 'Dataflow Gen2', 'SharePoint', 'SQL', 'Lakehouse'],
-    en: { role: 'Data Analyst Intern, Audit & Metric', summary: 'Work on automated ELT and quality metric reporting using Microsoft Fabric.', points: [['ELT and consolidation', 'Built Dataflow Gen2 pipelines that consolidate quality metric data from SharePoint folders and other sources into a centralized Lakehouse.'], ['Medallion organization', 'Applied Bronze, Silver and Gold layers to separate raw data, preparation and reporting ready outputs.'], ['Validation and reporting', 'Used SQL to validate datasets and support dashboard queries, defect analysis and monthly stakeholder reporting.']], note: 'This page does not expose any confidential source data, metrics or internal dashboard.' },
-    vi: { role: 'Data Analyst Intern, Audit & Metric', summary: 'Xây dựng ELT và báo cáo chỉ số chất lượng với Microsoft Fabric.', points: [['ELT và tổng hợp dữ liệu', 'Xây dựng Dataflow Gen2 để tổng hợp số liệu chất lượng từ SharePoint và các nguồn khác vào Lakehouse tập trung.'], ['Tổ chức Medallion', 'Áp dụng Bronze, Silver và Gold để phân biệt dữ liệu thô, dữ liệu được chuẩn bị và kết quả phục vụ báo cáo.'], ['Kiểm tra và báo cáo', 'Dùng SQL kiểm tra dữ liệu, hỗ trợ truy vấn dashboard, phân tích defect và báo cáo định kỳ.']], note: 'Trang này không công khai dữ liệu nguồn, số liệu hoặc dashboard nội bộ.' }  
-},
-  sgoddata: {    
-company: 'SGOD', period: { en: 'September 2025 to March 2026', vi: '09/2025 đến 03/2026' }, stack: ['Python', 'Selenium', 'Apache Kafka', 'MongoDB', 'MinIO'], related: 'tiki',
-    en: { role: 'Data Engineer Intern', summary: 'Built parts of a Tiki catalog data collection and streaming pipeline.', points: [['Producers and consumers', 'Used Python and Selenium to discover product URLs and Kafka for messaging and downstream processing.'], ['Storage', 'Stored structured product metadata in MongoDB and downloaded images in MinIO.'], ['Reliability', 'Worked with manual offsets, URL deduplication and MongoDB upserts to make retries recoverable.']], note: 'Technical diary details are summarized without internal operations or credentials.' },
-    vi: { role: 'Data Engineer Intern', summary: 'Phát triển các phần của pipeline thu thập và streaming dữ liệu Tiki.', points: [['Producer và consumer', 'Dùng Python và Selenium thu thập URL, Kafka truyền message và consumer xử lý dữ liệu.'], ['Lưu trữ', 'Lưu metadata có cấu trúc trong MongoDB và ảnh trong MinIO.'], ['Độ tin cậy', 'Sử dụng manual offset, loại trùng URL và MongoDB upsert để hỗ trợ phục hồi khi retry.']], note: 'Nhật ký kỹ thuật được tóm lược, không công khai thông tin nội bộ hoặc credential.' }  
-},
-  backend: {    
-company: 'SGOD', period: { en: 'March 2025 to August 2025', vi: '03/2025 đến 08/2025' }, stack: ['NestJS', 'gRPC', 'Elasticsearch', 'Speech to Text', 'Docker'],
-    en: { role: 'Back End Developer', summary: 'Developed and maintained a voice search microservice at SGOD.', points: [['Architecture', 'Built a NestJS service following Clean and Hexagonal Architecture principles to separate core logic from integrations.'], ['Search and speech', 'Integrated Speech to Text with Elasticsearch search services over HTTP and gRPC.'], ['Service communication', 'Worked on maintainable communication between services using defined API boundaries.']], note: 'Role and dates are based on the LinkedIn screenshots provided; specific scale and performance metrics are not claimed.' },
-    vi: { role: 'Back End Developer', summary: 'Phát triển và duy trì voice search microservice tại SGOD.', points: [['Kiến trúc', 'Phát triển dịch vụ NestJS theo nguyên tắc Clean và Hexagonal Architecture, tách logic chính khỏi phần tích hợp.'], ['Tìm kiếm bằng giọng nói', 'Tích hợp Speech to Text và Elasticsearch qua HTTP cùng gRPC.'], ['Giao tiếp dịch vụ', 'Xây dựng ranh giới API để các service giao tiếp theo cách dễ bảo trì.']], note: 'Vai trò và mốc thời gian dựa trên ảnh LinkedIn bạn cung cấp; không tự thêm số liệu quy mô hay hiệu năng.' }  
-}
+import type { Localized } from './types';
+
+type RoleCopy = {
+  role: string;
+  summary: string;
+  points: [string, string][];
+  note: string;
+  diagram: {
+    title: string;
+    steps: [string, string][];
+    layers: string[];
+    support: string;
+    outputs: [string, string][];
+  };
 };
+type ExperienceRole = Localized<RoleCopy> & {
+  company: string;
+  period: Localized<string>;
+  employmentType: Localized<string>;
+  location: Localized<string>;
+  stack: string[];
+  related?: string;
+};
+const internship = { en: 'Internship', vi: 'Thực tập' };
+const location = { en: 'Ho Chi Minh City, Vietnam', vi: 'TP. Hồ Chí Minh, Việt Nam' };
+
+export const jobs = {
+  bosch: {
+    company: 'Bosch', period: { en: 'August 2026 to Present', vi: '08/2026 đến hiện tại' }, employmentType: internship, location,
+    stack: ['Microsoft Fabric', 'Dataflow Gen2', 'SharePoint', 'Fabric Lakehouse', 'Microsoft Fabric Notebooks', 'PySpark', 'SQL'],
+    en: {
+      role: 'Data Analyst (Audit - Metric)',
+      summary: 'Built quality-metric ELT workflows with Microsoft Fabric Dataflow Gen2 and Lakehouse, working with Notebooks, PySpark and SQL for data preparation and validation. Supported defect analysis, dashboards and monthly reporting.',
+      points: [
+        ['ELT and data consolidation', 'Built automated ELT pipelines with Microsoft Fabric Dataflow Gen2, extracting and consolidating quality-metric data from SharePoint folders and other sources into a centralized Fabric Lakehouse.'],
+        ['Lakehouse and data preparation', 'Worked with Bronze, Silver and Gold layers to organize raw data, preparation and reporting outputs. Used Microsoft Fabric Notebooks and PySpark in the data preparation workflow, with SQL for validation and dashboard queries.'],
+        ['Audit and reporting', 'Conducted defect analysis, maintained quality-metric dashboards and supported monthly stakeholder reports. Collaborated on workflow tracking and data submission so reporting work stayed connected to its source inputs.'],
+      ],
+      note: 'The diagram describes the workflow at a conceptual level. No confidential datasets, internal dashboards or operational metrics are published.',
+      diagram: {
+        title: 'Quality metrics, from source to reporting',
+        steps: [['SharePoint + other sources', 'Extract and consolidate'], ['Dataflow Gen2', 'Automated ELT'], ['Fabric Lakehouse', 'Medallion layers']],
+        layers: ['Bronze', 'Silver', 'Gold'],
+        support: 'Lakehouse data preparation: Fabric Notebooks · PySpark · SQL',
+        outputs: [['Validation', 'SQL checks and dashboard queries'], ['Audit & reporting', 'Defect analysis · quality metrics · monthly reports']],
+      },
+    },
+    vi: {
+      role: 'Data Analyst (Audit - Metric)',
+      summary: 'Xây dựng luồng ELT cho dữ liệu chỉ số chất lượng với Microsoft Fabric Dataflow Gen2 và Lakehouse; sử dụng Notebooks, PySpark và SQL trong quá trình chuẩn bị, kiểm tra dữ liệu. Hỗ trợ phân tích defect, dashboard và báo cáo hằng tháng.',
+      points: [
+        ['ELT và tổng hợp dữ liệu', 'Xây dựng pipeline ELT tự động bằng Microsoft Fabric Dataflow Gen2, trích xuất và tổng hợp dữ liệu chỉ số chất lượng từ các thư mục SharePoint cùng những nguồn khác vào Fabric Lakehouse tập trung.'],
+        ['Lakehouse và chuẩn bị dữ liệu', 'Làm việc với các lớp Bronze, Silver và Gold để tổ chức dữ liệu thô, dữ liệu chuẩn bị và đầu ra phục vụ báo cáo. Sử dụng Microsoft Fabric Notebooks và PySpark trong quy trình chuẩn bị dữ liệu; dùng SQL để kiểm tra và hỗ trợ truy vấn dashboard.'],
+        ['Audit và báo cáo', 'Phân tích defect, duy trì dashboard chỉ số chất lượng và hỗ trợ báo cáo hằng tháng cho các bên liên quan. Phối hợp theo dõi quy trình và việc gửi dữ liệu để kết nối báo cáo với dữ liệu đầu vào.'],
+      ],
+      note: 'Sơ đồ mô tả quy trình ở mức khái niệm. Không công khai dữ liệu mật, dashboard nội bộ hay số liệu vận hành.',
+      diagram: {
+        title: 'Từ dữ liệu nguồn đến báo cáo chất lượng',
+        steps: [['SharePoint + nguồn khác', 'Trích xuất và tổng hợp'], ['Dataflow Gen2', 'ELT tự động'], ['Fabric Lakehouse', 'Các lớp Medallion']],
+        layers: ['Bronze', 'Silver', 'Gold'],
+        support: 'Chuẩn bị dữ liệu Lakehouse: Fabric Notebooks · PySpark · SQL',
+        outputs: [['Kiểm tra dữ liệu', 'SQL và truy vấn dashboard'], ['Audit và báo cáo', 'Phân tích defect · chỉ số chất lượng · báo cáo hằng tháng']],
+      },
+    },
+  },
+  sgoddata: {
+    company: 'SGOD', period: { en: 'September 2025 to March 2026', vi: '09/2025 đến 03/2026' }, employmentType: internship, location,
+    stack: ['Python', 'Selenium', 'Apache Kafka', 'MongoDB', 'MinIO'], related: 'tiki',
+    en: {
+      role: 'Data Engineer',
+      summary: 'Built a Selenium-to-Kafka collection pipeline for Tiki catalog data, storing metadata in MongoDB and images in MinIO. Used manual commits, deduplication and upserts to support retries.',
+      points: [
+        ['Collection and messaging', 'Built a collection pipeline for Tiki catalog data. Python and Selenium discovered product URLs and collected product information; URLs were published through Apache Kafka for consumer processing.'],
+        ['Processing and storage', 'Kafka consumers processed product URLs, stored structured metadata in MongoDB and downloaded images in MinIO. Manual offset commits followed persistence so a failed attempt could be retried before acknowledging the message.'],
+        ['Reliability decisions', 'Long-running Selenium operations could outlast Kafka polling intervals, trigger a consumer rebalance and cause replay. Manual commits, URL deduplication and MongoDB upserts supported recoverable processing. The trade-off is that a failure after storage but before commit can repeat work; persistence must tolerate retries.'],
+        ['Maintainability', 'Separated configuration, crawling, API clients and persistence into maintainable modules. This kept browser collection, service calls and storage changes within explicit boundaries.'],
+      ],
+      note: 'Recoverable processing is not an exactly-once guarantee. Replayed work remains possible; no throughput or duplicate-elimination metric is claimed.',
+      diagram: {
+        title: 'Collect, consume and persist before committing',
+        steps: [['Python + Selenium', 'Discover URLs · collect products'], ['Apache Kafka', 'Product URL messages'], ['Kafka consumers', 'Process and persist']],
+        layers: [], support: 'Commit offsets after storage. Replayed messages still need deduplication and upserts.',
+        outputs: [['MongoDB', 'Structured metadata · upserts'], ['MinIO', 'Downloaded product images']],
+      },
+    },
+    vi: {
+      role: 'Data Engineer',
+      summary: 'Phát triển pipeline thu thập dữ liệu catalog Tiki từ Selenium qua Kafka, lưu metadata trong MongoDB và ảnh tại MinIO. Áp dụng manual commit, deduplication và upsert để hỗ trợ xử lý lại.',
+      points: [
+        ['Thu thập và truyền message', 'Phát triển pipeline thu thập dữ liệu catalog Tiki. Python và Selenium tìm URL, thu thập thông tin sản phẩm; URL được gửi qua Apache Kafka để consumer xử lý.'],
+        ['Xử lý và lưu trữ', 'Kafka consumer xử lý URL sản phẩm, lưu metadata có cấu trúc trong MongoDB và tải ảnh về MinIO. Offset được commit thủ công sau khi lưu, để lần xử lý thất bại có thể được thử lại trước khi xác nhận message.'],
+        ['Quyết định về độ tin cậy', 'Selenium chạy lâu có thể vượt khoảng thời gian Kafka poll, gây consumer rebalance và replay. Manual commit, loại trùng URL và MongoDB upsert giúp xử lý có khả năng phục hồi. Đánh đổi là lỗi sau khi lưu nhưng trước khi commit vẫn có thể khiến công việc lặp lại; lớp lưu trữ phải chịu được retry.'],
+        ['Khả năng bảo trì', 'Tách cấu hình, crawling, API client và persistence thành các module riêng. Nhờ ranh giới rõ ràng, phần thu thập bằng trình duyệt, gọi dịch vụ và lưu trữ có thể được thay đổi độc lập hơn.'],
+      ],
+      note: 'Khả năng phục hồi không phải bảo đảm exactly-once. Replay vẫn có thể xảy ra; không đưa ra số liệu throughput hay tuyên bố loại bỏ hoàn toàn xử lý trùng.',
+      diagram: {
+        title: 'Thu thập, xử lý và lưu trước khi commit',
+        steps: [['Python + Selenium', 'Tìm URL · thu thập sản phẩm'], ['Apache Kafka', 'Message URL sản phẩm'], ['Kafka consumer', 'Xử lý và lưu dữ liệu']],
+        layers: [], support: 'Commit offset sau khi lưu. Message replay vẫn cần loại trùng và upsert.',
+        outputs: [['MongoDB', 'Metadata có cấu trúc · upsert'], ['MinIO', 'Ảnh sản phẩm đã tải']],
+      },
+    },
+  },
+  backend: {
+    company: 'SGOD', period: { en: 'March 2025 to August 2025', vi: '03/2025 đến 08/2025' }, employmentType: internship, location,
+    stack: ['NestJS', 'Speech-to-Text', 'Elasticsearch', 'HTTP', 'gRPC', 'Clean Architecture', 'Hexagonal Architecture'],
+    en: {
+      role: 'Back End Developer',
+      summary: 'Developed a NestJS voice-search microservice integrating Speech-to-Text and Elasticsearch over HTTP/gRPC, following Clean and Hexagonal Architecture principles.',
+      points: [
+        ['Voice-search service', 'Developed and maintained a NestJS microservice for voice search. Service interfaces connected the search application logic to speech recognition and search integrations.'],
+        ['Speech and search flow', 'Integrated Speech-to-Text to turn speech into a text query, then used Elasticsearch search services for retrieval. The service coordinated these integrations through defined interfaces.'],
+        ['Service communication', 'Used HTTP and gRPC for communication with Speech-to-Text and Elasticsearch services. Kept service interfaces explicit so external integrations could be maintained separately from application logic.'],
+        ['Architecture boundaries', 'Applied Clean and Hexagonal Architecture principles to separate business logic from external dependencies. Integration concerns remained outside the application core instead of being mixed into use-case logic.'],
+      ],
+      note: 'This is a conceptual service flow. No traffic scale, latency reduction or availability guarantee is claimed.',
+      diagram: {
+        title: 'Voice search across explicit service boundaries',
+        steps: [['Voice request', 'Audio input'], ['NestJS service', 'Application logic · interfaces'], ['Search response', 'Retrieved results']],
+        layers: [], support: 'Clean + Hexagonal Architecture · integrations over HTTP / gRPC',
+        outputs: [['Speech-to-Text', 'Audio → text query'], ['Elasticsearch', 'Text query → search results']],
+      },
+    },
+    vi: {
+      role: 'Back End Developer',
+      summary: 'Phát triển voice-search microservice bằng NestJS, tích hợp Speech-to-Text và Elasticsearch qua HTTP/gRPC, theo nguyên tắc Clean và Hexagonal Architecture.',
+      points: [
+        ['Dịch vụ tìm kiếm bằng giọng nói', 'Phát triển và duy trì microservice tìm kiếm bằng giọng nói bằng NestJS. Các interface kết nối logic tìm kiếm của ứng dụng với dịch vụ nhận dạng giọng nói và công cụ tìm kiếm.'],
+        ['Luồng giọng nói và tìm kiếm', 'Tích hợp Speech-to-Text để chuyển giọng nói thành câu truy vấn văn bản, sau đó sử dụng dịch vụ tìm kiếm Elasticsearch để truy xuất kết quả. Service điều phối các tích hợp qua interface đã xác định.'],
+        ['Giao tiếp giữa các dịch vụ', 'Sử dụng HTTP và gRPC để giao tiếp với các dịch vụ Speech-to-Text và Elasticsearch. Giữ interface rõ ràng để bảo trì phần tích hợp độc lập với logic ứng dụng.'],
+        ['Ranh giới kiến trúc', 'Áp dụng nguyên tắc Clean và Hexagonal Architecture để tách logic nghiệp vụ khỏi dependency bên ngoài. Các vấn đề tích hợp nằm ngoài lõi ứng dụng thay vì trộn vào logic của use case.'],
+      ],
+      note: 'Đây là sơ đồ luồng dịch vụ ở mức khái niệm. Không đưa ra số liệu traffic, mức giảm latency hay bảo đảm availability.',
+      diagram: {
+        title: 'Tìm kiếm giọng nói với ranh giới dịch vụ rõ ràng',
+        steps: [['Yêu cầu giọng nói', 'Âm thanh đầu vào'], ['Dịch vụ NestJS', 'Logic ứng dụng · interface'], ['Phản hồi tìm kiếm', 'Kết quả truy xuất']],
+        layers: [], support: 'Clean + Hexagonal Architecture · tích hợp qua HTTP / gRPC',
+        outputs: [['Speech-to-Text', 'Âm thanh → truy vấn văn bản'], ['Elasticsearch', 'Truy vấn văn bản → kết quả tìm kiếm']],
+      },
+    },
+  },
+} satisfies Record<string, ExperienceRole>;
+
+export const employers = [
+  { name: 'Bosch', fullName: 'Bosch Global Software Technologies Vietnam', period: jobs.bosch.period, roles: ['bosch'] },
+  { name: 'SGOD', fullName: 'SGOD Solution And Technology Company Limited', period: { en: 'March 2025 to March 2026', vi: '03/2025 đến 03/2026' }, roles: ['sgoddata', 'backend'] },
+] as const satisfies readonly { name: string; fullName: string; period: Localized<string>; roles: readonly (keyof typeof jobs)[] }[];

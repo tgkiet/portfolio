@@ -140,7 +140,7 @@
   letter-spacing: -.04em;
   margin-bottom: 0;
 }
-.employer-title>time {
+.employer-title>span {
   color: var(--muted);
   font: 11px/1.5 ui-monospace,monospace;
   white-space: nowrap;
@@ -164,28 +164,28 @@
   top: 9px;
   transition: transform .2s;
 }
-.role:hover:before {
+.role:is(:hover,:focus-visible):before {
   transform: scale(1.4);
 }
-.role strong {
+.role h4 {
   font-size: 14px;
   font-weight: 700;
+  margin: 0;
+  line-height: 1.6;
   display: inline-flex;
   align-items: center;
   gap: 9px;
 }
-.role strong svg {
+.role h4 svg {
   transition: transform .23s;
 }
-.role:hover strong svg {
+.role:is(:hover,:focus-visible) h4 svg {
   transform: translate(4px,-4px);
 }
-.role time {
-  display: block;
-  margin-top: 4px;
-  color: var(--muted);
-  font: 11px ui-monospace,monospace;
-}
+.employer-name { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 5px 0 0; }
+.role-meta { display: flex; flex-wrap: wrap; gap: 5px 16px; margin-top: 5px; color: var(--muted); font: 12px/1.6 ui-monospace,monospace; }
+.role-meta>span:last-child { color: var(--accent); }
+.role:focus-visible { background: var(--panel); }
 .role p {
   font-size: 14px;
   color: var(--muted);

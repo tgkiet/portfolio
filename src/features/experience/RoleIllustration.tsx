@@ -1,9 +1,20 @@
-import type { Copy } from '../../content';
-import { Fragment } from 'react';
-import { ArrowRight } from 'lucide-react';
-const cx = (...values: Array<string | false | undefined>) => values.filter(Boolean).join(' ');
-export function RoleIllustration({ id, copy }: { id: string; copy: Copy;}) {
-  const a = copy.artwork;
-  const isBosch = id === 'bosch', isBackend = id === 'backend'; const values = isBosch ? ['SharePoint', 'Dataflow Gen2', 'Lakehouse'] : isBackend ? [a.roleSpeech, a.roleService, 'Elasticsearch'] : [a.roleCatalog, 'Kafka', 'MongoDB + MinIO'];
-  return <div className={cx('role-art', isBosch && 'role-bosch', isBackend && 'role-backend')} role="img" aria-label={a.roleDescription + ' ' + values.join(', ')}><div className="role-art-title">{isBosch ? a.roleBosch : isBackend ? a.roleBackend : a.roleData}</div><div className="role-art-nodes">{values.map((v, i) => <Fragment key={v}><div><span>0{i + 1}</span><strong>{v}</strong></div>{i < values.length - 1 && <ArrowRight size={22} />}</Fragment>)}</div><span className="role-art-foot">{a.roleCaption}</span></div>;
+import { useId } from 'react';
+import { jobs } from '../../content';
+import type { Copy, JobId, Language } from '../../content';
+
+export function RoleIllustration({ id, lang, copy }: { id: JobId; lang: Language; copy: Copy }) {
+  const titleId = useId();
+  const diagram = jobs[id][lang].diagram;
+  return <figure className={`experience-flow experience-flow-${id}`} aria-labelledby={titleId}>
+    <figcaption><h2 id={titleId}>{diagram.title}</h2><span>{copy.artwork.roleCaption}</span></figcaption>
+    <ol className="experience-flow-steps">{diagram.steps.map(([title, detail], i) => <li key={title}>
+      <span className="flow-order" aria-hidden="true">0{i + 1}</span><h3>{title}</h3><p>{detail}</p>
+      {i === 2 && diagram.layers.length > 0 && <div className="flow-layers">{diagram.layers.map(layer => <span key={layer}>{layer}</span>)}</div>}
+      {i < diagram.steps.length - 1 && <span className="flow-arrow" aria-hidden="true">→</span>}
+    </li>)}</ol>
+    <div className="experience-flow-delivery">
+      <p className="flow-support">{diagram.support}</p>
+      <dl className="flow-outputs">{diagram.outputs.map(([title, detail]) => <div key={title}><dt>{title}</dt><dd>{detail}</dd></div>)}</dl>
+    </div>
+  </figure>;
 }
