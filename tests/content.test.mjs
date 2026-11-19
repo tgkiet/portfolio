@@ -46,14 +46,14 @@ test('Every role and note has matching EN and VI content structure', () => {
 
 test('Project facts and caveats remain grounded', () => {
   assert.match(projects.weather.en.limitations, /not 52 independent monitoring stations/);
-  assert.match(projects.weather.en.intro, /52 configured locations/);
+  assert.match(projects.weather.en.intro, /52 query locations/);
   assert.match(projects.weather.en.quality.join(' '), /32 dbt tests/);
   assert.match(projects.tiki.en.decisions.join(' '), /manual offset commits/i);
 });
 
 test('Research and roles stay in scope', () => {
   assert.deepEqual(Object.keys(jobs), ['bosch', 'sgoddata', 'backend']);
-  assert.deepEqual(research.map(r => r.venue), ['STAIS', 'AIKING', 'HUIT']);
+  assert.deepEqual(research.map(r => r.venue), ['STAIS', 'STAIS', 'AIKING', 'HUIT']);
   assert.equal(toolGroups.length, 4);
   assert.equal(jobs.bosch.company, 'Bosch');
 });

@@ -4,7 +4,7 @@
 
 ## Product
 
-Personal editorial portfolio of Tran Gia Kiet, Data & Analytics Engineer. Design baseline is **Data Foundry Review 09**. Keep English and dark theme as defaults, Vietnamese and light available. Intro only once per browser session. Home gives a concise but substantive overview; Notes and case studies are independent pages.
+Personal editorial portfolio of Tran Gia Kiet, Data Engineer. Design baseline is **Data Foundry Review 09**. Keep English and dark theme as defaults, Vietnamese and light available. Intro only once per browser session. Home gives a concise but substantive overview; Notes and case studies are independent pages.
 
 ## Architecture
 

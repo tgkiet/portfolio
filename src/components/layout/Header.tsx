@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { LocalLink } from '../ui/Primitives';
+import { profile } from '../../content';
 import type { Copy, Language, Theme, ScrollToSection, HomeSection } from '../../content';
 
-const cvUrl = `${import.meta.env.BASE_URL}Tran_Gia_Kiet_CV.pdf`;
+const cvFilename = profile.cv.slice(1);
+const cvUrl = `${import.meta.env.BASE_URL}${cvFilename}`;
 type HeaderProps = { copy: Copy; lang: Language; theme: Theme; setLang: (lang: Language) => void; setTheme: (theme: Theme) => void; route: string; scrollTo: ScrollToSection;};
 export function Header({ copy, lang, theme, setLang, setTheme, route, scrollTo }: HeaderProps) {
   const toggle = useRef<HTMLButtonElement>(null);
@@ -27,7 +29,7 @@ export function Header({ copy, lang, theme, setLang, setTheme, route, scrollTo }
       <LocalLink to="/notes" aria-current={route.startsWith('/notes') ? 'page' : undefined}>{copy.nav.notes}</LocalLink>
     </nav>
     <div className="header-tools">
-      <a className="resume-tool" href={cvUrl} download="Tran_Gia_Kiet_CV.pdf" aria-label={copy.nav.resume}><Download size={15} aria-hidden="true" /><span>{copy.nav.resume}</span></a>
+      <a className="resume-tool" href={cvUrl} download={cvFilename} aria-label={copy.nav.resume}><Download size={15} aria-hidden="true" /><span>{copy.nav.resume}</span></a>
       <button className="square-tool language" onClick={() => setLang(lang === 'en' ? 'vi' : 'en')} aria-label={copy.nav.language}>{lang.toUpperCase()}</button>
       <button className="square-tool" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? copy.nav.light : copy.nav.dark}>{theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}</button>
       <button ref={toggle} className="square-tool nav-toggle" aria-label={menuOpen ? copy.nav.closeMenu : copy.nav.openMenu} aria-expanded={menuOpen} aria-controls="mobile-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>
@@ -36,7 +38,7 @@ export function Header({ copy, lang, theme, setLang, setTheme, route, scrollTo }
     <nav className={menuOpen ? 'mobile-navigation open' : 'mobile-navigation'} id="mobile-navigation" aria-label={copy.nav.mobile} hidden={!menuOpen}>
       {links.map(([id, label]) => <button key={id} aria-current={activeSection === id ? 'true' : undefined} onClick={() => section(id)}>{label}<ArrowUpRight size={17} /></button>)}
       <LocalLink to="/notes" aria-current={route.startsWith('/notes') ? 'page' : undefined} onClick={() => setMenuOpen(false)}>{copy.nav.notes}<ArrowUpRight size={17} /></LocalLink>
-      <a href={cvUrl} download="Tran_Gia_Kiet_CV.pdf" onClick={() => setMenuOpen(false)}>{copy.nav.resume}<Download size={17} /></a>
+      <a href={cvUrl} download={cvFilename} onClick={() => setMenuOpen(false)}>{copy.nav.resume}<Download size={17} /></a>
     </nav>
   </header>;
 }

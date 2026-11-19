@@ -13,7 +13,7 @@ export default function ExperiencePage({ id, lang, copy, scrollTo }: { id: strin
   const company = employers.find(employer => employer.name === job.company)!;
   return <main id="main" tabIndex={-1} className="subpage experience-page"><div className="container">
     <PageBack copy={copy} to="/" onBack={() => scrollTo('experience')} label={copy.detail.experienceBack} />
-    <CaseHeader tag={job.company + ' · ' + job.period[lang]} title={d.role} intro={d.summary} />
+    <CaseHeader tag={job.company + ' · ' + job.period[lang]} title={d.role} intro={'overview' in d ? d.overview : d.summary} />
     <div className="experience-meta"><span>{job.employmentType[lang]}</span><span>{job.location[lang]}</span><span>{company.fullName}</span></div>
     <CaseContents label={copy.detail.work} items={d.points.map(([title], i) => ['responsibility-' + (i + 1), title])} />
     <RoleIllustration id={id} lang={lang} copy={copy} />

@@ -8,7 +8,7 @@ import type { Copy, Language } from '../../content';
 
 export function WeatherCase({ lang, copy }: { lang: Language; copy: Copy;}) {
   const d = projects.weather[lang]; const [stage, setStage] = useState(0);
-  return <><CaseHeader copy={copy} tag={copy.work.personal} title={d.title} intro={d.intro} />
+  return <><CaseHeader copy={copy} tag={copy.work.personal + ' · ' + projects.weather.role} title={d.title} intro={d.intro} />
     <CaseContents label={copy.detail.onPage} items={[['overview', copy.detail.overview], ['architecture', copy.detail.architecture], ['quality', copy.detail.quality], ['decisions', copy.detail.decisions], ['scope', copy.detail.scope]]} />
     <div className="case-visual"><WeatherArt copy={copy} large /></div>
     <div className="case-stats">{d.stats.map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}</div>
