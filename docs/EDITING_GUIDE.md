@@ -23,7 +23,7 @@ The source of truth for written content is **`src/content/`**. Edit the English 
 | Foundry sample records | `src/content/foundry.ts` | Synthetic orders; update totals/feedback in both languages and the model tests together |
 | Project illustration labels | `src/content/ui.ts` | `ui.en/vi.artwork`; keep sample-chart and illustration labels explicit |
 | Mobile and reduced motion | `src/styles/responsive.css` | Viewport rules and motion fallback |
-| Resume download | `public/Tran_Gia_Kiet_CV.pdf` | Replace with the same filename |
+| Resume download | `public/CV_Tran_Gia_Kiet.pdf` | Replace with the same filename |
 | Favicon | `public/favicon.svg` | Vector icon |
 
 ### Editing workflow

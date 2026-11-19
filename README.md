@@ -1,6 +1,8 @@
 # Tran Gia Kiet Portfolio v8.1.1
 
-Personal portfolio for a Data & Analytics Engineer. Built with **React 19, Vite 7, TypeScript, Motion for React (Framer Motion)** and **Lucide React**. Static frontend only. English and dark theme are the defaults; Vietnamese and light theme are available.
+Personal portfolio for Tran Gia Kiet, a Data Engineer working across ELT, streaming, analytics engineering and BI. Built with React, TypeScript and Vite.
+
+React 19, Vite 7, Motion for React (Framer Motion) and Lucide React. Static frontend only. English and dark theme are the defaults; Vietnamese and light theme are available.
 
 **Design baseline:** approved Data Foundry Review 09. Preserve its layout, content hierarchy, technical illustrations and restrained interactions. This is production source, not a packaged prototype or screenshot.
 

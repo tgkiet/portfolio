@@ -82,7 +82,7 @@ export default function App() {
       else if (section === 'experience' && isJobId(id)) title = `${ui[lang].nav.experience} · ${jobs[id].company} · ${jobs[id][lang].role}`;
       else if (section === 'notes' && isNoteId(id)) title = notes[id][lang].title;
     }
-    document.title = `${title} | ${profile.name}`;
+    document.title = route === '/' ? `${profile.name} | Data Engineer` : `${title} | ${profile.name}`;
   }, [route, lang]);
 
   const segments = route.split('/').filter(Boolean);

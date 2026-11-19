@@ -3,6 +3,7 @@ import type { Localized } from './types';
 type RoleCopy = {
   role: string;
   summary: string;
+  overview?: string;
   points: [string, string][];
   note: string;
   diagram: {
@@ -27,39 +28,41 @@ const location = { en: 'Ho Chi Minh City, Vietnam', vi: 'TP. Hồ Chí Minh, Vi�
 export const jobs = {
   bosch: {
     company: 'Bosch', period: { en: 'August 2026 to Present', vi: '08/2026 đến hiện tại' }, employmentType: internship, location,
-    stack: ['Microsoft Fabric', 'Dataflow Gen2', 'SharePoint', 'Fabric Lakehouse', 'Microsoft Fabric Notebooks', 'PySpark', 'SQL'],
+    stack: ['Microsoft Fabric', 'Dataflow Gen2', 'SharePoint', 'Azure SQL Database', 'Fabric Lakehouse', 'Medallion Architecture', 'Microsoft Fabric Notebooks', 'PySpark', 'SQL', 'Fabric pipelines', 'Power Automate'],
     en: {
       role: 'Data Analyst (Audit - Metric)',
-      summary: 'Built quality-metric ELT workflows with Microsoft Fabric Dataflow Gen2 and Lakehouse, working with Notebooks, PySpark and SQL for data preparation and validation. Supported defect analysis, dashboards and monthly reporting.',
+      summary: 'Fabric ELT from SharePoint and Azure SQL Database into Lakehouses; PySpark ETL in Notebooks, SQL validation, Power Automate submission tracking and monthly reporting.',
+      overview: 'Data Analyst internship focused on Fabric ELT, PySpark transformation, data validation and quality-metric reporting.',
       points: [
-        ['ELT and data consolidation', 'Built automated ELT pipelines with Microsoft Fabric Dataflow Gen2, extracting and consolidating quality-metric data from SharePoint folders and other sources into a centralized Fabric Lakehouse.'],
-        ['Lakehouse and data preparation', 'Worked with Bronze, Silver and Gold layers to organize raw data, preparation and reporting outputs. Used Microsoft Fabric Notebooks and PySpark in the data preparation workflow, with SQL for validation and dashboard queries.'],
-        ['Audit and reporting', 'Conducted defect analysis, maintained quality-metric dashboards and supported monthly stakeholder reports. Collaborated on workflow tracking and data submission so reporting work stayed connected to its source inputs.'],
+        ['ELT ingestion and Lakehouse', 'Built automated Microsoft Fabric ELT pipelines, including Dataflow Gen2 workflows, to ingest data from SharePoint and Azure SQL Database into Lakehouses organized with Bronze, Silver and Gold layers.'],
+        ['PySpark transformation and SQL', 'Built a PySpark-based ETL pipeline in Fabric Notebooks to extract and transform data from tables underlying a semantic model. Used SQL for data validation and query optimization.'],
+        ['Submission tracking and reporting', 'Integrated Fabric pipelines with Power Automate for submission tracking. Conducted defect analysis and maintained dashboards for monthly quality-metric reporting.'],
       ],
       note: 'The diagram describes the workflow at a conceptual level. No confidential datasets, internal dashboards or operational metrics are published.',
       diagram: {
         title: 'Quality metrics, from source to reporting',
-        steps: [['SharePoint + other sources', 'Extract and consolidate'], ['Dataflow Gen2', 'Automated ELT'], ['Fabric Lakehouse', 'Medallion layers']],
+        steps: [['SharePoint + Azure SQL Database', 'Extract and consolidate'], ['Fabric ELT', 'Dataflow Gen2 · Notebooks / PySpark'], ['Fabric Lakehouse', 'Medallion layers']],
         layers: ['Bronze', 'Silver', 'Gold'],
-        support: 'Lakehouse data preparation: Fabric Notebooks · PySpark · SQL',
-        outputs: [['Validation', 'SQL checks and dashboard queries'], ['Audit & reporting', 'Defect analysis · quality metrics · monthly reports']],
+        support: 'Fabric pipelines + Power Automate: submission tracking. Notebooks / PySpark and SQL support preparation and validation.',
+        outputs: [['Validation', 'SQL validation and query optimization'], ['Audit & reporting', 'Defect analysis · quality metrics · monthly reports']],
       },
     },
     vi: {
       role: 'Data Analyst (Audit - Metric)',
-      summary: 'Xây dựng luồng ELT cho dữ liệu chỉ số chất lượng với Microsoft Fabric Dataflow Gen2 và Lakehouse; sử dụng Notebooks, PySpark và SQL trong quá trình chuẩn bị, kiểm tra dữ liệu. Hỗ trợ phân tích defect, dashboard và báo cáo hằng tháng.',
+      summary: 'ELT trên Fabric từ SharePoint và Azure SQL Database vào Lakehouse; ETL bằng PySpark trong Notebooks, kiểm tra dữ liệu bằng SQL, theo dõi nộp dữ liệu qua Power Automate và báo cáo hằng tháng.',
+      overview: 'Kỳ thực tập Data Analyst tập trung vào ELT trên Fabric, biến đổi dữ liệu với PySpark, kiểm tra dữ liệu và báo cáo chỉ số chất lượng.',
       points: [
-        ['ELT và tổng hợp dữ liệu', 'Xây dựng pipeline ELT tự động bằng Microsoft Fabric Dataflow Gen2, trích xuất và tổng hợp dữ liệu chỉ số chất lượng từ các thư mục SharePoint cùng những nguồn khác vào Fabric Lakehouse tập trung.'],
-        ['Lakehouse và chuẩn bị dữ liệu', 'Làm việc với các lớp Bronze, Silver và Gold để tổ chức dữ liệu thô, dữ liệu chuẩn bị và đầu ra phục vụ báo cáo. Sử dụng Microsoft Fabric Notebooks và PySpark trong quy trình chuẩn bị dữ liệu; dùng SQL để kiểm tra và hỗ trợ truy vấn dashboard.'],
-        ['Audit và báo cáo', 'Phân tích defect, duy trì dashboard chỉ số chất lượng và hỗ trợ báo cáo hằng tháng cho các bên liên quan. Phối hợp theo dõi quy trình và việc gửi dữ liệu để kết nối báo cáo với dữ liệu đầu vào.'],
+        ['Thu thập ELT và Lakehouse', 'Xây dựng pipeline ELT tự động trên Microsoft Fabric, gồm các luồng Dataflow Gen2, để nạp dữ liệu từ SharePoint và Azure SQL Database vào Lakehouse theo ba lớp Bronze, Silver và Gold.'],
+        ['Biến đổi với PySpark và SQL', 'Xây dựng pipeline ETL bằng PySpark trong Fabric Notebooks để trích xuất và biến đổi dữ liệu từ các bảng nền của một semantic model. Sử dụng SQL để kiểm tra dữ liệu và tối ưu truy vấn.'],
+        ['Theo dõi nộp dữ liệu và báo cáo', 'Tích hợp các pipeline Fabric với Power Automate để theo dõi việc nộp dữ liệu. Thực hiện phân tích defect và duy trì dashboard phục vụ báo cáo chỉ số chất lượng hằng tháng.'],
       ],
       note: 'Sơ đồ mô tả quy trình ở mức khái niệm. Không công khai dữ liệu mật, dashboard nội bộ hay số liệu vận hành.',
       diagram: {
         title: 'Từ dữ liệu nguồn đến báo cáo chất lượng',
-        steps: [['SharePoint + nguồn khác', 'Trích xuất và tổng hợp'], ['Dataflow Gen2', 'ELT tự động'], ['Fabric Lakehouse', 'Các lớp Medallion']],
+        steps: [['SharePoint + Azure SQL Database', 'Trích xuất và tổng hợp'], ['Fabric ELT', 'Dataflow Gen2 · Notebooks / PySpark'], ['Fabric Lakehouse', 'Các lớp Medallion']],
         layers: ['Bronze', 'Silver', 'Gold'],
-        support: 'Chuẩn bị dữ liệu Lakehouse: Fabric Notebooks · PySpark · SQL',
-        outputs: [['Kiểm tra dữ liệu', 'SQL và truy vấn dashboard'], ['Audit và báo cáo', 'Phân tích defect · chỉ số chất lượng · báo cáo hằng tháng']],
+        support: 'Fabric pipelines + Power Automate: theo dõi nộp dữ liệu. Notebooks / PySpark và SQL hỗ trợ chuẩn bị, kiểm tra dữ liệu.',
+        outputs: [['Kiểm tra dữ liệu', 'Kiểm tra SQL và tối ưu truy vấn'], ['Audit và báo cáo', 'Phân tích defect · chỉ số chất lượng · báo cáo hằng tháng']],
       },
     },
   },
