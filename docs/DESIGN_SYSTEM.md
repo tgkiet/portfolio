@@ -1,66 +1,46 @@
-# Portfolio v8 design system
+# Design system
 
-Visual foundation: approved **Data Foundry, Design Review 09**. This document captures the current product, not a proposal to replace it.
+Approved identity: **Data Foundry Review 09**, with the v8.1.1 and Experience refinements retained. This document describes the current CSS and interaction contract; it is not a redesign brief.
 
-## Design language
+## Palette and tokens
 
-A personable editorial portfolio with a clear engineering signature. The ELT Workbench is the primary interactive moment. Project artwork helps visitors understand how the Weather and Tiki work is used. Experience and research remain calm, readable and factual. Avoid artificial dashboard numbers, excessive badges, decorative slash/dash labels, neon gradients, random 3D objects and oversized clipped text.
-
-## Tokens
-
-Edit `src/styles/tokens.css`, not scattered inline colors.
+Edit semantic variables in `src/styles/tokens.css` rather than scattering component colors.
 
 | Role | Dark | Light |
-|---|---|---|
+| --- | --- | --- |
 | Background | `#111d22` | `#f3f1e9` |
 | Main text | `#f1f4eb` | `#1c3033` |
 | Secondary text | `#aab9b9` | `#4f6465` |
 | Accent | `#ffa67a` | `#aa482c` |
 | Subtle border | `#3a4e52` | `#becbc5` |
 
-The background is continuous across Home, Research and About. Specialized project illustrations use their own **contained** palettes rather than flipping an entire section theme.
+The token file also defines panels/surfaces, lime interaction color, card borders and contained Weather/Tiki palettes. The page background is continuous across Home sections. Project illustrations use contained palettes, not whole-section theme changes. Panel radius is **2px** (`--radius-panel`), control radius **4px** (`--radius-control`); preserve these conventions.
 
 ## Type and layout
 
-`src/styles/base.css` defines the font stack with safe system fallbacks. Large headings use tighter letter spacing and controlled line height. Mono is restricted to technical UI labels and metadata. The Home section grid uses a consistent 5:7 editorial relationship on desktop; mobile turns into a natural reading column, not a miniature dashboard. Education prioritizes degree, institution, GPA, then expected 2027.
+The font stack is Inter, Instrument Sans, Segoe UI, Arial, sans-serif; these are names/fallbacks, not downloaded fonts. Italic display emphasis uses Georgia/Times New Roman. Mono is for technical labels and metadata. Base body text is 16px/1.6; detailed reading copy has a longer line-height. Headings use the existing tight tracking and responsive sizes. Do not replace the type scale or depend on one machine having Inter installed.
 
-## Motion
+`base.css` sets a 1440px maximum container and responsive gutters. `home.css` uses the editorial 5:7 split for section introductions/content; the Hero has its own 46%/54% columns in `hero.css`. At 850px and below Home splits stack and the mobile menu replaces desktop navigation. At 620px and below the Hero/Foundry become more compact, tool groups stack, and project illustrations reflow. Other concern styles include 365px, 850px and 1100px adaptations; inspect the actual rule that owns the affected surface rather than applying one universal breakpoint.
 
-* Motion is used for section reveals, route transitions and the Foundry stage-order change.
-* CSS handles project hover depth and small micro-interactions.
-* ELT Workbench uses timed state updates with cleanup and an explicit completion status.
-* Motion never conceals essential text. Touch visitors can see all content without hover.
-* Reduced motion removes nonessential animation and accelerates the demo.
-* Never add GSAP or another library unless a required interaction demonstrably cannot be built with CSS or existing Motion.
+Keep Home concise and section order unchanged. Two project previews link directly to their case studies. Experience stays a grouped timeline: Bosch has one role, SGOD two. Company, role, period and plain internship status remain distinct. Research stays an editorial list with four stable IDs and original paper titles. Education shows the degree, institution, exact expected range and GPA without inventing proficiency/achievement graphics.
 
-## UX and quality gates
+## Foundry and technical illustrations
 
-Navigation to an Experience or project should take one click from Home. Notes remain an independent reading destination. Interactive controls must have focus indicators and readable labels. The foundry Run button, progress and log stay in normal document flow, so they cannot overlap across breakpoints. Keep EN and VI equal in function, not necessarily identical in length.
+The four Foundry stages remain the primary interaction. Desktop uses four stage tiles; phones use a compact 2×2 layout. Mode/run/reset, comparison, progress and status stay in document flow. Stage inspection or the native disclosure reveals sample records; reset/mode changes close it. The visible sample label and real fixture-derived counts/totals must stay accurate. ELT loads raw records, ETL loads cleaned records. Do not replace the working model with animated labels.
 
-Motion and visual audit: see `docs/SKILLS_AUDIT.md` and `docs/QA_REPORT.md`.
+Weather/Tiki diagrams are distinct, localized and explicitly illustrative. Phone annotations are generally 11px; commit guidance is 12px. Tiki row status reflows below URLs. Preserve forecast and synthetic-data caveats. Employer figures use theme tokens and semantic source/service/output structures: Bosch Medallion/preparation/reporting, SGOD collection/storage/replay, Backend application core and integrations. These are conceptual workflows, not screenshots of private systems.
 
-## v8.1 polish
+## Motion and access
 
-The editorial grid, continuous page background and peach accent remain the foundation. The interactive Foundry uses semantic theme colors and a real transformation of an explicitly synthetic five-order fixture. Stage inspection remains available without running the demonstration; changing modes or resetting cancels its timer. The raw, clean and grouped views reserve space to reduce movement during processing.
+- Motion handles section reveals, route transitions and Foundry stage-order positioning. CSS handles small hover/focus cues. Keep meaningful motion and existing durations; add no animation runtime without an approved need.
+- `useReducedMotion` disables/shortens nonessential Motion effects and accelerates the Foundry timer. `responsive.css` also shortens CSS animations/transitions and removes smooth scrolling under reduced motion. `foundry.css` removes the active-stage lift.
+- Intro has three greeting lines, character typing, Skip/Escape and session behavior. Full text is displayed under reduced motion. Do not add replacement slogans or a fourth line.
+- Buttons/links/disclosures need names, visible focus and touch-usable targets. Header/mode/run/reset controls are at least 44px high; mobile stage buttons have a 96px minimum. Do not assume every inline link must be a button-sized box.
+- Preserve skip navigation, lazy-route heading focus, section-heading focus, contextual return links, menu Escape/focus return and readable non-hover states. Touch visitors must receive the content without hovering.
+- Semantic contrast regressions are checked in `tests/theme-contrast.test.mjs`; this does not certify every pixel/state or a full WCAG audit. Follow the [manual QA checklist](RUNBOOK.md#manual-browser-qa).
 
-Weather uses a contained teal forecast workspace with a labeled synthetic chart and Telegram delivery. Tiki uses a warm catalog operations surface with URL discovery, storage and offset commit order. Both illustrations are translated, theme-aware and kept in document flow rather than overlapping tilted windows. Preview details are illustrative, with descriptive accessible names; production facts remain in the adjacent project summaries and case studies.
+## Assets and constraints
 
-Desktop Selected Work remains compact. At tablet widths each project becomes a single column before the art or prose is squeezed. Mode controls, stages, navigation tools and case-section controls retain 44px or larger touch heights. Motion uses short transform/color transitions and the existing Motion package; no new animation dependency or continuous preview animation is introduced.
+`public/social-preview.png` is a static 1200×630 image; its editable source is `docs/assets/social-preview.svg`. Typography and pipeline geometry follow the existing identity. Hash routes share this image. Preserve it unless the task explicitly includes changing it; changing an SVG does not automatically regenerate the PNG.
 
-## Selective refinement rules
-
-Foundry is pipeline-first. The four visual stages are the primary interface; sample records are disclosed through stage inspection or a native details control. Reset and mode changes close the inspector. The visible Foundry disclaimer is reduced to the discreet “Sample data” / “Dữ liệu minh họa” text. Stage graphics use the actual sample record/group counts; progress is semantic HTML. Stage reorder uses a short position transition, disabled for reduced motion.
-
-Corners are shared tokens: `--radius-panel: 2px` for large panels/artwork and `--radius-control: 4px` for buttons, tabs, summaries and inputs. Preserve square editorial structures; do not add pills or large-radius cards. Hero desktop typography follows the v8 baseline while keeping the wider container. Research hover does not move text, and contact spacing remains compact without reducing its expressive type scale.
-
-## v8.1.1 scoped production refinements
-
-At 620px and below, Hero spacing and Foundry stage tiles are compacted while preserving the visible four-stage sequence, comparison, run/reset and status. Sample records still use the existing stage/disclosure interaction; no new hidden mode or duplicated mobile component is introduced. Controls retain at least 44px height. Important illustration annotations use 11px and commit guidance uses 12px, with Tiki row statuses reflowing below URLs. Desktop rules remain unchanged.
-
-Introduction contains three greeting lines in each language, with no closing slogan. The original typing, Skip/Escape, focus and session behaviors remain. The static homepage social image is `public/social-preview.png` (1200×630), authored from `docs/assets/social-preview.svg` using the existing palette, Arial sans-serif and Georgia italic typography. Hash routes share this homepage preview.
-
-## Experience refinement
-
-Home retains the editorial 5:7 split and grouped timeline: Bosch has one role, SGOD has two. Each linked role has its own title, period, plain internship label and approved technical summary. Company legal names remain secondary to the short brands. Home and detail pages use the same typed job records.
-
-Experience detail pages use semantic, localized workflow figures with visible source/service stages, supporting tools and output branches. Bosch includes Medallion layers and Notebooks/PySpark/SQL; SGOD data separates messaging, storage and replay decisions; backend distinguishes the NestJS application core from speech/search integrations. These are conceptual diagrams using theme tokens, not internal system screenshots. At phone widths the flow becomes vertical; at tablet widths responsibility text becomes a reading column. Panel/control radii stay 2px/4px. Section navigation reuses existing heading-focus behavior.
+No decorative gradients/glass, decorative em dashes, gratuitous badges/cards, fake live metrics, filler slogans, duplicated dashboard composition, oversized clipped text or unsupported claims. Do not invent private employer interfaces, reviews, performance numbers or paper titles. Official titles and approved brief choices take precedence over generic design-skill warnings. Historical rationale/measurements are in [Archive](Archive/), not current layout requirements.

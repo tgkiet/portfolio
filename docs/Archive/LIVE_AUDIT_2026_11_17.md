@@ -1,5 +1,7 @@
 # Production audit: trangiakiet.pages.dev
 
+> Historical record of an earlier revision. Its results, paths and limitations describe that revision; do not use its setup or release instructions as current guidance. Start with the [current README](../../README.md) and [Runbook](../RUNBOOK.md).
+
 Target: https://trangiakiet.pages.dev/ · Date: 2026-11-17
 
 ## Verdict and evidence

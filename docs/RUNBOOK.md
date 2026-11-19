@@ -1,96 +1,98 @@
-# Runbook: local development, verification and migration
+# Runbook
 
-## 1. First run
+Operational authority for local work, verification and the owner's Cloudflare Pages setup. Start with [README](../README.md); architecture and editing details live in their own documents. Historical results in [Archive](Archive/) do not substitute for a new check.
 
-Use Node.js **22 or newer** and npm.
+## Requirements and local development
+
+Use Node.js **22.12 or newer** and npm. Node 22.22.2 was used for this maintenance verification. The Vite 7/plugin engine range requires at least Node 22.12 on the Node 22 line; the content scripts also use Node's built-in TypeScript stripping flag. Python 3 is needed only for the retained legacy installer, not the application/build.
+
+From the repository root:
 
 ```bash
-npm install
-npm run check:content
-npm run test
-npm run typecheck
+npm ci
 npm run dev
 ```
 
-Vite prints the local URL, normally `http://localhost:5173`. A fresh machine needs internet access to download dependencies. Run `npm run build` and `npm run preview` before deployment. Commit the generated `package-lock.json` after a successful `npm install`.
+`npm ci` uses the tracked `package-lock.json` and requires registry access when dependencies are not cached. It replaces `node_modules`; do not use it to hide a package/lock mismatch. Use `npm install` only for an intentional dependency/lockfile change, then review that diff. Vite prints its URL (normally port 5173). The package's dev/preview scripts bind `0.0.0.0`; append `-- --host 127.0.0.1` to restrict a local session to loopback.
 
-## 2. Move v8 into the repository with `.git`
+## Commands and what they prove
 
-**Do not unzip over `.git` or delete the repository directory.**
+| Command | Actual implementation / scope |
+| --- | --- |
+| `npm run check:content` | `scripts/validate-content.mjs`; required assets/records, four distinct research IDs, selected facts and content guardrails |
+| `npm run test` | `node --experimental-strip-types --test tests/*.test.mjs`; all five flat native test files |
+| `npm run typecheck` | `tsc --noEmit` with real installed package types |
+| `npm run build` | TypeScript check then Vite output in `dist/`; does not run content validation/native tests |
+| `npm run check` | Content validation, native tests, typecheck |
+| `npm run check:all` | `check` followed by production `build` |
+| `npm run preview` | Serves the built `dist/` (normally port 4173); not a production hosting service |
+| `git diff --check` | Diff whitespace/errors; not semantic or link validation |
 
-```bash
-cd /path/to/portfolio_inocean
-git status
-git switch -c upgrade/portfolio-v8
-```
+Tests cover translation shapes and selected content, role grouping/dates, CV signature/path, social image/metadata, education/brand/Bosch/Weather/research/skills regressions, the pure Foundry model, hash/preference helpers and semantic color pairs. Related assertions intentionally overlap across general content and CV-alignment regressions. They do not mount React or automatically verify UI timers, focus, menu operation, downloads, every contrast state or external evidence availability.
 
-Make sure `git status` is clean. If there are changes, commit or stash them **before** migration. Unzip v8 into a different folder, then run from the **unpacked v8 folder**:
+For a clearer native assertion report, run an individual file directly, for example `node --experimental-strip-types tests/content-alignment.test.mjs`. No separate browser-test framework/script is tracked; manual checks below remain required for UI/behavioral work.
 
-macOS or Linux:
-
-```bash
-python3 scripts/install_into_repo.py /path/to/portfolio_inocean
-```
-
-Windows PowerShell:
-
-```powershell
-py scripts\install_into_repo.py "C:\path\to\portfolio_inocean"
-```
-
-The script refuses a dirty repository and checks for `.git`. It copies current source, test suite, README, docs and config and removes only the known superseded v6 entry files (`src/App.jsx`, `src/main.jsx`, `src/content.js`, `src/styles.css`, `vite.config.js`). It never enters or replaces `.git`. It may overwrite existing v8 filenames, which is why the clean-tree check matters. It does not remove unrelated or unknown legacy files: review `git status` and any older v5 folders before committing. `package-lock.json` is generated or updated by `npm install` and must be committed after checks pass.
-
-Back in the repo:
+## Production bundle preview
 
 ```bash
-npm install
 npm run check:all
-npm run dev
-git status
+npm run preview -- --host 127.0.0.1
 ```
 
-Review changes, confirm no old preview HTML or accidental assets remain, then:
+After source changes, rebuild before treating preview as evidence. Confirm `dist/index.html`, generated assets and `dist/CV_Tran_Gia_Kiet.pdf` exist. Open the preview, including a direct `#/projects/weather` or `#/experience/backend` URL. Both CV controls must request the root filename with a PDF response, not a successful HTML fallback; inspect the actual bytes/opened document/download. `index.html` supplies one shared static OG/Twitter preview.
 
-```bash
-git add -A
-git commit -m "Refactor portfolio to v8 architecture"
-git push -u origin upgrade/portfolio-v8
-```
+## Manual browser QA
 
-You can open a Pull Request to `main` instead of pushing directly. Retain `.gitignore` and **do not commit `node_modules` or `dist`**.
+Scale checks to the change, while preserving these acceptance criteria:
 
-## 3. Required manual QA
+- Inspect 320/390px phones, 768/1024px tablet and 1440px desktop; include relevant breakpoint edges. Check EN/VI and Dark/Light on Home, Weather, Tiki, all three Experience pages, Notes index/articles and unknown-route fallback when routing changes.
+- Verify direct hash links, Back/Forward, heading/section focus, skip link, contextual Work/Experience returns, Notes links and preference changes retaining the route.
+- Check the first Home visit (including Home reached from a detail), automatic Intro completion, Skip/Escape, once-per-session reload and reduced motion. Blocked/cleared storage may cause a replay on reload; it must not crash the app.
+- Exercise Foundry ELT/ETL, raw versus cleaned load, stage inspection/disclosure, completion/total, replay, reset, mode-change cancellation and navigation during a run. Exercise Weather stage selection.
+- Open/close the mobile menu, use Escape and keyboard activation, inspect focus rings and touch-usable targets. Check overlap/overflow, language wrapping, confidential/synthetic-data caveats and current CV downloads.
+- Test normal/reduced motion. Inspect lazy-route loading/error behavior where relevant, console/runtime failures and failed network requests. A resized screenshot is not a physical touch-device test.
 
-* Mobile: 320 px and 390 px. Tablet: 768 px. Desktop: 1024 px and 1440 px.
-* Dark and Light. English and Vietnamese on Home and every detail page.
-* ELT and ETL toggle, Run example, progress/log; change mode during a run.
-* Navigation, GitHub Pages hash deep links, Back/Forward, resume download.
-* First Home visit shows Introduction once per browser session. Skip, keyboard and reduced motion work.
-* Weather stage selection; Weather and Tiki content caveats; all three Experience pages; Notes index and articles.
-* Focus visibility, tap target sizes, no horizontal scrolling, no overlapping elements.
-* Throttle network to check lazy route loading. Check browser console.
+Save temporary screenshots, downloads and raw QA JSON under `/tmp`; inspect representative images rather than committing every matrix capture. Record browser/version, widths, states and what actually ran. Do not claim physical devices, Safari/Firefox, assistive-technology coverage, Lighthouse or field vitals without doing those checks.
 
-## 4. GitHub Pages
+## Production configuration
 
-1. Ensure the main branch receives the tested version.
-2. GitHub repo: **Settings → Pages → Build and deployment → GitHub Actions**.
-3. Workflow: `.github/workflows/deploy.yml`, triggered on pushes to `main`.
-4. Open the published URL and test `#/projects/weather`, `#/experience/backend`, `#/notes`.
+The owner confirms:
 
-`base: './'` in `vite.config.ts` and hash URLs support subfolder publishing. No separate backend or rewrite rules are needed.
+| Setting | Value |
+| --- | --- |
+| GitHub repository | `tgkiet/portfolio` (private) |
+| Host | Cloudflare Pages |
+| Production branch | `main` |
+| Build command | `npm run build` |
+| Build output | `dist` |
+| Production URL | [https://trangiakiet.pages.dev/](https://trangiakiet.pages.dev/) |
 
-## 5. Troubleshooting
+These are owner-confirmed dashboard settings, not a tracked deployment configuration. No `.github/workflows/deploy.yml` or other GitHub Actions workflow exists in this baseline. Do not enable GitHub Pages, add a workflow, change routing/base or edit provider settings merely to follow old reports. Hash fragments are the existing application router, independent of the hosting provider.
 
-| Symptom | Action |
-|---|---|
-| `npm` DNS/registry failure | Check the machine's internet/DNS/proxy. Do not mistake this for a source error. |
-| `tsc: command not found` | Run `npm install`; TypeScript is a dev dependency. |
-| Blank page on GitHub Pages | Inspect the browser console and `base` in Vite; use hash navigation. |
-| Older content persists | Hard refresh; verify the deployed commit. |
-| Intro appears every visit | `sessionStorage` may be disabled or cleared; this is safe fallback behavior. |
-| Layout shifts after changing language | Inspect translated text length and mobile breakpoints. |
-| A project claim looks questionable | Check `docs/CONTENT_SOURCES.md` before editing or publishing. |
+## Deployment and recovery
 
-## 6. Rollback
+Only perform consequential Git/deployment actions with explicit owner authorization. A push can trigger the connected Pages integration, including branch previews depending on dashboard settings; absence of a local deploy command is not proof that pushing is harmless. See [Cloudflare Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/).
 
-The migration creates no commits on its own. If you are on a clean upgrade branch and want to discard it, switch back to `main` or your prior branch. Never use `git clean -fd` without reviewing untracked files first.
+Before an authorized release, run `check:all`, inspect the built bundle and diff/untracked files, and provide the owner with the tested revision and remaining limits. After the owner-approved change reaches `main`, check the Cloudflare build/deployment logs and deployed commit. Confirm the live page, direct hash routes, EN/VI/themes and CV/social asset responses. The configured build command alone does not establish that native tests ran remotely.
+
+For owner-approved rollback, identify a known-good successful **production** deployment and review its commit. Cloudflare's documented dashboard procedure uses the project's Deployments list and the target's action menu to roll back after confirmation; preview deployments are ineligible. This changes the served deployment, not Git history. Coordinate a subsequent reviewed source correction so a later build does not reintroduce the problem. The procedure was checked against [Cloudflare rollback documentation](https://developers.cloudflare.com/pages/configuration/rollbacks/), but no rollback was executed or tested against this account. Do not reset history or automate recovery without permission.
+
+## Troubleshooting
+
+| Symptom | Check / response |
+| --- | --- |
+| npm DNS/registry failure | Check connectivity/proxy/registry access; report the failed command. Do not claim a source/build verdict from an unavailable dependency install. |
+| Unsupported Node/unknown strip flag | Check Node version and installed Vite/plugin engine requirements; use a supported runtime. |
+| Missing `vite/client` or `tsc` | Check dependency installation and lockfile consistency; dev dependencies are required for build/typecheck. |
+| Blank site or stale assets | Compare deployed commit/build logs; inspect browser errors and asset paths. Validate a fresh local build before changing Vite base or routing. |
+| Content not updating in preview | Rebuild `dist/`; preview does not compile source changes. |
+| PDF URL returns HTML | Confirm exact public filename, `profile.cv`, built asset and MIME/bytes. A 200 alone is insufficient. |
+| Intro repeats | Check sessionStorage access/clearing; a new session is expected to show it. |
+| Bilingual overflow or wrong fact | Inspect actual content/rendering; use [Editing Guide](EDITING_GUIDE.md) and [Content Sources](CONTENT_SOURCES.md), not historical values. |
+| Broken link after moving docs | Resolve relative paths from the moved file, including anchors/case; check incoming links too. |
+
+## Legacy migration installer
+
+`scripts/install_into_repo.py` is retained historical executable source for the one-time v6→v8 overlay migration. It is not invoked by package scripts or needed for edits/deployments. It accepts one target-repository path, checks Git status/`.git` and source/target nesting, then overwrites known directories/files and removes a small named list of obsolete v6 files. It does not perform a transactional copy or preserve every unknown legacy layout.
+
+Do not run it as a routine update command. Static inspection found that its `DIRECTORIES` includes `.github`, absent from this repository, so it can copy earlier directories before failing. Its file list omits `package-lock.json`. It can also copy untracked documents from its source tree. Target clean-tree checks do not make those source assumptions safe. Keep the script unchanged for this task; retiring or repairing it belongs in a separately reviewed change. Historical migration evidence remains in [the archived audit](Archive/AUDIT_VERIFICATION.md).

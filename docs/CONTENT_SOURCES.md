@@ -1,30 +1,45 @@
-# Grounding and source boundaries
+# Content sources and claim boundaries
 
-Current authority: the owner-approved Data Engineer content-alignment specification (reviewed 2026-11-18) and the one-page `public/CV_Tran_Gia_Kiet.pdf`. The PDF was validated from its actual bytes, extracted text, embedded evidence URLs and rendered page. Older portfolio-only facts remain authoritative for Backend, STAIS 2025, Tiki and Notes where the short CV intentionally omits them. Keep this exact CV filename; do not substitute an old resume under a new name or add its phone number as a web field.
+This is the current factual reference for content maintenance. The website's typed records live in `src/content/`; they implement approved wording, not permission to invent new professional claims. Edit EN/VI together using the [editing guide](EDITING_GUIDE.md).
 
-This portfolio was derived from the user's supplied materials:
+## Authority
 
-* `dataAnalyticsEngineer_TranGiaKiet.pdf` and matching LaTeX source: Bosch, SGOD Data Engineer, Weather project, university, two publications and HUIT award.
-* Two supplied `README.md` files for Vietnam Weather & Air Quality: sources, architecture, 52 locations, API backfills, dbt testing, dashboards and Telegram.
-* `tgk_diary.md`: Tiki Kafka/Selenium debugging, consumer rebalance, manual offsets and retry safety. Only high-level engineering decisions are publicly summarized.
-* Three LinkedIn screenshots provided by the user: **SGOD Back End Developer, March to August 2025**, voice search microservice using NestJS, gRPC, Elasticsearch, Speech-to-Text and Clean/Hexagonal Architecture.
-* Approved **Design Review 09** preview for the visual direction.
-* Owner-verified Experience redesign brief supplied in this conversation: exact company names, internship types and dates, approved EN/VI Home summaries, technical responsibilities, and explicit confirmation of PySpark and Microsoft Fabric Notebooks at Bosch. This brief is sufficient evidence; no additional LinkedIn screenshots are required.
+1. The approved one-page [Data Engineer CV](../public/CV_Tran_Gia_Kiet.pdf) supplies the professional facts it lists. Keep the exact filename and root URL `/CV_Tran_Gia_Kiet.pdf`.
+2. Owner-confirmed portfolio material supplies legitimate facts omitted from the selective CV: SGOD Backend, STAIS 2025, Tiki detail and Engineering Notes. Omission from the CV is not a reason to remove them.
+3. Use current source for implementation behavior and the [runbook](RUNBOOK.md#production-configuration) for owner-confirmed hosting settings. Historical QA/packaging reports do not override these sources or claim new verification.
 
-These source documents are **not** copied into the ZIP except the CV PDF intended for public download. Do not add internal work files or project logs to a public Git repository without explicit authorization.
+The [completed implementation plan](Archive/Codex_Portfolio_Data_Engineer_Content_Alignment_FINAL.md) and [QA record](Archive/DATA_ENGINEER_CONTENT_ALIGNMENT_QA.md) are historical evidence of the content alignment. They do not override the approved Data Engineer CV, current application source, current professional facts or the current editing instructions.
 
-## Facts that must remain precise
+Earlier source material included the Data & Analytics Engineer CV/LaTeX, two Weather READMEs, a technical diary and owner-provided LinkedIn evidence. Those private materials are not bundled in the repository. Publish the approved CV only; do not add raw diaries, internal files or confidential datasets. Do not add its phone number as a new web field.
 
-**Weather:** 52 configured query locations (30 Hanoi, 22 Ho Chi Minh City). Open-Meteo APIs; model-based PM2.5 derived from CAMS Global at a coarse grid. PostgreSQL stores raw/processed data, dbt manages Silver/Gold and 32 tests; Airflow orchestrates. Superset and Telegram offer analysis and access. The CV reports an analytics mart with about 1.8 million rows. This is not a current live counter; avoid promising 100% uptime or observational monitoring coverage.
+## Current verified facts
 
-**Tiki:** SGOD internship September 2025 to March 2026. Selenium finds category URLs and extracts data; Kafka carries messages, MongoDB stores product metadata, MinIO stores images. Long-running Selenium work can cause Kafka rebalances; manual commits, URL deduplication and upserts aid retry recovery. Do not claim guaranteed exactly-once processing.
+| Area / record | Facts and limits |
+| --- | --- |
+| Identity: `profile.ts`, `ui.ts` | Tran Gia Kiet / Trần Gia Kiệt, Ho Chi Minh City; primary Data Engineer brand with Analytics Engineering, Data Analytics, BI and Backend context. Weather's project-specific role remains Data & Analytics Engineer. |
+| Bosch: `experience.ts` | Bosch Global Software Technologies Vietnam (BGSV); display brand Bosch. Data Analyst (Audit - Metric), Internship, August 2026–Present. Fabric ELT/Dataflow Gen2 from SharePoint and Azure SQL Database into Medallion Lakehouses. PySpark ETL in Fabric Notebooks extracts/transforms tables underlying a semantic model; it does not establish ownership of that model. SQL validation/query optimization, Fabric pipelines + Power Automate submission tracking, defect analysis and monthly dashboard reporting. No inferred Power BI dashboard authorship, measured gains or private infrastructure. |
+| SGOD: `experience.ts` | SGOD Solution And Technology Company Limited, March 2025–March 2026 overall. Data Engineer: September 2025–March 2026. Back End Developer: March–August 2025. Both internships, one employer, separate roles. |
+| Tiki/data role: `projects.ts`, `experience.ts` | Python/Selenium discovery and product collection → Kafka consumers → MongoDB metadata/MinIO images. Manual offset commits, URL deduplication and upserts support replay-aware persistence. Long-running browser work can trigger rebalance/replay. Storage and offset commits are separate; retries can repeat work. No exactly-once guarantee, throughput metric or complete elimination of duplicate processing. Configuration/crawling/API clients/persistence are separated. |
+| Backend: `experience.ts` | NestJS voice-search microservice, Speech-to-Text, Elasticsearch, HTTP/gRPC and Clean/Hexagonal boundaries. Describe communication at service level; do not assign an unverified protocol to a particular integration. No invented scale, latency, availability or business metrics. |
+| Weather: `projects.ts` | Vietnam Weather & Air Quality Analytics Platform, March–June 2026. Dockerized Airflow/PostgreSQL/dbt ELT, Open-Meteo, Bronze JSONB, Silver incremental models, Gold joins and time keys, 32 dbt tests, Superset. Telegram supports on-demand/periodic delivery, 24-hour weather/modeled PM2.5 forecasts, saved locations, daily alerts, freshness checks and notification deduplication. |
+| Weather numerical claims | 52 query coordinates (30 Hanoi, 22 Ho Chi Minh City), not 52 observation stations. CAMS Global modeled PM2.5 forecasts, not measured air quality; nearby coordinates can share a grid cell. About 1.8M mart records is a reported historical snapshot, not a live counter. Keep hourly ingestion separate from freshness/coverage; historical availability depends on actual backfill/model refresh. No verified forecast accuracy, alert-delivery SLA or uptime guarantee. Alert rules are project-configured, not medical guidance. |
+| Education: `profile.ts` | Bachelor of Data Science, University of Transport Ho Chi Minh City (UTH), September 2023–March 2027 (Expected), GPA 3.75/4.00. |
 
-**Bosch:** Data Analyst (Audit - Metric), Internship, August 2026 to Present, Ho Chi Minh City. Brand: Bosch; company: Bosch Global Software Technologies Vietnam (BGSV). Fabric ELT/Dataflow Gen2 ingests SharePoint and Azure SQL Database data into Medallion Lakehouses. PySpark ETL in Fabric Notebooks extracts/transforms tables underlying a semantic model; this does not establish ownership of the semantic model. SQL validation/query optimization, Fabric pipelines with Power Automate for submission tracking, defect analysis and monthly dashboard reporting are CV-confirmed. Do not infer authoring Power BI dashboards, measured optimization gains or confidential infrastructure. No internal datasets or dashboard screenshots should be published.
+## Research and honors
 
-**SGOD:** SGOD Solution And Technology Company Limited, Ho Chi Minh City, March 2025 to March 2026. Data Engineer (September 2025 to March 2026) and Back End Developer (March to August 2025) are two internship roles under this one company. The owner confirms modular separation of configuration, crawling, API clients and persistence for the data role. Manual commits and retry-safe persistence mitigate replay; they do not guarantee exactly-once processing.
+`src/content/research.ts` is an ordered shared-title list, not two independently translated paper-title sets. Maintain exactly four distinct stable IDs and their full original English titles. EN/VI award labels are localized.
 
-**Backend:** The owner confirms NestJS, Speech-to-Text, Elasticsearch, HTTP/gRPC and Clean/Hexagonal Architecture boundaries. Do not invent latency reductions, traffic, SLA, team size or production KPIs. Do not assign an unverified protocol to a specific integration; describe HTTP/gRPC at the service-communication level.
+| ID | Date | Record / evidence |
+| --- | --- | --- |
+| `stais-2026` | October 2026 | EG-cDAGAN: Epsilon-Greedy Difficulty-Aware Curriculum Learning for Conditional Image Generation; international STAIS proceedings p. 57. No award claim. |
+| `stais-2025` | September 2025 | A Study on Difficulty Adjustment Solutions for the Discriminator in Generative Models (SPD-GAN); national STAIS proceedings p. 114. Separate paper, retained legacy evidence. |
+| `aiking-2025` | July 2025 | Applying Machine Learning to Optimize Online Credit Transaction Fraud Detection; AIKING proceedings p. 398. |
+| `huit-2024` | August 2024 | Applying Blockchain in Food Traceability; Third Prize / Giải Ba, 8th Conference on Food Safety and Food Security. The current CV's direct certificate supersedes the older folder link. |
 
-**Education:** Bachelor of Data Science, University of Transport Ho Chi Minh City (UTH), September 2023 to March 2027 (Expected), GPA 3.75/4.00.
+Use the exact evidence URLs in the approved records/CV. External Google Drive availability is not established merely by an embedded link; report actual access failures without inventing replacement evidence.
 
-**Research:** Four distinct entries: October 2026 STAIS EG-cDAGAN (proceedings p. 57), September 2025 STAIS SPD-GAN (p. 114), July 2025 AIKING fraud detection (p. 398), and August 2024 HUIT Third Prize. Keep original English paper titles in both languages. STAIS 2026 is a separate publication, not an award or replacement for STAIS 2025. Current CV embedded URLs support STAIS 2026, AIKING and the direct HUIT certificate; retain the legacy STAIS 2025 evidence URL. External Google Drive availability has not been verified.
+## Illustrations and localization
+
+The Foundry fixture is synthetic teaching data, unrelated to project/employer records. Its five input rows yield three valid orders, two city totals and 365,000 VND. Weather chart trends and Tiki sample URLs are labeled illustrations. Experience figures are conceptual workflows; publish no internal dashboards. Preserve these distinctions in both languages.
+
+`ui.ts` owns interface labels, Home summaries and Foundry feedback; `projects.ts`, `experience.ts` and `notes.ts` own localized long-form copy; `profile.ts`, `research.ts` and `toolkit.ts` share facts/names with localized ranges, award labels or context where needed. Keep four tool groups without proficiency meters. Tests validate selected facts and translation structure; they do not independently authenticate every professional claim.
