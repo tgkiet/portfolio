@@ -1,49 +1,46 @@
-# How to edit every part of the website
+# Editing guide
 
-The source of truth for written content is **`src/content/`**. Edit the English and Vietnamese versions together. The UI should not contain repeated copies of project facts.
+Read [Content Sources](CONTENT_SOURCES.md) for professional facts and [Architecture](ARCHITECTURE.md) for code ownership. Ordinary copy changes belong in `src/content/`, not duplicated JSX. Update English and Vietnamese together; preserve approved facts and current UI structure unless the task explicitly changes them.
 
-| Website area | Edit this source | Important fields |
-|---|---|---|
-| Name, email, LinkedIn, GitHub, university, GPA and CV path | `src/content/profile.ts` | `profile.*`, `profile.education` |
-| Navigation, intro and Hero | `src/content/ui.ts` | `ui.en.hero`, `ui.vi.hero`, `intro`, `nav` |
-| ELT Workbench labels and feedback | `src/content/ui.ts` | `ui.en.foundry`, `ui.vi.foundry` |
-| Home project summaries | `src/content/ui.ts` | `work.weather`, `work.tiki` and body copy |
-| Weather case study | `src/content/projects.ts` | `projects.weather.en/vi`, `stages`, `quality`, `serving`, `limitations`, `stats` |
-| Tiki case study | `src/content/projects.ts` | `projects.tiki.en/vi`, `steps`, `decisions`, `limitations` |
-| Work history and role pages | `src/content/experience.ts` | `jobs.bosch`, `jobs.sgoddata`, `jobs.backend` |
-| Papers and HUIT prize evidence | `src/content/research.ts` | `research[]` title, venue, date, official evidence URL |
-| About and education section | `src/content/ui.ts`, `src/content/profile.ts` | `about`, `education` |
-| Tools by practical use | `src/content/toolkit.ts`, `src/content/ui.ts` | `toolGroups`, `ui.en/vi.about.groups` |
-| Notes text and article list | `src/content/notes.ts` | `notes.kafka`, `notes.quality`, `notes.time` |
-| Footer text | `src/content/ui.ts`, `src/content/profile.ts` | `contact` and contact links |
-| Color, typography, spacing | `src/styles/tokens.css`, `base.css` | Theme variables, global type |
-| Main grid and section rhythm | `src/styles/home.css` | `.split`, `.section`, `.about-content` |
-| Work previews | `src/features/projects/Artwork.tsx`, `src/styles/projects.css` | Layout, SVG, mockup illustration |
-| Foundry behavior | `src/features/home/Foundry.tsx`, `foundryModel.ts`, `src/styles/foundry.css` | Stage order, cleaning, aggregation, timings |
-| Foundry sample records | `src/content/foundry.ts` | Synthetic orders; update totals/feedback in both languages and the model tests together |
-| Project illustration labels | `src/content/ui.ts` | `ui.en/vi.artwork`; keep sample-chart and illustration labels explicit |
-| Mobile and reduced motion | `src/styles/responsive.css` | Viewport rules and motion fallback |
-| Resume download | `public/CV_Tran_Gia_Kiet.pdf` | Replace with the same filename |
-| Favicon | `public/favicon.svg` | Vector icon |
+Paths below are relative to the repository root.
 
-### Editing workflow
+| Change | Source and fields |
+| --- | --- |
+| Identity/contact/education/CV | `src/content/profile.ts`: `profile`, ISO start/graduation, exact localized `education.range`, GPA and `cv` |
+| Header, Intro, Hero, Home introductions/summary copy | `src/content/ui.ts`: `nav`, `intro`, `hero`, `work`, `experience`, `research`, `about`, `contact` in EN/VI |
+| Foundry copy/fixture/behavior | `src/content/ui.ts` (`foundry`), `src/content/foundry.ts`, `src/features/home/foundryModel.ts`, `src/features/home/Foundry.tsx` |
+| Project details | `src/content/projects.ts`: Weather `stages`, `quality`, `serving`, `decisions`, `limitations`, `stats`; Tiki `steps`, `decisions`, `limitations` |
+| Experience Home/details/figures | `src/content/experience.ts`: `jobs`, `employers`, period/type/location, localized `summary`, optional `overview`, `points`, `note`, `diagram`; Home/details reuse these records |
+| Research/Honors | `src/content/research.ts`: stable `id`, year/date, original title, subtitle, evidence URL, localized award |
+| Tools | `src/content/toolkit.ts` and `src/content/ui.ts` (`about.groups`): four ordered groups and localized context |
+| Notes | `src/content/notes.ts`: localized category/title/summary/parts under `kafka`, `quality`, `time` |
+| Theme/global style | `src/styles/tokens.css`, `src/styles/base.css`; follow [Design System](DESIGN_SYSTEM.md) |
+| Home/Foundry/project/detail/responsive style | `src/styles/home.css`, `src/styles/hero.css`, `src/styles/foundry.css`, `src/styles/projects.css`, `src/styles/detail.css`, `src/styles/responsive.css` |
+| Shared navigation/Intro UI | `src/components/layout/Header.tsx`, `src/components/layout/Intro.tsx`; orchestration in `src/app/App.tsx` |
+| Project/role diagrams | `src/features/projects/Artwork.tsx`, `src/features/experience/RoleIllustration.tsx`; project labels in `ui.ts`, role-specific labels in `experience.ts` |
+| CV / favicon / social preview | `public/CV_Tran_Gia_Kiet.pdf`, `public/favicon.svg`, `public/social-preview.png`; editable social source `docs/assets/social-preview.svg` |
+| Static social/SEO metadata | `index.html`; runtime document titles in `src/app/App.tsx` |
 
-1. Update the appropriate content records in **both languages**.
-2. Run `npm run check:content` and `npm run test`.
-3. Preview EN/VI and dark/light on 320 px, 390 px and desktop.
-4. Run `npm run typecheck` and `npm run build` after dependencies are installed.
-5. Commit. Avoid modifying markup to change ordinary copy.
+## Content changes
 
-### Factual care
+- Keep EN/VI keys and structured arrays aligned. Tool names, profile facts and official paper titles are shared where appropriate; do not translate official paper titles independently.
+- Home role summaries come from `jobs[id][lang].summary`; details prefer `overview` if present. Maintain the prescribed distinction for Bosch rather than copying divergent prose into Home JSX.
+- Keep `employers` grouping and role IDs consistent with `jobs`; do not duplicate SGOD or infer its overall tenure from the selective CV's Data Engineer-only line. Role badges remain separate from titles.
+- Weather's four stages and three stat slots must remain meaningful. Add approved detail inside existing slots without losing joins, time keys, source provenance, historical/freshness limits or the snapshot caveat. Keep Tiki replay/commit trade-offs and all three role pages.
+- Research needs four unique IDs; the renderer keys by `id`, not venue, because STAIS occurs twice. Preserve chronological order, original titles and source evidence. Add/change an entry only with owner-confirmed evidence and corresponding checks.
+- Foundry fixture changes require matching EN/VI feedback and model tests. Do not conflate synthetic totals with real project metrics.
+- A Notes key automatically feeds the index and `#/notes/<key>` route via content-ID guards. There are currently three articles; the validator checks each article's sections but does not enforce that article count. An authorized addition needs EN/VI regression review and an update to the validator's fixed success message. Adding a project is not data-only: its renderer and route guard must support the new case.
 
-* Weather's 52 locations are **query coordinates**, not 52 independent observation stations.
-* PM2.5 derives from model forecasts; retain the limitation text.
-* 32 dbt tests and the 1.8M record mart are project/CV claims, not live telemetry.
-* Tiki belongs to the SGOD internship. Do not publish raw engineering diaries, secrets or internal logs.
-* Show **Bosch** as the employer name and keep exact dates from CV.
-* The Back End Developer role is from user-supplied LinkedIn screenshots, not the original CV.
-* Research titles and award evidence should be quoted exactly from the CV.
+## CV and social assets
 
-### Examples
+The current resume is `public/CV_Tran_Gia_Kiet.pdf`, served at `/CV_Tran_Gia_Kiet.pdf`. `profile.cv` is the canonical runtime reference. Header desktop/mobile controls derive their URL from that value and Vite's base, and derive the download filename from it. Preserve the existing labels and download behavior.
 
-To change the Weather Home caption, edit the `work.weatherBody` field in **`ui.en` and `ui.vi`**. To change a Weather architecture stage, edit **both `projects.weather.en.stages` and `projects.weather.vi.stages`** and preserve four stages. To add a Notes article, add one localized key in `notes.ts`; the Notes index displays it automatically, and the hash route is `#/notes/<key>`.
+For an approved replacement, validate the actual PDF (text, page rendering and embedded links), then build and open/download the served artifact. Compare source/build/download bytes. Do not rename an old CV to disguise a missing new one, publish a second unrequested resume, or add its phone number as a new web field. If the approved filename changes, update `profile.cv`, current docs and focused tests together; historical reports keep historical filenames.
+
+The social PNG is 1200×630 and is not generated automatically by `npm run build`. If explicitly changing its SVG source, export a matching PNG, inspect it at full size and thumbnail size, and retain both final files. Preserve `index.html` image URL, dimensions/alt and Twitter card metadata unless the task changes them. Shared hash-route previews are intentional.
+
+## Verification and review
+
+Run `npm run check:all` and `git diff --check`, then use the [manual browser checklist](RUNBOOK.md#manual-browser-qa) for affected EN/VI, Dark/Light and mobile/desktop states. Store QA screenshots/JSON in `/tmp`. Tests check parity and selected facts, not full layout or source authenticity. If a claim conflicts with a source, report it before rewriting facts.
+
+Review the scoped diff and untracked files. Do not commit, push, merge or deploy without explicit owner authorization. Preserve owner-provided untracked material.

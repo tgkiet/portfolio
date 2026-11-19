@@ -1,5 +1,7 @@
 # Portfolio v8.1 Design & UX Polish
 
+> Historical record of an earlier revision. Its results, paths and limitations describe that revision; do not use its setup or release instructions as current guidance. Start with the [current README](../../README.md) and [Runbook](../RUNBOOK.md).
+
 For the latest pipeline-first UI refinement and comparison with main, see [the selective refinement report](V8_1_REFINEMENT.md).
 
 Implemented on `feature/v8.1-design-polish`. The Data Foundry Review 09 editorial direction, English/dark defaults, hash routes and verified project facts are preserved.

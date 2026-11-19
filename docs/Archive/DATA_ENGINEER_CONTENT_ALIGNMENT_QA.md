@@ -1,5 +1,7 @@
 # Data Engineer content alignment: implementation and QA
 
+> Historical record of an earlier revision. Its results, paths and limitations describe that revision; do not use its setup or release instructions as current guidance. Start with the [current README](../../README.md) and [Runbook](../RUNBOOK.md).
+
 Date: 2026-11-19. Authority: the finalized owner-supplied content-alignment specification and the actual `public/CV_Tran_Gia_Kiet.pdf`. Work remained on `feature/data-engineer-content-update`; its starting commit and local `main` were both `4d5b384`. No checkout, rebase, commit, push, merge or deployment was performed.
 
 ## Factual alignment

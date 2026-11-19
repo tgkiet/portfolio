@@ -1,57 +1,58 @@
-# Architecture and engineering decisions
+# Architecture
 
-## Goal
+Static React 19/TypeScript application built by Vite 7, using Motion (`framer-motion`) and Lucide React. There is no backend, CMS, database or runtime API fetch. The CV and favicon/social image are static assets; project and employer diagrams are HTML/CSS/SVG illustrations.
 
-A well-structured static portfolio that can be updated independently by content, feature and style without introducing unnecessary complexity. React favors **functional composition** over class-heavy OOP; the error boundary is the one justified React class component. There is no backend or database.
+## Source ownership
 
-## Boundaries
+| Area | Owns | Keep out |
+| --- | --- | --- |
+| `src/app/` | Hash route, preferences, title, lazy-page composition and focus orchestration | Project copy and feature-specific transformations |
+| `src/components/layout/` | Header/menu and Introduction | Employment facts |
+| `src/components/ui/` | Links, reveal, detail composition, not-found and route error UI | Imports from features |
+| `src/features/home/` | Home composition, sections and Foundry model/state | Global routing/preferences |
+| `src/features/projects/` | Weather/Tiki pages and illustrations; Weather stage selection | Employment records |
+| `src/features/experience/` | Role page and semantic workflow figure | Duplicated Home/detail job copy |
+| `src/features/notes/` | Notes index and articles | Project or employer state |
+| `src/content/` | Typed EN/VI records, facts and synthetic fixture | React, DOM access and hooks |
+| `src/styles/` | Tokens and styles by concern | Factual content |
 
-| Area | Owns | Must not own |
-|---|---|---|
-| `src/app` | Route interpretation, preferences, document title, lazy pages | Project copy, individual view layout |
-| `src/components` | Small reusable UI and layout behavior | Project-specific business facts |
-| `src/features/home` | Home's section composition, Foundry's local state | Global navigation preferences |
-| `src/features/projects` | Art and Weather/Tiki case study interactions | Employment history data |
-| `src/features/experience` | Role detail presentation | Notes, language storage |
-| `src/features/notes` | Notes index and articles | Project or company routing logic |
-| `src/content` | English/Vietnamese text and structured records | JSX, DOM access or hooks |
-| `src/styles` | Design tokens, responsive and component CSS | Content strings or data |
+`src/main.tsx` mounts `App` in React StrictMode and imports `src/styles/index.css`. `src/app/App.tsx` is the composition root. Function components and composition are the default; `RouteErrorBoundary` extends React's class API to catch failed route rendering. No Redux, application context store or service/controller framework is needed for this scope.
 
-The content modules have no imports from React. Shared components never import a feature to avoid circular dependencies. The application is the composition root and loads secondary pages through `React.lazy`.
+## Routes and focus
 
-## Route design
+`navigation.ts` parses `window.location.hash`, safely decodes it and builds `#/...` links. Missing, non-router or undecodable fragments fall back to Home. `useHashRoute.ts` subscribes to `hashchange`. Supported views are:
 
-Hash navigation (`#/projects/weather`, `#/experience/backend`, `#/notes`) is a deliberate constraint for simple GitHub Pages deployment. `src/app/navigation.ts` contains pure route and safe preference helpers; `useHashRoute.ts` subscribes to `hashchange`. Switching theme/language retains the current route. Browser Back/Forward works through URL hash history. Pages have a visible Back link.
+| Hash | View |
+| --- | --- |
+| `#/` | Home |
+| `#/projects/weather`, `#/projects/tiki` | Project case studies |
+| `#/experience/bosch`, `#/experience/sgoddata`, `#/experience/backend` | Role details |
+| `#/notes` | Notes index |
+| `#/notes/kafka`, `#/notes/quality`, `#/notes/time` | Current articles |
+| Unknown route shapes or invalid IDs | Shared not-found view |
 
-## State ownership
+`App` handles unknown route shapes; Project, Experience and Note pages guard their own IDs before rendering. The hash strategy predates the current Cloudflare Pages host. Relative Vite assets (`base: './'`) also retain static subpath compatibility; neither hash routing nor that base is a Cloudflare requirement. No router dependency or backend rewrite is used for the route fragment. Browser Back/Forward follows hash history. Language/theme changes retain the route.
 
-* App: language, theme, active route, first-session intro.
-* Foundry: ELT/ETL mode, progress and log. Timers are canceled on mode change and unmount.
-* Weather case: selected architecture stage.
-* Navigation: whether the mobile menu is open.
+Home is imported eagerly. Project, Experience and Notes views use `React.lazy` and Suspense; the Notes index/article share a module. The loading fallback and error boundary surround the route content. `RouteFocus` mounts inside Suspense, so heading focus waits for lazy content. After route changes the app focuses `main h1` and scrolls to top. The initial Home visit preserves ordinary focus unless the Intro finishes.
 
-No Redux, context provider or general state machine is needed. Each state is as local as practical.
+`focusSection` focuses a section heading and scrolls the containing section. Home section jumps do not create new hash routes. Project/Experience back links use an app-owned pending section to restore Work/Experience on Home; modified clicks retain their normal link behavior. Notes return to the index or Home. App supplies the skip link to each page's main target; Header owns the Escape-close mobile menu and focus return.
 
-## Rendering and performance
+## Preferences and Introduction
 
-* Home is loaded first. Project, Experience and Notes pages load as separate chunks.
-* Section reveals and transitions use transform/opacity, not geometry-changing animated height.
-* Weather/Tiki illustrations use HTML/CSS/SVG; no external animation runtime beyond Motion.
-* User preference for reduced motion is honored; interaction remains functional.
-* No external font fetch is required. System fonts are safe fallback.
-* Images are not needed to render the hero; the CV is an on-demand download.
+`usePreferences.ts` owns language/theme state. `portfolio-lang` and `portfolio-theme` in localStorage persist preferences; defaults are EN/dark. Effects update `<html lang>`, `data-theme` and the theme-color meta tag. An inline head script applies saved language/light theme before React mounts. Storage helpers catch failures so blocked storage does not crash the app.
 
-## OOP vs React
+`App` records `portfolio-intro=seen` in sessionStorage on the first Home visit, including Home reached from a detail route. Direct detail links are not blocked by Intro. `Intro.tsx` owns the typing timer and cleanup, traps Tab on Skip, accepts Escape and restores focus. Reduced motion displays the full text with a short hold. A ref prevents replay in the mounted app when persistence is unavailable; a later reload may show Intro again if sessionStorage is blocked or cleared.
 
-An OOP-heavy service/controller/repository stack would be inappropriate for a static portfolio. We use TypeScript models, modular feature boundaries, single-purpose functions, React composition and a narrowly scoped class for catching route rendering errors. This is production-oriented without speculative abstractions.
+## Feature state and data
 
-## Scale by a real need
+- Foundry owns mode, progress, selected stage, disclosure, running/completion state and a single effect timer. Mode change/reset/unmount cancels the timer. `foundryModel.ts` determines ELT/ETL order, validates/deduplicates the `src/content/foundry.ts` fixture and aggregates city totals. It is a deterministic teaching model, independent of employer/project data.
+- Weather owns its selected architecture stage; the four source explanations are localized content. Other diagrams are static semantic illustrations.
+- Header owns menu state. No global state abstraction is introduced for these local interactions.
 
-Add a case study in `src/content/projects.ts` and a corresponding feature page only when there is content worth showing. Add an external API or backend **only** when the site genuinely needs protected secrets, authentication, writes or a server-managed CMS. Do not introduce dependency injection, microservices, complex state management or a monorepo for this scope.
+`src/content/index.ts` exports records, inferred ID types, route-ID guards and the `Copy` union. `ui.ts` contains interface copy and Home summaries. Project/Notes/role copy is localized in its own module. `experience.ts` defines the role shape and employer grouping: Home uses `summary`; details use an optional `overview` when prescribed, otherwise the same summary. Research titles are shared original English titles; only award labels are localized. Profile facts, CV path and tool names are shared, with localized education range/context as needed.
 
-## v8.1 additions
+## Rendering and limits
 
-- `src/content/foundry.ts` owns the synthetic fixture; `src/features/home/foundryModel.ts` owns deterministic cleaning, aggregation and ELT/ETL order. Native tests cover validation, replay removal, total preservation and stage order. UI state and the single cleaned-up timer remain in `Foundry.tsx`.
-- `src/app/RouteFocus.tsx` mounts inside the route Suspense boundary, so heading focus waits for lazy content. Section jumps share `focusSection` in `navigation.ts`; preference and route helpers remain independent of content.
-- Project and Experience pages receive the existing section-navigation callback to restore context when returning Home. Case-section navigation and decision presentation are composed from `DetailUi.tsx`.
-- Illustrations accept localized copy and read contained theme palettes from `tokens.css`. They do not fetch data or simulate external operational metrics.
+Section reveals and route transitions use Motion; CSS handles smaller interaction cues. Reduced-motion hooks/media rules preserve content and functionality. Fonts are system stacks; there are no bundled webfonts or remote font requests. Secondary page chunks reduce the eager view set, but no performance score is implied.
+
+Hash routes share the static homepage OG/Twitter preview in `index.html`; React updates document titles per view. This is not route-specific social metadata or evidence of deep search indexing. Add routes or infrastructure only for a concrete approved requirement, using the existing boundaries and [editing guide](EDITING_GUIDE.md).

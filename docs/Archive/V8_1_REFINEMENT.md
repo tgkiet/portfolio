@@ -1,5 +1,7 @@
 # v8.1 selective refinement
 
+> Historical record of an earlier revision. Its results, paths and limitations describe that revision; do not use its setup or release instructions as current guidance. Start with the [current README](../../README.md) and [Runbook](../RUNBOOK.md).
+
 Branch: `feature/v8.1-design-polish`. This pass refines the existing design and leaves changes uncommitted. No merge or dependency change is part of this pass.
 
 ## Comparison with main

@@ -1,5 +1,7 @@
 # Codex workflow and prompts for future refinement
 
+> Historical record of an earlier revision. Its results, paths and limitations describe that revision; do not use its setup or release instructions as current guidance. Start with the [current README](../../README.md) and [Runbook](../RUNBOOK.md).
+
 Codex should read `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/EDITING_GUIDE.md`, `docs/CONTENT_SOURCES.md` and `docs/QA_REPORT.md` and `docs/AUDIT_VERIFICATION.md` before modifying anything.
 
 ## Optional skills installation on your own machine

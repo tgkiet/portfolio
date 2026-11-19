@@ -1,5 +1,7 @@
 # Design skill application and audit map
 
+> Historical record of an earlier revision. Its results, paths and limitations describe that revision; do not use its setup or release instructions as current guidance. Start with the [current README](../../README.md) and [Runbook](../RUNBOOK.md).
+
 Source skills were **read and their applicable principles applied**. This project does not bundle their repositories, scripts or claim that their CLI launchers ran successfully. Install into Codex when you want those exact commands in your local environment.
 
 | Skill | Source | Applied in v8 | Verification |

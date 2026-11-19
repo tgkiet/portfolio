@@ -1,5 +1,7 @@
 # Portfolio v8.1.1: scoped production improvements
 
+> Historical record of an earlier revision. Its results, paths and limitations describe that revision; do not use its setup or release instructions as current guidance. Start with the [current README](../../README.md) and [Runbook](../RUNBOOK.md).
+
 The approved v8.1 Data Foundry Review 09 composition and factual content are preserved. This implementation addresses the four P2 items in `LIVE_AUDIT_2026_11_17.md`. No commit, push, merge or deployment was performed.
 
 ## Changes
@@ -46,7 +48,7 @@ Normal timing changed from 43ms per ordinary character / 260ms per newline / 200
 - The PNG was decoded in Chrome from the freshly built local site: HTTP 200, `image/png`, 1200×630. Inspected the OG image, complete and partial Introduction, mobile Hero, expanded inspector and Weather/Tiki screenshots, including EN/VI and both themes.
 - No uncaught runtime exceptions in the recorded browser runs. `git diff --check` passes.
 
-Temporary browser QA screenshots and raw JSON were removed before committing. The measurements and validation summary above remain as the historical QA record. The permanent [social preview](../public/social-preview.png) and [editable SVG source](assets/social-preview.svg) are retained.
+Temporary browser QA screenshots and raw JSON were removed before committing. The measurements and validation summary above remain as the historical QA record. The permanent [social preview](../../public/social-preview.png) and [editable SVG source](../assets/social-preview.svg) are retained.
 
 ## Changed files
 

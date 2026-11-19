@@ -1,5 +1,7 @@
 # QA and remaining verification
 
+> Historical record of an earlier revision. Its results, paths and limitations describe that revision; do not use its setup or release instructions as current guidance. Start with the [current README](../../README.md) and [Runbook](../RUNBOOK.md).
+
 **Experience refinement:** See [Experience redesign verification](#experience-redesign-verification) for the owner-verified content update and its local production-build/browser checks.
 
 **v8.1 update:** The production build and real Chrome verification now pass. See [the latest refinement checks](V8_1_REFINEMENT.md) and [the initial v8.1 report](V8_1_POLISH.md). The packaging-era results and limitations below are retained as historical context.
