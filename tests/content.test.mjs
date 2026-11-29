@@ -8,7 +8,17 @@ import { notes } from '../src/content/notes.ts';
 import { toolGroups } from '../src/content/toolkit.ts';
 import { research } from '../src/content/research.ts';
 
-test('Introduction keeps three personal greeting lines without the removed closing slogan', () => {
+test('Coastal Cover has the approved Unicode identity and localized exploration control', () => {
+  for (const lang of ['en', 'vi']) {
+    assert.equal(ui[lang].intro.name, 'Trần Gia Kiệt');
+    assert.equal(ui[lang].intro.role, 'Data Engineer');
+    assert.equal('skip' in ui[lang].intro, false);
+  }
+  assert.equal(ui.en.intro.explore, 'Scroll to explore');
+  assert.equal(ui.vi.intro.explore, 'Cuộn để khám phá');
+});
+
+test('The opening preserves the original three greetings in both languages', () => {
   assert.deepEqual(ui.en.intro.lines, ['Hi, how are you?', "I'm Tran Gia Kiet.", 'Nice to meet you.']);
   assert.deepEqual(ui.vi.intro.lines, ['Xin chào, bạn khỏe không?', 'Mình là Trần Gia Kiệt.', 'Rất vui được gặp bạn.']);
 });

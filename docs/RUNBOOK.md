@@ -20,7 +20,7 @@ npm run dev
 | Command | Actual implementation / scope |
 | --- | --- |
 | `npm run check:content` | `scripts/validate-content.mjs`; required assets/records, four distinct research IDs, selected facts and content guardrails |
-| `npm run test` | `node --experimental-strip-types --test tests/*.test.mjs`; all five flat native test files |
+| `npm run test` | `node --experimental-strip-types --test tests/*.test.mjs`; all flat native test files |
 | `npm run typecheck` | `tsc --noEmit` with real installed package types |
 | `npm run build` | TypeScript check then Vite output in `dist/`; does not run content validation/native tests |
 | `npm run check` | Content validation, native tests, typecheck |
@@ -47,7 +47,8 @@ Scale checks to the change, while preserving these acceptance criteria:
 
 - Inspect 320/390px phones, 768/1024px tablet and 1440px desktop; include relevant breakpoint edges. Check EN/VI and Dark/Light on Home, Weather, Tiki, all three Experience pages, Notes index/articles and unknown-route fallback when routing changes.
 - Verify direct hash links, Back/Forward, heading/section focus, skip link, contextual Work/Experience returns, Notes links and preference changes retaining the route.
-- Check the first Home visit (including Home reached from a detail), automatic Intro completion, Skip/Escape, once-per-session reload and reduced motion. Blocked/cleared storage may cause a replay on reload; it must not crash the app.
+- Check first-session Cover entry without marking it seen on mount, native wheel/touch/reverse scroll, keyboard exploration and skip-to-main, plus reduced motion. Confirm the Cover remains mounted and Foundry retains mode/run/inspection state across scrolling. Test repeated ordinary Home entry at the Header, explicit Work/Experience navigation overriding entry defaults, refresh before/after entering Homepage and Back/Forward scroll restoration across lazy routes. Confirm no background artwork requests on secondary routes or a session-seen entry that stays below Cover. Blocked/cleared storage can lose refresh restoration or start a new introduction; it must not crash the app.
+- Use a fresh session to inspect the original greeting, coastal reveal and settled Cover. Interrupt typing and reveal by entering the Homepage, then scroll back to the settled Cover. Refresh during typing and verify the opening does not replay. Check the transition into the Header in each theme and verify that enabling reduced motion mid-opening settles it.
 - Exercise Foundry ELT/ETL, raw versus cleaned load, stage inspection/disclosure, completion/total, replay, reset, mode-change cancellation and navigation during a run. Exercise Weather stage selection.
 - Open/close the mobile menu, use Escape and keyboard activation, inspect focus rings and touch-usable targets. Check overlap/overflow, language wrapping, confidential/synthetic-data caveats and current CV downloads.
 - Test normal/reduced motion. Inspect lazy-route loading/error behavior where relevant, console/runtime failures and failed network requests. A resized screenshot is not a physical touch-device test.
@@ -87,7 +88,7 @@ For owner-approved rollback, identify a known-good successful **production** dep
 | Blank site or stale assets | Compare deployed commit/build logs; inspect browser errors and asset paths. Validate a fresh local build before changing Vite base or routing. |
 | Content not updating in preview | Rebuild `dist/`; preview does not compile source changes. |
 | PDF URL returns HTML | Confirm exact public filename, `profile.cv`, built asset and MIME/bytes. A 200 alone is insufficient. |
-| Intro repeats | Check sessionStorage access/clearing; a new session is expected to show it. |
+| Home starts at Cover again | Check `portfolio-intro` sessionStorage access/clearing; Cover always remains reachable by reverse scrolling. `portfolio-scroll` holds per-entry refresh positions, saved on pagehide, not continuously. |
 | Bilingual overflow or wrong fact | Inspect actual content/rendering; use [Editing Guide](EDITING_GUIDE.md) and [Content Sources](CONTENT_SOURCES.md), not historical values. |
 | Broken link after moving docs | Resolve relative paths from the moved file, including anchors/case; check incoming links too. |
 

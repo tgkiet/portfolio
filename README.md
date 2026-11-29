@@ -20,7 +20,7 @@ npm run check:all
 npm run preview
 ```
 
-`check:all` validates content, runs the five native test files, typechecks and builds `dist/`. Preview normally serves `http://localhost:4173/`. Browser interaction checks are manual; see the [runbook](docs/RUNBOOK.md).
+`check:all` validates content, runs the native tests, typechecks and builds `dist/`. Preview normally serves `http://localhost:4173/`. See the [runbook](docs/RUNBOOK.md) for browser checks.
 
 ## Website
 
@@ -28,7 +28,7 @@ npm run preview
 - Two independent project case studies: Vietnam Weather & Air Quality Analytics Platform and the SGOD Tiki collection pipeline.
 - Three role pages: Bosch, SGOD Data Engineer and SGOD Back End Developer. Both SGOD roles share one employer group.
 - Four research/honor entries: STAIS 2026, STAIS 2025, AIKING 2025 and HUIT 2024. Three independent Engineering Notes articles.
-- Hash routes such as `#/projects/weather`, `#/experience/backend` and `#/notes`; Intro appears only on the first Home visit per browser session.
+- Hash routes such as `#/projects/weather`, `#/experience/backend` and `#/notes`; the Coastal Intro Cover stays mounted on Home. A first session starts at the Cover; later ordinary Home entries start at the Engineering Homepage.
 - An inspectable synthetic pipeline demonstration with run/reset and distinct ELT/ETL behavior. Project artwork is illustrative; Weather PM2.5 is modeled forecast data and its 52 locations are query coordinates, not monitoring stations.
 
 ## Repository map

@@ -14,15 +14,15 @@
 .logo {
   border: 0;
   background: none;
-  color: var(--ink);
-  font-weight: 850;
-  letter-spacing: -.09em;
-  font-size: 26px;
   min-height: 44px;
   padding: 0;
+  display: inline-flex;
+  align-items: center;
 }
-.logo span {
-  color: var(--accent);
+.logo img,.intro-brand img {
+  display: block;
+  width: clamp(112px, 12vw, 156px);
+  height: auto;
 }
 .main-navigation {
   display: flex;
@@ -130,4 +130,8 @@
 .main-navigation [aria-current]:after { right: 0; }
 @media (min-width:851px) {
   .mobile-navigation { display: none; }
+}
+@media (max-width:365px) {
+  .header-inner { gap: 8px; }
+  .header-tools { gap: 6px; }
 }

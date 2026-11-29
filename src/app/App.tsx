@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Header } from '../components/layout/Header';
@@ -8,7 +8,7 @@ import { RouteErrorBoundary } from '../components/ui/RouteErrorBoundary';
 import HomePage from '../features/home/HomePage';
 import { ui, profile, projects, jobs, notes, isProjectId, isJobId, isNoteId } from '../content';
 import type { HomeSection } from '../content';
-import { focusSection, getPreference, getRoute, savePreference } from './navigation';
+import { focusHomepage, focusSection, getPreference, homeEntryPolicy, savePreference } from './navigation';
 import { useHashRoute } from './useHashRoute';
 import { usePreferences } from './usePreferences';
 import { RouteFocus } from './RouteFocus';
@@ -18,60 +18,91 @@ const ProjectPage = lazy(() => import('../features/projects/ProjectPage'));
 const ExperiencePage = lazy(() => import('../features/experience/ExperiencePage'));
 const NotesPages = lazy(() => import('../features/notes/NotesPages').then(mod => ({ default: mod.NotesPage })));
 const NotePage = lazy(() => import('../features/notes/NotesPages').then(mod => ({ default: mod.NotePage })));
+const openingKey = 'portfolio-opening-v1';
 
 export default function App() {
   const { lang, setLang, theme, setTheme } = usePreferences();
-  const route = useHashRoute();
+  const entry = useHashRoute();
+  const { route } = entry;
   const copy = ui[lang];
   const reduce = useReducedMotion();
   const pendingSection = useRef<HomeSection | null>(null);
-  const firstPage = useRef(true);
-  const introSeen = useRef(getPreference('portfolio-intro', '', true) === 'seen');
-  const [intro, setIntro] = useState(() => getRoute() === '/' && !introSeen.current);
-  useEffect(() => {
-    if (route !== '/') { setIntro(false); return; }
-    if (!introSeen.current) {
-      introSeen.current = true;
-      savePreference('portfolio-intro', 'seen', true);
-      setIntro(true);
-    }
-  }, [route]);
-  const finishIntro = useCallback(() => {
-    setIntro(false);
-    savePreference('portfolio-intro', 'seen', true);
-    requestAnimationFrame(() => {
-      const heading = document.querySelector<HTMLElement>('main h1');
-      heading?.setAttribute('tabindex', '-1');
-      heading?.focus({ preventScroll: true });
-    });
+  const [introSeen, setIntroSeen] = useState(() => getPreference('portfolio-intro', '', true) === 'seen');
+  const openingConsumed = useRef(getPreference(openingKey, '', true) === 'seen');
+  const readyEntry = useRef<string | null>(null);
+  const homePolicy = homeEntryPolicy(Boolean(pendingSection.current), entry.restoredY, introSeen);
+  const consumeOpening = useCallback(() => {
+    if (openingConsumed.current) return;
+    openingConsumed.current = true;
+    savePreference(openingKey, 'seen', true);
   }, []);
+  const markIntroSeen = useCallback(() => {
+    if (introSeen) return;
+    setIntroSeen(true);
+    savePreference('portfolio-intro', 'seen', true);
+  }, [introSeen]);
+  const enterHomepage = useCallback(() => {
+    focusHomepage(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    markIntroSeen();
+  }, [markIntroSeen]);
+
+  // Place the shell before paint, including while AnimatePresence waits for an exit.
+  useLayoutEffect(() => {
+    if (route !== '/') pendingSection.current = null;
+    if (readyEntry.current !== entry.key && route === '/' && homePolicy !== 'cover') {
+      document.querySelector('.site-header')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+  }, [entry.key]); // Entry policy is evaluated once, not when preferences or scroll position change.
+
+  useEffect(() => {
+    if (route !== '/' || introSeen) return;
+    const content = document.querySelector('.application-content');
+    if (!content) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(item => item.isIntersecting && item.intersectionRect.height > 0)) {
+        markIntroSeen();
+        observer.disconnect();
+      }
+    }, { threshold: .001 });
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [route, introSeen, markIntroSeen]);
 
   const scrollToSection = useCallback((id: HomeSection) => {
     if (route !== '/') {
       pendingSection.current = id;
       window.location.hash = '#/';
     } else {
-      focusSection(id, Boolean(reduce));
+      if (id === 'top') enterHomepage();
+      else focusSection(id, Boolean(reduce));
     }
-  }, [route, reduce]);
+  }, [route, reduce, enterHomepage]);
 
   const pageReady = useCallback(() => {
-    if (intro) return;
+    if (readyEntry.current === entry.key) return;
+    readyEntry.current = entry.key;
     const section = pendingSection.current;
-    if (firstPage.current) {
-      firstPage.current = false;
-      if (route === '/' && !section) return;
-    }
     if (route === '/' && section) {
       pendingSection.current = null;
       scrollToSection(section);
+      return;
+    }
+    if (homeEntryPolicy(false, entry.restoredY, false) === 'restore') {
+      window.scrollTo({ top: entry.restoredY, behavior: 'instant' });
+      return;
+    }
+    if (route === '/') {
+      if (introSeen) {
+        if (entry.initial) document.querySelector('.site-header')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+        else focusHomepage(true);
+      } else window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
     const heading = document.querySelector<HTMLElement>('main h1');
     heading?.setAttribute('tabindex', '-1');
     heading?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [route, intro, scrollToSection]);
+  }, [entry, route, scrollToSection, introSeen]);
 
   useEffect(() => {
     const segments = route.split('/').filter(Boolean);
@@ -95,13 +126,22 @@ export default function App() {
   else page = <NotFound copy={copy} />;
 
   return <>
-    <a className="skip-link" href="#main" onClick={(event: MouseEvent<HTMLAnchorElement>) => { event.preventDefault(); document.getElementById('main')?.focus(); }}>{copy.nav.skip}</a>
+    <a className="skip-link" href="#main" onClick={(event: MouseEvent<HTMLAnchorElement>) => { event.preventDefault(); if (route === '/') enterHomepage(); else document.getElementById('main')?.focus(); }}>{copy.nav.skip}</a>
+    {route === '/' && <Intro
+      copy={copy}
+      eagerArtwork={homePolicy === 'cover' || (homePolicy === 'restore' && entry.restoredY! < window.innerHeight)}
+      playOpening={homePolicy === 'cover' && !openingConsumed.current}
+      enteredHomepage={introSeen}
+      onOpeningConsumed={consumeOpening}
+      onExplore={enterHomepage}
+    />}
+    <div className="application-content">
     <Header copy={copy} lang={lang} theme={theme} setLang={setLang} setTheme={setTheme} route={route} scrollTo={scrollToSection} />
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={route} className="page-transition" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }} transition={{ duration: reduce ? 0 : .22, ease: [.2, .75, .25, 1] }}>
         <RouteErrorBoundary key={route} language={lang}><Suspense fallback={<main className="container route-loading" role="status" aria-live="polite">{lang === 'vi' ? 'Đang mở nội dung…' : 'Opening content…'}</main>}>{page}<RouteFocus onReady={pageReady} /></Suspense></RouteErrorBoundary>
       </motion.div>
     </AnimatePresence>
-    {intro && <Intro copy={copy} onDone={finishIntro} />}
+    </div>
   </>;
 }

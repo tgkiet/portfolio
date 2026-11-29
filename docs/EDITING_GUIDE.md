@@ -18,7 +18,7 @@ Paths below are relative to the repository root.
 | Home/Foundry/project/detail/responsive style | `src/styles/home.css`, `src/styles/hero.css`, `src/styles/foundry.css`, `src/styles/projects.css`, `src/styles/detail.css`, `src/styles/responsive.css` |
 | Shared navigation/Intro UI | `src/components/layout/Header.tsx`, `src/components/layout/Intro.tsx`; orchestration in `src/app/App.tsx` |
 | Project/role diagrams | `src/features/projects/Artwork.tsx`, `src/features/experience/RoleIllustration.tsx`; project labels in `ui.ts`, role-specific labels in `experience.ts` |
-| CV / favicon / social preview | `public/CV_Tran_Gia_Kiet.pdf`, `public/favicon.svg`, `public/social-preview.png`; editable social source `docs/assets/social-preview.svg` |
+| CV / favicon / social preview | `public/CV_Tran_Gia_Kiet.pdf`, `public/favicon.svg`, `public/social-preview.png`; approved Coastal Kit Revision 1.2 (the retained `docs/assets/social-preview.svg` is historical) |
 | Static social/SEO metadata | `index.html`; runtime document titles in `src/app/App.tsx` |
 
 ## Content changes
@@ -37,7 +37,7 @@ The current resume is `public/CV_Tran_Gia_Kiet.pdf`, served at `/CV_Tran_Gia_Kie
 
 For an approved replacement, validate the actual PDF (text, page rendering and embedded links), then build and open/download the served artifact. Compare source/build/download bytes. Do not rename an old CV to disguise a missing new one, publish a second unrequested resume, or add its phone number as a new web field. If the approved filename changes, update `profile.cv`, current docs and focused tests together; historical reports keep historical filenames.
 
-The social PNG is 1200×630 and is not generated automatically by `npm run build`. If explicitly changing its SVG source, export a matching PNG, inspect it at full size and thumbnail size, and retain both final files. Preserve `index.html` image URL, dimensions/alt and Twitter card metadata unless the task changes them. Shared hash-route previews are intentional.
+The social PNG is the approved Coastal Kit Revision 1.2 1200×630 artwork and is not generated automatically by `npm run build`. Preserve its approved bytes; `docs/assets/social-preview.svg` remains the historical Foundry source and does not generate this PNG. For a separately approved replacement, inspect the final artwork at full size and thumbnail size. Preserve `index.html` image URL, dimensions/alt and Twitter card metadata unless the task changes them. Shared hash-route previews are intentional.
 
 ## Verification and review
 

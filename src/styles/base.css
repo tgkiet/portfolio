@@ -13,9 +13,6 @@ body {
   line-height: 1.6;
   transition: background .25s,color .25s;
 }
-body.intro-visible {
-  overflow: hidden;
-}
 button,input,select,textarea {
   border-radius: var(--radius-control);
   font: inherit;
@@ -132,7 +129,7 @@ h1:focus-visible,section[tabindex]:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 6px;
 }
-/* Static Intro/Hero reading targets keep focus without a control-style outline. */
-.intro-inner h1:focus,.hero-copy h1:focus {
+/* The static Hero reading target keeps focus without a control-style outline. */
+.hero-copy h1:focus {
   outline: none;
 }
