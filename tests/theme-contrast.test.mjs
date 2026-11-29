@@ -12,6 +12,12 @@ function contrast(a, b) {
   const values = [luminance(a), luminance(b)].sort((x, y) => x - y);
   return (values[1] + .05) / (values[0] + .05);
 }
+function mix(foreground, background, opacity) {
+  const channels = hex => hex.slice(1).match(/../g).map(value => parseInt(value, 16));
+  const behind = channels(background);
+  return '#' + channels(foreground).map((value, i) =>
+    Math.round(value * opacity + behind[i] * (1 - opacity)).toString(16).padStart(2, '0')).join('');
+}
 
 const themes = [...css.matchAll(/:root\[data-theme='(dark|light)'\]\s*\{([^}]+)\}/g)];
 assert.equal(themes.length, 2, 'Both theme palettes must be available for contrast checks');
@@ -25,4 +31,33 @@ for (const [, theme, body] of themes) {
       assert.ok(ratio >= 4.5, `${theme}: ${text} on ${bg} is ${ratio.toFixed(2)}:1`);
     }
   });
+  test(`${theme}: both chart traces meet 3:1 against the chart paper`, () => {
+    for (const trace of ['weather-chart', 'weather-secondary']) {
+      const ratio = contrast(colors[trace], colors['weather-paper']);
+      assert.ok(ratio >= 3, `${theme}: ${trace} is ${ratio.toFixed(2)}:1`);
+    }
+  });
+  if (theme === 'dark') {
+    test('dark: text and control contrast holds on the new surfaces and Hero gradient peak', () => {
+      const surfaces = {
+        ...colors,
+        'hero-peak': mix(colors['hero-ambient'], colors.bg, .45),
+        'weather-selection': mix(colors.accent, colors.panel, .08),
+      };
+      for (const [text, minimum, backgrounds] of [
+        ['ink', 4.5, ['recessed', 'hero-peak', 'weather-selection']],
+        ['muted', 4.5, ['recessed', 'hero-peak', 'weather-selection']],
+        ['secondary', 4.5, ['bg', 'hero-peak']],
+        ['seafoam', 4.5, ['bg', 'panel', 'hero-peak']],
+        ['accent', 4.5, ['recessed', 'hero-peak', 'weather-selection']],
+        ['control-line', 3, ['bg', 'recessed', 'panel', 'surface', 'hero-peak']],
+        ['lime', 3, ['bg', 'recessed', 'panel', 'surface']],
+      ]) {
+        for (const bg of backgrounds) {
+          const ratio = contrast(colors[text], surfaces[bg]);
+          assert.ok(ratio >= minimum, `dark: ${text} on ${bg} is ${ratio.toFixed(2)}:1 (min ${minimum})`);
+        }
+      }
+    });
+  }
 }

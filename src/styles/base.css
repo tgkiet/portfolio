@@ -56,7 +56,7 @@ img,svg {
   font: 600 11px/1.5 ui-monospace,'SFMono-Regular',Consolas,monospace;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--seafoam, var(--accent));
 }
 .page-transition {
   min-height: 70vh;

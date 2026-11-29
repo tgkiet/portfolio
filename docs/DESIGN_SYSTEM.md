@@ -1,6 +1,6 @@
 # Design system
 
-Approved identity: **Data Foundry Review 09**, with the v8.1.1 and Experience refinements retained. This document describes the current CSS and interaction contract; it is not a redesign brief.
+**Coastal Engineering** pairs the approved Cover and dark palette with Data Foundry Review 09, including the v8.1.1 layout and Experience refinements.
 
 ## Palette and tokens
 
@@ -8,13 +8,19 @@ Edit semantic variables in `src/styles/tokens.css` rather than scattering compon
 
 | Role | Dark | Light |
 | --- | --- | --- |
-| Background | `#111d22` | `#f3f1e9` |
-| Main text | `#f1f4eb` | `#1c3033` |
-| Secondary text | `#aab9b9` | `#4f6465` |
-| Accent | `#ffa67a` | `#aa482c` |
-| Subtle border | `#3a4e52` | `#becbc5` |
+| Background · `--bg` | `#142a35` | `#f3f1e9` |
+| Main text · `--ink` | `#f0f5f6` | `#1c3033` |
+| Lead prose · `--secondary` | `#b9cdd4` | `--muted` |
+| Muted text · `--muted` | `#98b1bc` | `#4f6465` |
+| Sunset/action · `--accent` | `#f3ae8b` | `#aa482c` |
+| Decorative seafoam · `--seafoam` | `#a8dcd2` | Existing warm/green accents |
+| Subtle rule · `--line` | `#36515c` | `#becbc5` |
+| Control outline · `--control-line` | `#718c97` | Existing line/card outline |
+| Raised panel · `--panel` | `#1d3642` | `#e8e9df` |
+| Alternate surface · `--surface` | `#243f4b` | `#e2e8df` |
+| Recessed tray · `--recessed` | `#10232d` | `--bg` |
 
-The token file also defines panels/surfaces, lime interaction color, card borders and contained Weather/Tiki palettes. The page background is continuous across Home sections. Project illustrations use contained palettes, not whole-section theme changes. Panel radius is **2px** (`--radius-panel`), control radius **4px** (`--radius-control`); preserve these conventions.
+The Header and Cover boundary share the canvas token. A single static `--hero-ambient` light fades within the dark Home Hero and the lower sections use the flat canvas. Seafoam marks section labels, current navigation and the Foundry heading. Foundry progress, selection and completion retain functional green. Weather and Tiki retain their contained illustration palettes. Preserve the **2px** panel and **4px** control radii.
 
 ## Type and layout
 
@@ -35,6 +41,7 @@ Weather/Tiki diagrams are distinct, localized and explicitly illustrative. Phone
 - Motion handles section reveals, route transitions and Foundry stage-order positioning. CSS handles small hover/focus cues. Keep meaningful motion and existing durations; add no animation runtime without an approved need.
 - `useReducedMotion` disables/shortens nonessential Motion effects and accelerates the Foundry timer. `responsive.css` also shortens CSS animations/transitions and removes smooth scrolling under reduced motion. `foundry.css` removes the active-stage lift.
 - A Gentle Arrival begins with the original three-line greeting over softly blurred coastal artwork. The scene clears as the greeting gives way to the approved Trần Gia Kiệt lettering, orbit and Data Engineer role. The exploration button is transparent and stays available throughout. Cover and Header share the Ocean Signature size and gutters. The Cover's lower edge blends into the active `--bg` token.
+- The welcome cadence is 51ms per English grapheme or 38ms per Vietnamese grapheme, with 270ms between lines and a 530ms completed hold. During the one-second reveal the greeting and caret fade over 400ms. The name starts at 400ms and the role at 530ms while the scenery clears.
 - The Cover uses a `100svh` minimum and grows on short or zoomed screens. Preserve the original Homepage H1 and the single mounted Foundry while scrolling. Exploration and skip move focus on activation. Reduced motion shows the settled Cover immediately and uses instant entry.
 - Buttons/links/disclosures need names, visible focus and touch-usable targets. Header/mode/run/reset controls are at least 44px high; mobile stage buttons have a 96px minimum. Do not assume every inline link must be a button-sized box.
 - Preserve skip navigation, lazy-route heading focus, section-heading focus, contextual return links, menu Escape/focus return and readable non-hover states. Touch visitors must receive the content without hovering.
@@ -42,6 +49,6 @@ Weather/Tiki diagrams are distinct, localized and explicitly illustrative. Phone
 
 ## Assets and constraints
 
-`public/social-preview.png` is the approved Revision 1.2 coastal 1200×630 image, shared by hash routes. `docs/assets/social-preview.svg` is preserved as the historical Data Foundry preview source; it no longer generates the current PNG. `public/assets/coastal/` contains only the five approved responsive WebPs and four branding SVGs. The favicon is the approved Ocean Signature. Preserve approved asset bytes; the scenic palette is scoped to Cover, while the Engineering Homepage retains its existing tokens and layout.
+`public/social-preview.png` is the approved Revision 1.2 coastal 1200×630 image, shared by hash routes. `docs/assets/social-preview.svg` is the historical Data Foundry preview source. `public/assets/coastal/` contains the five approved responsive WebPs and four branding SVGs. The favicon is the approved Ocean Signature. Keep the scenic art scoped to the Cover and preserve approved asset bytes.
 
-No decorative gradients/glass, decorative em dashes, gratuitous badges/cards, fake live metrics, filler slogans, duplicated dashboard composition, oversized clipped text or unsupported claims. Do not invent private employer interfaces, reviews, performance numbers or paper titles. Official titles and approved brief choices take precedence over generic design-skill warnings. Historical rationale/measurements are in [Archive](Archive/), not current layout requirements.
+Keep gradients confined to the approved Cover boundary and dark Hero ambience. Avoid glass, decorative em dashes, gratuitous badges/cards, fake live metrics, filler slogans, duplicated dashboard composition, oversized clipped text or unsupported claims. Do not invent private employer interfaces, reviews, performance numbers or paper titles. Historical rationale and measurements are in [Archive](Archive/).

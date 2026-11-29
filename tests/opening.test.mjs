@@ -11,8 +11,12 @@ test('The opening types complete graphemes in order and reveals after the hold',
   assert.deepEqual(frames, []);
   t.mock.timers.tick(1);
   assert.deepEqual(frames, [[0, 'a\u0301']]);
-  t.mock.timers.tick(45);
-  t.mock.timers.tick(210);
+  t.mock.timers.tick(52);
+  assert.deepEqual(frames, [[0, 'a\u0301']]);
+  t.mock.timers.tick(1);
+  t.mock.timers.tick(269);
+  assert.deepEqual(frames, [[0, 'a\u0301'], [0, 'a\u0301b']]);
+  t.mock.timers.tick(1);
   assert.deepEqual(frames, [[0, 'a\u0301'], [0, 'a\u0301b'], [1, '🌊']]);
   t.mock.timers.tick(529);
   assert.equal(revealed, false);
@@ -27,9 +31,27 @@ test('Interrupting the greeting or the completed hold cancels further work', t =
     const frames = [];
     const stop = typeGreeting(['Hi'], (line, text) => frames.push(text), () => assert.fail('Cancelled greeting revealed'));
     t.mock.timers.tick(180);
-    if (!cancelAfterFirstLetter) t.mock.timers.tick(45);
+    if (!cancelAfterFirstLetter) t.mock.timers.tick(53);
     stop();
     t.mock.timers.tick(5000);
     assert.deepEqual(frames, cancelAfterFirstLetter ? ['H'] : ['H', 'Hi']);
   }
 });
+
+for (const [language, lines, interval] of [
+  ['English', ['Hi, how are you?', "I'm Tran Gia Kiet.", 'Nice to meet you.'], 51],
+  ['Vietnamese', ['Xin chào, bạn khỏe không?', 'Mình là Trần Gia Kiệt.', 'Rất vui được gặp bạn.'], 38],
+]) {
+  test(`${language}: the greeting keeps its revised per-grapheme cadence`, t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const frames = [];
+    const stop = typeGreeting(lines, (line, text) => frames.push(text), () => {});
+    t.mock.timers.tick(180);
+    assert.equal(frames.length, 1);
+    t.mock.timers.tick(interval - 1);
+    assert.equal(frames.length, 1);
+    t.mock.timers.tick(1);
+    assert.equal(frames.length, 2);
+    stop();
+  });
+}

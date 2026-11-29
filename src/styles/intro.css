@@ -113,8 +113,9 @@
 .intro-cover[data-opening='welcome'] .intro-role { opacity: 0; }
 .intro-cover[data-opening='reveal'] .intro-greeting { animation: intro-fade-out .4s ease-out both; }
 .intro-cover[data-opening='reveal'] .intro-picture-soft { animation: intro-fade-out 1s var(--intro-reveal-ease) both; }
-.intro-cover[data-opening='reveal'] .intro-name { animation: intro-name-in .62s .23s var(--intro-reveal-ease) both; }
-.intro-cover[data-opening='reveal'] .intro-role { animation: intro-role-in .6s .36s var(--intro-reveal-ease) both; }
+/* Keep the identity hidden until the 400ms greeting fade finishes. */
+.intro-cover[data-opening='reveal'] .intro-name { animation: intro-name-in .58s .4s var(--intro-reveal-ease) both; }
+.intro-cover[data-opening='reveal'] .intro-role { animation: intro-role-in .46s .53s var(--intro-reveal-ease) both; }
 @keyframes intro-fade-out { to { opacity: 0; } }
 @keyframes intro-name-in { from { opacity: 0; transform: translateY(7px); } }
 @keyframes intro-role-in { from { opacity: 0; } }

@@ -24,9 +24,8 @@ function Artwork({ soft = false, eager }: { soft?: boolean; eager: boolean }) {
   </picture>;
 }
 
-function Greeting({ lines, revealing, onReveal }: {
+function Greeting({ lines, onReveal }: {
   lines: readonly string[];
-  revealing: boolean;
   onReveal: () => void;
 }) {
   const [typed, setTyped] = useState<string[]>([]);
@@ -41,7 +40,7 @@ function Greeting({ lines, revealing, onReveal }: {
         <span className="intro-greeting-space">{line}</span>
         <span>
           {typed[index]}
-          {!revealing && index === Math.max(0, typed.length - 1) && <i className="intro-caret" />}
+          {index === Math.max(0, typed.length - 1) && <i className="intro-caret" />}
         </span>
       </div>)}
     </div>
@@ -96,7 +95,7 @@ export function Intro({ copy, eagerArtwork, playOpening, enteredHomepage, onOpen
       <img src={asset('branding/logo-horizontal-dark.svg')} alt="gkinocean" width="913" height="147" />
     </div>
     <div className="intro-stage">
-      {phase !== 'settled' && <Greeting lines={greeting} revealing={phase === 'reveal'} onReveal={reveal} />}
+      {phase !== 'settled' && <Greeting lines={greeting} onReveal={reveal} />}
       <div className="intro-identity">
         <div className="intro-name">
           <img className="intro-orbit" src={asset('branding/hero-orbit.svg')} alt="" width="680" height="190" aria-hidden="true" />

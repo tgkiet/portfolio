@@ -10,7 +10,7 @@ export function usePreferences() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     savePreference('portfolio-theme', theme);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#111d22' : '#f3f1e9');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#142a35' : '#f3f1e9');
   }, [theme]);
   return { lang, setLang, theme, setTheme };
 }
