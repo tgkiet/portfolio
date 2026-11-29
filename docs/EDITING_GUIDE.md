@@ -6,7 +6,7 @@ Paths below are relative to the repository root.
 
 | Change | Source and fields |
 | --- | --- |
-| Identity/contact/education/CV | `src/content/profile.ts`: `profile`, ISO start/graduation, exact localized `education.range`, GPA and `cv` |
+| Identity/contact/education/CV | `src/content/profile.ts`: `profile`, Unicode `displayName`, ISO start/graduation, exact localized `education.range`, GPA and `cv` |
 | Header, Intro, Hero, Home introductions/summary copy | `src/content/ui.ts`: `nav`, `intro`, `hero`, `work`, `experience`, `research`, `about`, `contact` in EN/VI |
 | Foundry copy/fixture/behavior | `src/content/ui.ts` (`foundry`), `src/content/foundry.ts`, `src/features/home/foundryModel.ts`, `src/features/home/Foundry.tsx` |
 | Project details | `src/content/projects.ts`: Weather `stages`, `quality`, `serving`, `decisions`, `limitations`, `stats`; Tiki `steps`, `decisions`, `limitations` |
@@ -18,7 +18,7 @@ Paths below are relative to the repository root.
 | Home/Foundry/project/detail/responsive style | `src/styles/home.css`, `src/styles/hero.css`, `src/styles/foundry.css`, `src/styles/projects.css`, `src/styles/detail.css`, `src/styles/responsive.css` |
 | Shared navigation/Intro UI | `src/components/layout/Header.tsx`, `src/components/layout/Intro.tsx`; orchestration in `src/app/App.tsx` |
 | Project/role diagrams | `src/features/projects/Artwork.tsx`, `src/features/experience/RoleIllustration.tsx`; project labels in `ui.ts`, role-specific labels in `experience.ts` |
-| CV / favicon / social preview | `public/CV_Tran_Gia_Kiet.pdf`, `public/favicon.svg`, `public/social-preview.png`; editable social source `docs/assets/social-preview.svg` |
+| CV / coastal assets / favicon / social preview | `public/CV_Tran_Gia_Kiet.pdf`, `public/assets/coastal/`, `public/favicon.svg`, `public/social-preview.png` |
 | Static social/SEO metadata | `index.html`; runtime document titles in `src/app/App.tsx` |
 
 ## Content changes
@@ -33,11 +33,11 @@ Paths below are relative to the repository root.
 
 ## CV and social assets
 
-The current resume is `public/CV_Tran_Gia_Kiet.pdf`, served at `/CV_Tran_Gia_Kiet.pdf`. `profile.cv` is the canonical runtime reference. Header desktop/mobile controls derive their URL from that value and Vite's base, and derive the download filename from it. Preserve the existing labels and download behavior.
+The current resume is `public/CV_Tran_Gia_Kiet.pdf`, served at `/CV_Tran_Gia_Kiet.pdf`. `profile.cv` is the canonical runtime reference. The shared `CvLink` derives the URL and download filename for Hero and Header from that value and Vite's base. Preserve the existing labels and download behavior.
 
 For an approved replacement, validate the actual PDF (text, page rendering and embedded links), then build and open/download the served artifact. Compare source/build/download bytes. Do not rename an old CV to disguise a missing new one, publish a second unrequested resume, or add its phone number as a new web field. If the approved filename changes, update `profile.cv`, current docs and focused tests together; historical reports keep historical filenames.
 
-The social PNG is 1200×630 and is not generated automatically by `npm run build`. If explicitly changing its SVG source, export a matching PNG, inspect it at full size and thumbnail size, and retain both final files. Preserve `index.html` image URL, dimensions/alt and Twitter card metadata unless the task changes them. Shared hash-route previews are intentional.
+The 1200×630 social PNG comes from the approved coastal kit. `docs/assets/social-preview.svg` is historical Foundry artwork. For a future approved replacement, inspect the PNG at full size and thumbnail size. Preserve `index.html` image URL, dimensions/alt and Twitter card metadata unless the task changes them. Shared hash-route previews are intentional.
 
 ## Verification and review
 

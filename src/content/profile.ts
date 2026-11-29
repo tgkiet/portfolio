@@ -1,5 +1,6 @@
 export const profile = {
   name: 'Tran Gia Kiet',
+  displayName: 'Trần Gia Kiệt',
   email: 'giakiet.work@gmail.com',
   github: 'https://github.com/tgkiet',
   linkedin: 'https://www.linkedin.com/in/trangiakiet/',

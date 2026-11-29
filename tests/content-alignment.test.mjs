@@ -9,8 +9,10 @@ import { research } from '../src/content/research.ts';
 import { toolGroups } from '../src/content/toolkit.ts';
 
 test('Primary DE brand, exact education dates and authoritative CV replace obsolete facts', () => {
-  assert.equal(ui.en.hero.eyebrow, 'TRAN GIA KIET · DATA ENGINEER');
-  assert.equal(ui.vi.hero.eyebrow, 'TRẦN GIA KIỆT · DATA ENGINEER');
+  assert.equal(profile.name, 'Tran Gia Kiet');
+  assert.equal(profile.displayName, 'Trần Gia Kiệt');
+  assert.equal(ui.en.hero.role, 'Data Engineer');
+  assert.equal(ui.vi.hero.role, 'Data Engineer');
   assert.equal(profile.education.gpa, '3.75/4.00');
   assert.equal(profile.education.start, '2023-09');
   assert.equal(profile.education.graduation, '2027-03');
@@ -25,6 +27,16 @@ test('Primary DE brand, exact education dates and authoritative CV replace obsol
   assert.match(html, /property="og:title" content="Tran Gia Kiet \| Data Engineer"/);
   assert.match(html, /name="twitter:title" content="Tran Gia Kiet \| Data Engineer"/);
   assert.equal(projects.weather.role, 'Data & Analytics Engineer');
+});
+
+test('Coastal Hero uses the approved slogans and navigation labels in both languages', () => {
+  const { en, vi } = ui;
+  assert.equal(en.hero.slogan, "Good data doesn't happen by accident.");
+  assert.equal(vi.hero.slogan, 'Dữ liệu tốt không tự nhiên mà có.');
+  assert.deepEqual(en.hero.actions, ['Explore Portfolio', 'View CV']);
+  assert.deepEqual(vi.hero.actions, ['Khám phá Portfolio', 'Xem CV']);
+  assert.deepEqual(en.hero.cards, ['Professional Experience', 'Selected Projects']);
+  assert.deepEqual(vi.hero.cards, ['Kinh nghiệm làm việc', 'Dự án tiêu biểu']);
 });
 
 test('Bosch records list both sources, source-table PySpark ETL and submission tracking without changing role structure', () => {

@@ -1,6 +1,6 @@
 # Design system
 
-Approved identity: **Data Foundry Review 09**, with the v8.1.1 and Experience refinements retained. This document describes the current CSS and interaction contract; it is not a redesign brief.
+The **Coastal Realism Revision 1.2** Hero and Ocean Signature branding extend **Data Foundry Review 09**. The existing v8.1.1 and Experience refinements govern the rest of the site. This document describes the current CSS and interaction contract; it is not a redesign brief.
 
 ## Palette and tokens
 
@@ -20,9 +20,15 @@ The token file also defines panels/surfaces, lime interaction color, card border
 
 The font stack is Inter, Instrument Sans, Segoe UI, Arial, sans-serif; these are names/fallbacks, not downloaded fonts. Italic display emphasis uses Georgia/Times New Roman. Mono is for technical labels and metadata. Base body text is 16px/1.6; detailed reading copy has a longer line-height. Headings use the existing tight tracking and responsive sizes. Do not replace the type scale or depend on one machine having Inter installed.
 
-`base.css` sets a 1440px maximum container and responsive gutters. `home.css` uses the editorial 5:7 split for section introductions/content; the Hero has its own 46%/54% columns in `hero.css`. At 850px and below Home splits stack and the mobile menu replaces desktop navigation. At 620px and below the Hero/Foundry become more compact, tool groups stack, and project illustrations reflow. Other concern styles include 365px, 850px and 1100px adaptations; inspect the actual rule that owns the affected surface rather than applying one universal breakpoint.
+`base.css` sets a 1440px maximum container and responsive gutters. `home.css` uses the editorial 5:7 split for section introductions/content. The professional introduction and Foundry use a 2:3 split with a smaller introduction heading. At 850px and below Home splits stack and the mobile menu replaces desktop navigation. At 620px and below the Hero/Foundry become more compact, tool groups stack, and project illustrations reflow. Other concern styles include 365px, 850px and 1100px adaptations; inspect the actual rule that owns the affected surface rather than applying one universal breakpoint.
 
-Keep Home concise and section order unchanged. Two project previews link directly to their case studies. Experience stays a grouped timeline: Bosch has one role, SGOD two. Company, role, period and plain internship status remain distinct. Research stays an editorial list with four stable IDs and original paper titles. Education shows the degree, institution, exact expected range and GPA without inventing proficiency/achievement graphics.
+Home follows the Coastal Hero, professional introduction with Foundry, Work, Experience, Research, About and Contact sequence. Two project previews link directly to their case studies. Experience stays a grouped timeline: Bosch has one role, SGOD two. Company, role, period and plain internship status remain distinct. Research stays an editorial list with four stable IDs and original paper titles. Education shows the degree, institution, exact expected range and GPA without inventing proficiency/achievement graphics.
+
+## Coastal Hero and header
+
+The scene fills the viewport width beneath the shared Header on Home. The Hero uses the available viewport height, reserves room for the overlaid Header once, and grows in normal flow when its content needs more space. The cards sit near the foot of the scene with room for their focus outlines. Use the approved responsive WebPs, fixed name lettering, separate orbit and Ocean Signature SVGs. Keep the accessible Unicode H1 and visible text fallback. The light wordmark is used over scenery in both themes, and the wordmark follows the theme on plain surfaces.
+
+Rounded controls, cyan accents, scenic scrims and Liquid Glass are scoped exceptions within the Hero and scenic Header. Keep blur fallbacks readable and leave the name and logo free of panels. Experience and Projects are equal navigation cards, ordered Experience first, with only a leading icon, title and trailing arrow. The scene blends into the active theme's background over a short edge. The professional introduction and Foundry use the ordinary content surfaces.
 
 ## Foundry and technical illustrations
 
@@ -41,6 +47,6 @@ Weather/Tiki diagrams are distinct, localized and explicitly illustrative. Phone
 
 ## Assets and constraints
 
-`public/social-preview.png` is a static 1200×630 image; its editable source is `docs/assets/social-preview.svg`. Typography and pipeline geometry follow the existing identity. Hash routes share this image. Preserve it unless the task explicitly includes changing it; changing an SVG does not automatically regenerate the PNG.
+`public/social-preview.png` is the approved static 1200×630 coastal image shared by all hash routes. `docs/assets/social-preview.svg` is the historical Foundry artwork.
 
-No decorative gradients/glass, decorative em dashes, gratuitous badges/cards, fake live metrics, filler slogans, duplicated dashboard composition, oversized clipped text or unsupported claims. Do not invent private employer interfaces, reviews, performance numbers or paper titles. Official titles and approved brief choices take precedence over generic design-skill warnings. Historical rationale/measurements are in [Archive](Archive/), not current layout requirements.
+Outside the scoped coastal treatment, avoid decorative gradients and glass. Across the site, avoid decorative em dashes, gratuitous badges/cards, fake live metrics, filler slogans, duplicated dashboard composition, oversized clipped text or unsupported claims. Do not invent private employer interfaces, reviews, performance numbers or paper titles. Official titles and approved brief choices take precedence over generic design-skill warnings. Historical rationale/measurements are in [Archive](Archive/), not current layout requirements.

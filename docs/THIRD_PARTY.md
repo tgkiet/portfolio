@@ -20,7 +20,7 @@ Check the license files/metadata of the actual installed versions when changing 
 ## Assets and external services
 
 - The owner-supplied approved CV is `public/CV_Tran_Gia_Kiet.pdf`. Preserve it unless the task authorizes replacement; it is intentionally downloadable.
-- `public/favicon.svg` and the original `public/social-preview.png`/`docs/assets/social-preview.svg` use the portfolio identity. Preserve the editable source and final PNG together.
+- The owner-approved Coastal Realism Revision 1.2 kit supplies the five Hero WebPs, four SVGs under `public/assets/coastal/`, favicon and social PNG. The ignored kit is a design input. Runtime assets are checked into `public/`. The prior Foundry social SVG is retained in `docs/assets/social-preview.svg`.
 - Weather, Tiki and Experience figures are source-authored HTML/CSS/SVG. No remote stock images, UI kit, bundled webfont or private employer screenshots are used by the current source. System font names/fallbacks do not bundle those fonts.
 - GitHub, LinkedIn, research evidence and repository URLs are outbound links. Cloudflare Pages is the owner-confirmed host; no Cloudflare SDK, Pages Functions or backend dependency is present. Runtime data does not come from Weather APIs; the site describes that separate project.
 - Skills are optional tools in a developer/agent environment, not application dependencies. Do not assume skill availability, run unverified install commands or copy third-party code/assets under the guise of following guidance. Historical skill provenance is preserved in [the archived skill audit](Archive/SKILLS_AUDIT.md).

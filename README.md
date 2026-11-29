@@ -2,7 +2,7 @@
 
 Personal portfolio for Tran Gia Kiet, a **Data Engineer** working across ELT, streaming, Analytics Engineering, Data Analytics and BI. Built with React 19, TypeScript, Vite 7, Motion (`framer-motion`) and Lucide React. Static frontend, no backend.
 
-Live site: [trangiakiet.pages.dev](https://trangiakiet.pages.dev/). English and dark theme are the defaults; Vietnamese and light theme are available. The approved visual baseline is Data Foundry Review 09, including the v8.1.1 and Experience refinements.
+Live site: [trangiakiet.pages.dev](https://trangiakiet.pages.dev/). English and dark theme are the defaults; Vietnamese and light theme are available. Home opens with the Coastal Realism Revision 1.2 Hero. The rest of the site follows Data Foundry Review 09, including the v8.1.1 and Experience refinements.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ npm run preview
 
 ## Website
 
-- Home: introduction, interactive ELT/ETL Data Foundry, selected work, grouped Experience timeline, Research & Honors, education, four tool groups and Contact.
+- Home: Coastal Hero, professional introduction with the interactive ELT/ETL Data Foundry, selected work, grouped Experience timeline, Research & Honors, education, four tool groups and Contact.
 - Two independent project case studies: Vietnam Weather & Air Quality Analytics Platform and the SGOD Tiki collection pipeline.
 - Three role pages: Bosch, SGOD Data Engineer and SGOD Back End Developer. Both SGOD roles share one employer group.
 - Four research/honor entries: STAIS 2026, STAIS 2025, AIKING 2025 and HUIT 2024. Three independent Engineering Notes articles.
@@ -41,7 +41,7 @@ npm run preview
 | `src/components/` | Shared layout, links, detail UI and error boundary |
 | `src/styles/` | Tokens and styles by concern |
 | `tests/`, `scripts/` | Native regressions and content validation; a retained legacy installer |
-| `public/` | Approved CV PDF, favicon and social preview PNG |
+| `public/` | Approved CV PDF, coastal imagery and branding, favicon and social preview PNG |
 | `docs/` | Current technical guidance; `docs/Archive/` holds historical records |
 
 ## Documentation

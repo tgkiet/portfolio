@@ -1,7 +1,4 @@
 @media (max-width:1100px) {
-  .hero-copy h1 {
-    font-size: clamp(43px,5.3vw,68px);
-  }
   .work-art {
     min-height: 330px;
   }
@@ -18,21 +15,6 @@
   }
   .header-inner {
     height: 65px;
-  }
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 38px;
-    padding-block: 70px 86px;
-  }
-  .hero-copy {
-    padding-right: 0;
-  }
-  .hero-copy h1 {
-    max-width: 700px;
-    font-size: clamp(49px,8vw,72px);
-  }
-  .hero-copy>p {
-    max-width: 660px;
   }
   .split,.work-intro,.about-intro,.about-content {
     grid-template-columns: 1fr;
@@ -74,19 +56,6 @@
   .container {
     padding-inline: 21px;
   }
-  .hero {
-    padding-top: 32px;
-    padding-bottom: 32px;
-    gap: 24px;
-  }
-  .hero-copy h1 {
-    font-size: clamp(43px,11.5vw,60px);
-  }
-  .hero-actions {
-    gap: 13px;
-    margin-top: 20px;
-  }
-  .hero-details { margin-top: 24px; padding-top: 12px; }
   .section {
     padding-block: 75px;
   }

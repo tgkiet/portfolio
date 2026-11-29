@@ -1,7 +1,17 @@
 export const ui = {
   en: {    
 nav: { work: 'Work', experience: 'Experience', research: 'Research', notes: 'Notes', about: 'About', resume: 'Resume', home: 'Home', menu: 'Menu', primary: 'Primary navigation', mobile: 'Mobile navigation', openMenu: 'Open menu', closeMenu: 'Close menu', language: 'Switch language to Vietnamese', light: 'Use light mode', dark: 'Use dark mode', skip: 'Skip to content' },
-    hero: { eyebrow: 'TRAN GIA KIET · DATA ENGINEER', line1: "Good data doesn't", line2: 'happen by accident.', body: "I'm Gia Kiet. I build pipelines that turn raw inputs into reliable, analytics-ready datasets. My work spans Kafka streaming, Airflow orchestration, dbt transformation, and Microsoft Fabric with PySpark and SQL, connecting data engineering with analytics and BI.", cta: 'Explore my work', experience: 'Experience', location: 'HO CHI MINH CITY' },
+    hero: {
+      eyebrow: 'Portfolio',
+      role: 'Data Engineer',
+      slogan: "Good data doesn't happen by accident.",
+      actions: ['Explore Portfolio', 'View CV'],
+      cards: ['Professional Experience', 'Selected Projects'],
+      introduction: 'Introduction',
+      body: "I'm Gia Kiet. I build pipelines that turn raw inputs into reliable, analytics-ready datasets. My work spans Kafka streaming, Airflow orchestration, dbt transformation, and Microsoft Fabric with PySpark and SQL, connecting data engineering with analytics and BI.",
+      experience: 'Experience',
+      location: 'HO CHI MINH CITY'
+    },
     foundry: {
   "tag": "DATA FOUNDRY",
   "name": "From raw",
@@ -83,7 +93,17 @@ nav: { work: 'Work', experience: 'Experience', research: 'Research', notes: 'Not
   },
   vi: {    
 nav: { work: 'Dự án', experience: 'Kinh nghiệm', research: 'Nghiên cứu', notes: 'Ghi chú', about: 'Giới thiệu', resume: 'CV', home: 'Trang chủ', menu: 'Menu', primary: 'Điều hướng chính', mobile: 'Điều hướng di động', openMenu: 'Mở menu', closeMenu: 'Đóng menu', language: 'Switch language to English', light: 'Dùng giao diện sáng', dark: 'Dùng giao diện tối', skip: 'Đến nội dung chính' },
-    hero: { eyebrow: 'TRẦN GIA KIỆT · DATA ENGINEER', line1: 'Dữ liệu tốt không', line2: 'tự nhiên mà có.', body: 'Mình là Gia Kiệt. Mình xây dựng pipeline để chuyển dữ liệu thô thành dữ liệu đáng tin cậy cho phân tích. Công việc của mình gồm Kafka cho streaming, Airflow để điều phối, dbt để biến đổi dữ liệu và Microsoft Fabric với PySpark, SQL; đồng thời kết nối Data Engineering với phân tích và BI.', cta: 'Khám phá dự án', experience: 'Kinh nghiệm', location: 'TP. HỒ CHÍ MINH' },
+    hero: {
+      eyebrow: 'Portfolio',
+      role: 'Data Engineer',
+      slogan: 'Dữ liệu tốt không tự nhiên mà có.',
+      actions: ['Khám phá Portfolio', 'Xem CV'],
+      cards: ['Kinh nghiệm làm việc', 'Dự án tiêu biểu'],
+      introduction: 'Giới thiệu',
+      body: 'Mình là Gia Kiệt. Mình xây dựng pipeline để chuyển dữ liệu thô thành dữ liệu đáng tin cậy cho phân tích. Công việc của mình gồm Kafka cho streaming, Airflow để điều phối, dbt để biến đổi dữ liệu và Microsoft Fabric với PySpark, SQL; đồng thời kết nối Data Engineering với phân tích và BI.',
+      experience: 'Kinh nghiệm',
+      location: 'TP. HỒ CHÍ MINH'
+    },
     foundry: {
   "tag": "DATA FOUNDRY",
   "name": "Từ dữ liệu thô",

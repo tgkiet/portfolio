@@ -383,3 +383,58 @@
 /* Deep content pages. More room for Weather than Tiki by design. */
 
 .experience-list { min-width: 0; }
+
+section.portfolio-introduction {
+  padding-block: clamp(32px, 4.6vw, 64px);
+  scroll-margin-top: 24px;
+}
+.portfolio-introduction .split {
+  align-items: start;
+  gap: clamp(24px, 4vw, 60px);
+}
+.portfolio-introduction .section-heading h2 {
+  margin: 0 0 12px;
+  font-size: clamp(23px, 2.25vw, 30px);
+  letter-spacing: -.035em;
+}
+@media (min-width: 851px) {
+  .portfolio-introduction .split {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+.portfolio-experience {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  background: none;
+  font-size: 13px;
+}
+.portfolio-experience:hover { border-color: var(--accent); }
+.portfolio-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 10px/1.6 ui-monospace, monospace;
+  letter-spacing: .045em;
+}
+.portfolio-details .presence-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+.portfolio-details-divider {
+  width: 1px;
+  height: 14px;
+  background: var(--line);
+}

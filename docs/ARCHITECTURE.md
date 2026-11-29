@@ -1,6 +1,6 @@
 # Architecture
 
-Static React 19/TypeScript application built by Vite 7, using Motion (`framer-motion`) and Lucide React. There is no backend, CMS, database or runtime API fetch. The CV and favicon/social image are static assets; project and employer diagrams are HTML/CSS/SVG illustrations.
+Static React 19/TypeScript application built by Vite 7, using Motion (`framer-motion`) and Lucide React. There is no backend, CMS, database or runtime API fetch. The CV, coastal Hero imagery, branding and favicon/social image are static assets; project and employer diagrams are HTML/CSS/SVG illustrations.
 
 ## Source ownership
 
@@ -45,6 +45,7 @@ Home is imported eagerly. Project, Experience and Notes views use `React.lazy` a
 
 ## Feature state and data
 
+- Home mounts the full-bleed coastal Hero, then the professional introduction and one Foundry instance. Hero buttons use the existing section focus helper for the introduction, Experience and Work. The shared Header uses the Home route to overlay the scene, and both Header and Hero use the shared CV download link.
 - Foundry owns mode, progress, selected stage, disclosure, running/completion state and a single effect timer. Mode change/reset/unmount cancels the timer. `foundryModel.ts` determines ELT/ETL order, validates/deduplicates the `src/content/foundry.ts` fixture and aggregates city totals. It is a deterministic teaching model, independent of employer/project data.
 - Weather owns its selected architecture stage; the four source explanations are localized content. Other diagrams are static semantic illustrations.
 - Header owns menu state. No global state abstraction is introduced for these local interactions.
