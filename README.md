@@ -2,7 +2,7 @@
 
 Personal portfolio for Tran Gia Kiet, a **Data Engineer** working across ELT, streaming, Analytics Engineering, Data Analytics and BI. Built with React 19, TypeScript, Vite 7, Motion (`framer-motion`) and Lucide React. Static frontend, no backend.
 
-Live site: [trangiakiet.pages.dev](https://trangiakiet.pages.dev/). English and dark theme are the defaults; Vietnamese and light theme are available. The approved visual baseline is Data Foundry Review 09, including the v8.1.1 and Experience refinements.
+The live site is [trangiakiet.pages.dev](https://trangiakiet.pages.dev/). English and dark are the defaults. Coastal Engineering pairs the A Gentle Arrival cover with the Data Foundry Review 09 layout and Experience refinements.
 
 ## Run locally
 
@@ -17,7 +17,7 @@ Vite prints the development URL, normally `http://localhost:5173/`. Validate and
 
 ```bash
 npm run check:all
-npm run preview
+npm run preview -- --host 127.0.0.1
 ```
 
 `check:all` validates content, runs the native tests, typechecks and builds `dist/`. Preview normally serves `http://localhost:4173/`. See the [runbook](docs/RUNBOOK.md) for browser checks.
@@ -41,7 +41,8 @@ npm run preview
 | `src/components/` | Shared layout, links, detail UI and error boundary |
 | `src/styles/` | Tokens and styles by concern |
 | `tests/`, `scripts/` | Native regressions and content validation; a retained legacy installer |
-| `public/` | Approved CV PDF, favicon and social preview PNG |
+| `public/` | Responsive Cover WebPs, branding SVGs, social preview and approved CV |
+| `.design-input/coastal-design-kit/` | Local, Git-ignored art sources, inventory and editable social composition |
 | `docs/` | Current technical guidance; `docs/Archive/` holds historical records |
 
 ## Documentation
@@ -56,6 +57,8 @@ Humans start here; coding agents start with [AGENTS.md](AGENTS.md). Both use the
 - [Third parties](docs/THIRD_PARTY.md): dependencies, assets and license metadata.
 
 [Historical audits and implementation reports](docs/Archive/) retain their original results and limitations. They are evidence about past revisions, not current setup instructions.
+
+The application builds from the tracked files in `public/`. For owner-approved art changes, use the [Coastal artwork workflow](docs/EDITING_GUIDE.md#coastal-artwork-and-branding) and the local kit inventory.
 
 ## Hosting
 

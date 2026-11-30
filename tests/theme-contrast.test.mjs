@@ -21,6 +21,11 @@ function mix(foreground, background, opacity) {
 
 const themes = [...css.matchAll(/:root\[data-theme='(dark|light)'\]\s*\{([^}]+)\}/g)];
 assert.equal(themes.length, 2, 'Both theme palettes must be available for contrast checks');
+test('The initial browser theme color matches the dark canvas', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const dark = themes.find(([, theme]) => theme === 'dark')[2];
+  assert.equal(html.match(/name="theme-color" content="(#[\da-f]{6})"/)?.[1], dark.match(/--bg:\s*(#[\da-f]{6});/)?.[1]);
+});
 for (const [, theme, body] of themes) {
   const colors = Object.fromEntries([...body.matchAll(/--([\w-]+):\s*(#[\da-f]{6});/gi)].map(([, key, value]) => [key, value]));
   test(`${theme}: semantic text colors meet 4.5:1 on their surfaces`, () => {
@@ -47,8 +52,8 @@ for (const [, theme, body] of themes) {
       for (const [text, minimum, backgrounds] of [
         ['ink', 4.5, ['recessed', 'hero-peak', 'weather-selection']],
         ['muted', 4.5, ['recessed', 'hero-peak', 'weather-selection']],
-        ['secondary', 4.5, ['bg', 'hero-peak']],
-        ['seafoam', 4.5, ['bg', 'panel', 'hero-peak']],
+        ['secondary', 4.5, ['bg', 'panel', 'surface', 'hero-peak']],
+        ['seafoam', 4.5, ['bg', 'panel', 'surface', 'hero-peak']],
         ['accent', 4.5, ['recessed', 'hero-peak', 'weather-selection']],
         ['control-line', 3, ['bg', 'recessed', 'panel', 'surface', 'hero-peak']],
         ['lime', 3, ['bg', 'recessed', 'panel', 'surface']],

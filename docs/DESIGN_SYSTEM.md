@@ -8,19 +8,21 @@ Edit semantic variables in `src/styles/tokens.css` rather than scattering compon
 
 | Role | Dark | Light |
 | --- | --- | --- |
-| Background · `--bg` | `#142a35` | `#f3f1e9` |
+| Background · `--bg` | `#182d3b` | `#f3f1e9` |
 | Main text · `--ink` | `#f0f5f6` | `#1c3033` |
-| Lead prose · `--secondary` | `#b9cdd4` | `--muted` |
-| Muted text · `--muted` | `#98b1bc` | `#4f6465` |
+| Lead prose · `--secondary` | `#bed0db` | `--muted` |
+| Muted text · `--muted` | `#a3b8c6` | `#4f6465` |
 | Sunset/action · `--accent` | `#f3ae8b` | `#aa482c` |
-| Decorative seafoam · `--seafoam` | `#a8dcd2` | Existing warm/green accents |
-| Subtle rule · `--line` | `#36515c` | `#becbc5` |
-| Control outline · `--control-line` | `#718c97` | Existing line/card outline |
-| Raised panel · `--panel` | `#1d3642` | `#e8e9df` |
-| Alternate surface · `--surface` | `#243f4b` | `#e2e8df` |
-| Recessed tray · `--recessed` | `#10232d` | `--bg` |
+| Cool accent · `--seafoam` | `#acd9df` | Existing warm/green accents |
+| Subtle rule · `--line` | `#3b5365` | `#becbc5` |
+| Card outline · `--card-line` | `#506778` | `#a4b7ac` |
+| Control outline · `--control-line` | `#8298a8` | Existing line/card outline |
+| Raised panel · `--panel` | `#223b4b` | `#e8e9df` |
+| Alternate surface · `--surface` | `#2a4454` | `#e2e8df` |
+| Recessed tray · `--recessed` | `#142633` | `--bg` |
+| Hero ambience · `--hero-ambient` | `#2e4d65` | — |
 
-The Header and Cover boundary share the canvas token. A single static `--hero-ambient` light fades within the dark Home Hero and the lower sections use the flat canvas. Seafoam marks section labels, current navigation and the Foundry heading. Foundry progress, selection and completion retain functional green. Weather and Tiki retain their contained illustration palettes. Preserve the **2px** panel and **4px** control radii.
+The Header, Cover boundary and browser theme color match the canvas. A single static `--hero-ambient` light fades within the dark Home Hero, and the lower sections use the flat canvas. The cool accent marks section labels, current navigation and the Foundry heading. Foundry progress, selection and completion retain functional green. Weather and Tiki retain their contained illustration palettes. Preserve the **2px** panel and **4px** control radii.
 
 ## Type and layout
 
@@ -49,6 +51,8 @@ Weather/Tiki diagrams are distinct, localized and explicitly illustrative. Phone
 
 ## Assets and constraints
 
-`public/social-preview.png` is the approved Revision 1.2 coastal 1200×630 image, shared by hash routes. `docs/assets/social-preview.svg` is the historical Data Foundry preview source. `public/assets/coastal/` contains the five approved responsive WebPs and four branding SVGs. The favicon is the approved Ocean Signature. Keep the scenic art scoped to the Cover and preserve approved asset bytes.
+The Cover uses the approved V2 sunrise scene with its landscape and portrait exports. A scene-wide tint sits over the welcome blur. A shallow upper-sky gradient on the sharp image clears before the sun and reflection. The name, orbit and role move together toward the blue sky when the viewport has enough height. The portrait crop also lifts the greeting. The role centers under the visible lettering and clears the orbit glint on narrow phones. The greeting uses warm white, the name uses its ivory SVG, and the role uses light cyan. The transparent Explore control sits near the safe lower edge of the full-width fade, using warm white in dark mode and the existing dark ink in light mode. Its reserved layout space and two-tone keyboard focus ring are preserved. Greeting and identity contrast varies with the clouds in each crop.
 
-Keep gradients confined to the approved Cover boundary and dark Hero ambience. Avoid glass, decorative em dashes, gratuitous badges/cards, fake live metrics, filler slogans, duplicated dashboard composition, oversized clipped text or unsupported claims. Do not invent private employer interfaces, reviews, performance numbers or paper titles. Historical rationale and measurements are in [Archive](Archive/).
+`public/social-preview.png` is the 1200×630 V2 composition shared by all hash routes. Its editable layout is in the local design kit. `docs/assets/social-preview.svg` remains the historical Data Foundry source. The four runtime branding SVGs and favicon are the approved Revision 1.2 marks. See the [editing workflow](EDITING_GUIDE.md#coastal-artwork-and-branding) before replacing any art.
+
+Keep gradients confined to the Cover's scenic contrast and boundary, and the dark Hero ambience. Avoid glass, decorative em dashes, gratuitous badges/cards, fake live metrics, filler slogans, duplicated dashboard composition, oversized clipped text or unsupported claims. Do not invent private employer interfaces, reviews, performance numbers or paper titles. Historical rationale and measurements are in [Archive](Archive/).

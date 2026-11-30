@@ -23,6 +23,12 @@ test('The opening preserves the original three greetings in both languages', () 
   assert.deepEqual(ui.vi.intro.lines, ['Xin chào, bạn khỏe không?', 'Mình là Trần Gia Kiệt.', 'Rất vui được gặp bạn.']);
 });
 
+test('The missing-page explanation is distinct from its Home action in EN and VI', () => {
+  assert.equal(ui.en.notFound, 'This page could not be found.');
+  assert.equal(ui.vi.notFound, 'Không tìm thấy trang này.');
+  for (const lang of ['en', 'vi']) assert.notEqual(ui[lang].notFound, ui[lang].nav.home);
+});
+
 test('Homepage social metadata points to the supplied 1200 by 630 PNG', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const png = readFileSync(new URL('../public/social-preview.png', import.meta.url));
@@ -33,6 +39,10 @@ test('Homepage social metadata points to the supplied 1200 by 630 PNG', () => {
     assert.match(html, new RegExp(`(?:property|name)="${tag}" content="https://trangiakiet.pages.dev/social-preview.png"`));
   }
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  const ogAlt = html.match(/property="og:image:alt" content="([^"]+)"/)?.[1];
+  const twitterAlt = html.match(/name="twitter:image:alt" content="([^"]+)"/)?.[1];
+  assert.match(ogAlt ?? '', /sunrise artwork inspired by Ly Son/);
+  assert.equal(ogAlt, twitterAlt);
 });
 
 function shapeOf(value) {

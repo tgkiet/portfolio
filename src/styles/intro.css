@@ -30,23 +30,32 @@
   height: calc(100% + 36px);
   filter: blur(10px);
 }
-.intro-picture-soft::after,.intro-cover::after {
+.intro-picture::after,.intro-cover::after {
   content: '';
   position: absolute;
   pointer-events: none;
 }
+.intro-picture:not(.intro-picture-soft)::after {
+  inset: 0;
+  /* Let the upper-sky tint clear before the sun and its reflection. */
+  background: linear-gradient(rgb(18 25 34 / 22%), rgb(18 25 34 / 33%) 30%, rgb(18 25 34 / 16%) 39%, transparent 45%);
+}
 .intro-picture-soft::after {
   inset: 0;
-  background: rgb(9 34 55 / 16%);
+  background: rgb(9 34 55 / 36%);
 }
 .intro-cover::after {
   z-index: -1;
   inset: auto 0 0;
-  height: clamp(72px, 13svh, 126px);
-  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 26%, transparent) 48%, var(--bg));
+  height: clamp(86px, 15svh, 142px);
+  background: linear-gradient(to bottom, transparent, rgb(24 45 59 / 35%) 38%, color-mix(in srgb, var(--bg) 60%, transparent) 64%, var(--bg));
+}
+:root[data-theme='light'] .intro-cover::after {
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 56%, transparent) 65%, var(--bg));
 }
 .intro-brand { width: 100%; }
 .intro-stage {
+  --intro-sky-lift: clamp(0px, calc((100svh - 650px) * .55), 97px);
   display: grid;
   place-items: center;
   align-self: center;
@@ -57,9 +66,13 @@
   text-align: center;
 }
 .intro-identity,.intro-greeting { grid-area: 1 / 1; width: 100%; }
-.intro-identity { display: grid; justify-items: center; }
+.intro-identity {
+  display: grid;
+  justify-items: center;
+  translate: 0 calc(-1 * (clamp(18px, 4.5svh, 42px) + var(--intro-sky-lift)));
+}
 .intro-name { position: relative; width: 100%; }
-.intro-lettering { position: relative; display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 3px #103e554d); }
+.intro-lettering { position: relative; display: block; width: 100%; height: auto; }
 .intro-orbit {
   position: absolute;
   left: 0;
@@ -76,20 +89,23 @@
   font: italic 500 clamp(30px, 6vw, 88px)/1.12 Georgia, 'Times New Roman', serif;
 }
 .intro-role {
+  position: relative;
+  /* Align to the visible letterforms within the name SVG. */
+  inset-inline-start: -1%;
   margin: clamp(22px, 3.2vw, 44px) 0 0;
   padding-inline-start: .32em;
   font-size: clamp(14px, 1.45vw, 23px);
   line-height: 1.5;
   letter-spacing: .32em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: #c4ffff;
-  text-shadow: 0 1px 3px #103e55;
+  translate: 0 -8px;
 }
 .intro-greeting {
   font-size: clamp(19px, 2.35vw, 35px);
   font-weight: 500;
   line-height: 1.42;
-  text-shadow: 0 1px 5px #102a3c;
 }
 .intro-greeting-lines {
   width: fit-content;
@@ -121,12 +137,16 @@
 @keyframes intro-role-in { from { opacity: 0; } }
 
 .intro-explore {
+  --explore-reserve: max(clamp(44px, 7svh, 62px), env(safe-area-inset-bottom));
+  position: relative;
+  /* Keep the identity's layout space while placing Explore in the fade. */
+  inset-block-start: calc(var(--explore-reserve) - max(6px, env(safe-area-inset-bottom)));
   justify-self: center;
   display: grid;
   justify-items: center;
   gap: 3px;
   min-height: 52px;
-  margin: 0 20px max(clamp(44px, 7svh, 62px), env(safe-area-inset-bottom));
+  margin: 0 20px var(--explore-reserve);
   padding: 5px 14px 6px;
   border: 0;
   background: transparent;
@@ -134,22 +154,29 @@
   font-size: 14px;
   font-weight: 550;
   line-height: 1.5;
-  text-shadow: 0 1px 3px #09283b, 0 1px 6px #09283b;
 }
-.intro-explore svg { filter: drop-shadow(0 1px 2px #09283b); }
+:root[data-theme='light'] .intro-explore { color: var(--ink); }
 .intro-explore:hover span { text-decoration: underline; text-underline-offset: .28em; }
 .intro-explore:focus-visible {
   outline-color: #fffaf2;
-  box-shadow: 0 0 0 3px #123344;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #07141d;
 }
 .intro-chevron { display: none; }
 @media (max-width: 600px), (pointer: coarse) {
   .intro-mouse { display: none; }
   .intro-chevron { display: block; }
 }
+@media (max-width: 600px), (max-width: 850px) and (orientation: portrait) {
+  /* The portrait crop puts its quieter sky farther above the horizon. */
+  .intro-stage { --intro-sky-lift: clamp(0px, calc(32svh - 120px), 140px); }
+  .intro-greeting { translate: 0 calc(-1 * var(--intro-sky-lift)); }
+  /* Ease the role below the glint as the portrait crop narrows. */
+  .intro-role { translate: 0 clamp(-30px, calc(-8px - (100vw - 420px) * .4), -8px); }
+}
 @media (max-width: 600px) {
   .intro-stage { padding-block: 20px clamp(56px, 13svh, 108px); }
-  .intro-greeting { font-size: clamp(18px, 4.7vw, 24px); }
+  .intro-greeting { font-size: clamp(18px, 4.7vw, 24px); translate: -8px calc(-14px - var(--intro-sky-lift)); }
   .intro-role { letter-spacing: .25em; }
 }
 @media (prefers-reduced-motion: reduce) {

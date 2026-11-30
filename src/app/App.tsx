@@ -139,7 +139,7 @@ export default function App() {
     <Header copy={copy} lang={lang} theme={theme} setLang={setLang} setTheme={setTheme} route={route} scrollTo={scrollToSection} />
     <AnimatePresence mode="wait" initial={false}>
       <motion.div key={route} className="page-transition" initial={reduce ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduce ? undefined : { opacity: 0, y: -6 }} transition={{ duration: reduce ? 0 : .22, ease: [.2, .75, .25, 1] }}>
-        <RouteErrorBoundary key={route} language={lang}><Suspense fallback={<main className="container route-loading" role="status" aria-live="polite">{lang === 'vi' ? 'Đang mở nội dung…' : 'Opening content…'}</main>}>{page}<RouteFocus onReady={pageReady} /></Suspense></RouteErrorBoundary>
+        <RouteErrorBoundary key={route} language={lang} onReady={pageReady}><Suspense fallback={<main className="container route-loading" role="status" aria-live="polite">{lang === 'vi' ? 'Đang mở nội dung…' : 'Opening content…'}</main>}>{page}<RouteFocus onReady={pageReady} /></Suspense></RouteErrorBoundary>
       </motion.div>
     </AnimatePresence>
     </div>

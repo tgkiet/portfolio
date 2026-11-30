@@ -1,4 +1,4 @@
-/** Hash routing supports GitHub Pages without a rewrite server. */
+/** Hash routes keep navigation on the static entry document. */
 export function getRoute(): string {
   try {
     const hash = decodeURIComponent(window.location.hash);
