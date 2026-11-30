@@ -36,6 +36,9 @@
   border-radius: var(--radius-panel);
   margin-top: 25px;
 }
+:root[data-theme='dark'] .project-showcase {
+  background: var(--panel);
+}
 .showcase-link {
   display: grid;
   grid-template-columns: 7fr 5fr;

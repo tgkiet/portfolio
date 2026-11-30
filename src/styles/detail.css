@@ -27,7 +27,7 @@
 }
 .case-header p {
   font-size: clamp(15px,1.5vw,18px);
-  color: var(--muted);
+  color: var(--secondary, var(--muted));
   line-height: 1.85;
   max-width: 740px;
 }
@@ -111,7 +111,7 @@
   flex-direction: column;
   text-align: left;
   gap: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line, var(--line));
   color: var(--ink);
   background: var(--panel);
   padding: 20px 18px;

@@ -79,7 +79,8 @@ nav: { work: 'Work', experience: 'Experience', research: 'Research', notes: 'Not
     contact: { tag: 'CONTACT', line1: 'Have a question about my work?', line2: "I'd be happy to talk.", email: 'Email', back: 'Back to top' },
     detail: { back: 'Back to portfolio', overview: 'Overview', problem: 'The problem', architecture: 'Architecture', quality: 'Data quality', delivery: 'Delivery', decisions: 'Engineering decisions', scope: 'Scope and limitations', repository: 'View source repository', related: 'Related project', stages: 'Explore the architecture', selected: 'Stage', work: 'What I worked on', stack: 'Tools and technologies', tradeoffs: 'Choices and trade-offs', onPage: 'In this case study', workBack: 'Back to selected work', experienceBack: 'Back to experience', qualityTitle: 'Checks before charts', tikiProblemTitle: 'A slow browser changes the workload', tikiArchitectureTitle: 'From catalog to storage', tikiDecisionsTitle: 'Make retrying safer' },
     notes: { tag: 'ENGINEERING NOTES', title: 'Notes from making things work.', intro: 'Technical stories from projects. Kept separate from the homepage.', read: 'Read note', back: 'All notes' },
-    intro: { label: 'A LITTLE INTRODUCTION', lines: ["Hi, how are you?", "I'm Tran Gia Kiet.", "Nice to meet you."], skip: 'Skip intro' }
+    notFound: 'This page could not be found.',
+    intro: { label: 'Welcome', lines: ["Hi, how are you?", "I'm Tran Gia Kiet.", "Nice to meet you."], name: 'Trần Gia Kiệt', role: 'Data Engineer', explore: 'Scroll to explore' }
   },
   vi: {    
 nav: { work: 'Dự án', experience: 'Kinh nghiệm', research: 'Nghiên cứu', notes: 'Ghi chú', about: 'Giới thiệu', resume: 'CV', home: 'Trang chủ', menu: 'Menu', primary: 'Điều hướng chính', mobile: 'Điều hướng di động', openMenu: 'Mở menu', closeMenu: 'Đóng menu', language: 'Switch language to English', light: 'Dùng giao diện sáng', dark: 'Dùng giao diện tối', skip: 'Đến nội dung chính' },
@@ -161,7 +162,8 @@ nav: { work: 'Dự án', experience: 'Kinh nghiệm', research: 'Nghiên cứu',
     contact: { tag: 'LIÊN HỆ', line1: 'Bạn muốn tìm hiểu thêm về công việc của mình?', line2: 'Mình rất vui được trao đổi.', email: 'Email', back: 'Về đầu trang' },
     detail: { back: 'Quay lại portfolio', overview: 'Tổng quan', problem: 'Bài toán', architecture: 'Kiến trúc', quality: 'Chất lượng dữ liệu', delivery: 'Sử dụng kết quả', decisions: 'Quyết định kỹ thuật', scope: 'Phạm vi và giới hạn', repository: 'Xem mã nguồn dự án', related: 'Dự án liên quan', stages: 'Khám phá kiến trúc', selected: 'Giai đoạn', work: 'Phần việc của mình', stack: 'Công cụ và công nghệ', tradeoffs: 'Lựa chọn và đánh đổi', onPage: 'Trong case study này', workBack: 'Về dự án tiêu biểu', experienceBack: 'Về phần kinh nghiệm', qualityTitle: 'Kiểm tra trước khi hiển thị', tikiProblemTitle: 'Selenium chạy lâu thay đổi cách xử lý', tikiArchitectureTitle: 'Từ danh mục đến lưu trữ', tikiDecisionsTitle: 'Để xử lý lại an toàn hơn' },
     notes: { tag: 'GHI CHÉP KỸ THUẬT', title: 'Ghi chép từ quá trình làm việc.', intro: 'Những câu chuyện kỹ thuật từ dự án, được tách riêng khỏi trang chủ.', read: 'Đọc bài', back: 'Tất cả ghi chú' },
-    intro: { label: 'MỘT LỜI CHÀO NHỎ', lines: ['Xin chào, bạn khỏe không?', 'Mình là Trần Gia Kiệt.', 'Rất vui được gặp bạn.'], skip: 'Bỏ qua' }
+    notFound: 'Không tìm thấy trang này.',
+    intro: { label: 'Lời chào', lines: ['Xin chào, bạn khỏe không?', 'Mình là Trần Gia Kiệt.', 'Rất vui được gặp bạn.'], name: 'Trần Gia Kiệt', role: 'Data Engineer', explore: 'Cuộn để khám phá' }
   }
 };
 

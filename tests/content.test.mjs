@@ -8,9 +8,25 @@ import { notes } from '../src/content/notes.ts';
 import { toolGroups } from '../src/content/toolkit.ts';
 import { research } from '../src/content/research.ts';
 
-test('Introduction keeps three personal greeting lines without the removed closing slogan', () => {
+test('Coastal Cover has the approved Unicode identity and localized exploration control', () => {
+  for (const lang of ['en', 'vi']) {
+    assert.equal(ui[lang].intro.name, 'Trần Gia Kiệt');
+    assert.equal(ui[lang].intro.role, 'Data Engineer');
+    assert.equal('skip' in ui[lang].intro, false);
+  }
+  assert.equal(ui.en.intro.explore, 'Scroll to explore');
+  assert.equal(ui.vi.intro.explore, 'Cuộn để khám phá');
+});
+
+test('The opening preserves the original three greetings in both languages', () => {
   assert.deepEqual(ui.en.intro.lines, ['Hi, how are you?', "I'm Tran Gia Kiet.", 'Nice to meet you.']);
   assert.deepEqual(ui.vi.intro.lines, ['Xin chào, bạn khỏe không?', 'Mình là Trần Gia Kiệt.', 'Rất vui được gặp bạn.']);
+});
+
+test('The missing-page explanation is distinct from its Home action in EN and VI', () => {
+  assert.equal(ui.en.notFound, 'This page could not be found.');
+  assert.equal(ui.vi.notFound, 'Không tìm thấy trang này.');
+  for (const lang of ['en', 'vi']) assert.notEqual(ui[lang].notFound, ui[lang].nav.home);
 });
 
 test('Homepage social metadata points to the supplied 1200 by 630 PNG', () => {
@@ -23,6 +39,10 @@ test('Homepage social metadata points to the supplied 1200 by 630 PNG', () => {
     assert.match(html, new RegExp(`(?:property|name)="${tag}" content="https://trangiakiet.pages.dev/social-preview.png"`));
   }
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  const ogAlt = html.match(/property="og:image:alt" content="([^"]+)"/)?.[1];
+  const twitterAlt = html.match(/name="twitter:image:alt" content="([^"]+)"/)?.[1];
+  assert.match(ogAlt ?? '', /sunrise artwork inspired by Ly Son/);
+  assert.equal(ogAlt, twitterAlt);
 });
 
 function shapeOf(value) {

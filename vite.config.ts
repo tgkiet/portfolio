@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// Hash navigation and relative assets work on GitHub Pages under any repo path.
+// Relative assets retain static subpath support alongside hash navigation.
 export default defineConfig({
   base: './',
   plugins: [react()],

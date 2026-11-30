@@ -14,15 +14,15 @@
 .logo {
   border: 0;
   background: none;
-  color: var(--ink);
-  font-weight: 850;
-  letter-spacing: -.09em;
-  font-size: 26px;
   min-height: 44px;
   padding: 0;
+  display: inline-flex;
+  align-items: center;
 }
-.logo span {
-  color: var(--accent);
+.logo img,.intro-brand img {
+  display: block;
+  width: clamp(112px, 12vw, 156px);
+  height: auto;
 }
 .main-navigation {
   display: flex;
@@ -72,7 +72,7 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line, var(--line));
   background: none;
   color: var(--ink);
   border-radius: var(--radius-control);
@@ -94,7 +94,7 @@
   min-height: 44px;
   padding: 0 11px;
   font-size: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line, var(--line));
   border-radius: var(--radius-control);
 }
 .resume-tool:hover {
@@ -126,8 +126,12 @@
   text-align: left;
 }
 
-.main-navigation [aria-current],.mobile-navigation [aria-current] { color: var(--accent); }
-.main-navigation [aria-current]:after { right: 0; }
+.main-navigation [aria-current],.mobile-navigation [aria-current] { color: var(--seafoam, var(--accent)); }
+.main-navigation [aria-current]:after { right: 0; background: var(--seafoam, var(--accent)); }
 @media (min-width:851px) {
   .mobile-navigation { display: none; }
+}
+@media (max-width:365px) {
+  .header-inner { gap: 8px; }
+  .header-tools { gap: 6px; }
 }

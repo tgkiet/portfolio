@@ -1,4 +1,4 @@
-/** Hash routing supports GitHub Pages without a rewrite server. */
+/** Hash routes keep navigation on the static entry document. */
 export function getRoute(): string {
   try {
     const hash = decodeURIComponent(window.location.hash);
@@ -13,6 +13,20 @@ export function getPreference(key: string, fallback: string, session = false): s
 export function savePreference(key: string, value: string, session = false): void {
   try { (session ? sessionStorage : localStorage).setItem(key, value); }
   catch { /* Storage may be disabled. The current session still works. */ }
+}
+
+/** Explicit destinations and per-entry history take precedence over session defaults. */
+export function homeEntryPolicy(hasSection: boolean, restoredY: number | undefined, seen: boolean) {
+  if (hasSection) return 'section';
+  if (restoredY !== undefined && Number.isFinite(restoredY) && restoredY >= 0) return 'restore';
+  return seen ? 'homepage' : 'cover';
+}
+
+export function focusHomepage(reducedMotion: boolean) {
+  const heading = document.querySelector<HTMLElement>('main h1');
+  heading?.setAttribute('tabindex', '-1');
+  heading?.focus({ preventScroll: true });
+  document.querySelector('.site-header')?.scrollIntoView({ behavior: reducedMotion ? 'instant' : 'smooth', block: 'start' });
 }
 
 /** Focus the heading for keyboard users while scrolling the containing section. */

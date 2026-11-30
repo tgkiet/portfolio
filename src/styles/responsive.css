@@ -190,9 +190,6 @@
     grid-template-columns: 36px 1fr;
     gap: 8px;
   }
-  .intro-inner h1 {
-    font-size: clamp(32px,7vw,47px);
-  }
   .footer-foot {
     align-items: flex-start;
   }
