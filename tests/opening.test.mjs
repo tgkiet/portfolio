@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { typeGreeting } from '../src/components/layout/opening.ts';
+import { ui } from '../src/content/ui.ts';
 
 test('The opening types complete graphemes in order and reveals after the hold', t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
@@ -38,14 +39,14 @@ test('Interrupting the greeting or the completed hold cancels further work', t =
   }
 });
 
-for (const [language, lines, interval] of [
-  ['English', ['Hi, how are you?', "I'm Tran Gia Kiet.", 'Nice to meet you.'], 51],
-  ['Vietnamese', ['Xin chào, bạn khỏe không?', 'Mình là Trần Gia Kiệt.', 'Rất vui được gặp bạn.'], 38],
+for (const [language, locale, interval] of [
+  ['English', 'en', 50],
+  ['Vietnamese', 'vi', 33],
 ]) {
-  test(`${language}: the greeting keeps its revised per-grapheme cadence`, t => {
+  test(`${language}: the current greeting uses the expected per-grapheme cadence`, t => {
     t.mock.timers.enable({ apis: ['setTimeout'] });
     const frames = [];
-    const stop = typeGreeting(lines, (line, text) => frames.push(text), () => {});
+    const stop = typeGreeting(ui[locale].intro.lines, (line, text) => frames.push(text), () => {});
     t.mock.timers.tick(180);
     assert.equal(frames.length, 1);
     t.mock.timers.tick(interval - 1);

@@ -18,9 +18,9 @@ test('Coastal Cover has the approved Unicode identity and localized exploration 
   assert.equal(ui.vi.intro.explore, 'Cuộn để khám phá');
 });
 
-test('The opening preserves the original three greetings in both languages', () => {
-  assert.deepEqual(ui.en.intro.lines, ['Hi, how are you?', "I'm Tran Gia Kiet.", 'Nice to meet you.']);
-  assert.deepEqual(ui.vi.intro.lines, ['Xin chào, bạn khỏe không?', 'Mình là Trần Gia Kiệt.', 'Rất vui được gặp bạn.']);
+test('The opening uses the approved three-line greeting in both languages', () => {
+  assert.deepEqual(ui.en.intro.lines, ['Hi, how’s it going?', 'I’m Tran Gia Kiet', 'Glad you’re here.']);
+  assert.deepEqual(ui.vi.intro.lines, ['Lâu rồi không gặp, bạn khỏe hong?', 'Mình là Trần Gia Kiệt', 'Rất vui được gặp lại bạn.']);
 });
 
 test('The missing-page explanation is distinct from its Home action in EN and VI', () => {

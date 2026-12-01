@@ -179,6 +179,13 @@
   .intro-greeting { font-size: clamp(18px, 4.7vw, 24px); translate: -8px calc(-14px - var(--intro-sky-lift)); }
   .intro-role { letter-spacing: .25em; }
 }
+@media (max-width: 390px) {
+  .intro-greeting {
+    /* Reclaim the 80%-width stage's side space while keeping small gutters. */
+    width: calc(125% - 12px);
+    translate: 0 calc(-14px - var(--intro-sky-lift));
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .intro-cover .intro-greeting,.intro-cover .intro-picture-soft { display: none; }
   .intro-cover[data-opening] .intro-name,.intro-cover[data-opening] .intro-role {
