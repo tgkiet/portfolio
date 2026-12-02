@@ -1,11 +1,53 @@
-import type { Copy } from '../../content';
 import { ArrowUpRight } from 'lucide-react';
 import { Eyebrow, ExternalLink, Reveal } from '../../components/ui/Primitives';
 import { research, ui } from '../../content';
+import type { Copy } from '../../content';
 
-export function Research({ copy }: { copy: Copy;}) {
+const publications = research.filter(record => !record.award);
+const honors = research.filter(record => record.award);
+
+function EvidenceLink({ record, label }: { record: typeof research[number]; label: string }) {
+  return <ExternalLink to={record.url} className="research-evidence">
+    {label}<span className="sr-only" lang="en"> · {record.title}</span>
+    <ArrowUpRight size={15} aria-hidden="true" />
+  </ExternalLink>;
+}
+
+export function Research({ copy }: { copy: Copy }) {
   const t = copy.research;
-  return <section className="section" id="research"><div className="container split"><Reveal className="section-heading"><Eyebrow>{t.tag}</Eyebrow><h2>{t.title}</h2><p>{t.intro}</p></Reveal>
-    <div className="research-list">{research.map((r, i) => <Reveal as="article" key={r.id} className="research-item" delay={i * .04}><div className="research-date"><span>{r.year}</span><span>{r.venue}</span></div><div className="research-body"><h3>{'award' in r && r.award && <span className="award-label">{r.award[copy === ui.vi ? 'vi' : 'en']} </span>}{r.title}</h3><p>{r.subtitle}</p><ExternalLink to={r.url}>{'award' in r && r.award ? t.award : t.read}<ArrowUpRight size={15} /></ExternalLink></div></Reveal>)}</div>
-  </div></section>;
+  const lang = copy === ui.vi ? 'vi' : 'en';
+
+  return <section className="section research-section" id="research">
+    <div className="container">
+      <Reveal className="section-heading">
+        <Eyebrow>{t.tag}</Eyebrow>
+        <h2>{t.title}</h2>
+      </Reveal>
+      <div className="research-content">
+        <Reveal>
+          <h3>{t.publications}</h3>
+          <ol className="publication-list" role="list">
+            {publications.map(record => <li key={record.id} className="publication-row">
+              <div>
+                <p className="research-date">{record.venue} · {record.date[lang]}</p>
+                <h4 lang="en">{record.title}</h4>
+                <p className="research-meta" lang="en">{record.subtitle}</p>
+              </div>
+              <EvidenceLink record={record} label={t.read} />
+            </li>)}
+          </ol>
+        </Reveal>
+        <Reveal>
+          <h3>{t.honors}</h3>
+          {honors.map(record => <article className="honor-panel" key={record.id}>
+            <p className="research-date">{record.venue} · {record.date[lang]}</p>
+            <p className="award-label">{record.award?.[lang]}</p>
+            <h4 lang="en">{record.title}</h4>
+            <p className="research-meta" lang="en">{record.subtitle}</p>
+            <EvidenceLink record={record} label={t.award} />
+          </article>)}
+        </Reveal>
+      </div>
+    </div>
+  </section>;
 }

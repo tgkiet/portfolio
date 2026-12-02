@@ -11,7 +11,7 @@ Paths below are relative to the repository root.
 | Foundry copy/fixture/behavior | `src/content/ui.ts` (`foundry`), `src/content/foundry.ts`, `src/features/home/foundryModel.ts`, `src/features/home/Foundry.tsx` |
 | Project details | `src/content/projects.ts`: Weather `stages`, `quality`, `serving`, `decisions`, `limitations`, `stats`; Tiki `steps`, `decisions`, `limitations` |
 | Experience Home/details/figures | `src/content/experience.ts`: `jobs`, `employers`, period/type/location, localized `summary`, optional `overview`, `points`, `note`, `diagram`; Home/details reuse these records |
-| Research/Honors | `src/content/research.ts`: stable `id`, year/date, original title, subtitle, evidence URL, localized award |
+| Research/Honors | `src/content/research.ts`: stable `id`, year, localized date, original title, subtitle, evidence URL, localized award |
 | Tools | `src/content/toolkit.ts` and `src/content/ui.ts` (`about.groups`): four ordered groups and localized context |
 | Notes | `src/content/notes.ts`: localized category/title/summary/parts under `kafka`, `quality`, `time` |
 | Theme/global style | `src/styles/tokens.css`, `src/styles/base.css`; follow [Design System](DESIGN_SYSTEM.md) |
@@ -28,7 +28,7 @@ Paths below are relative to the repository root.
 - Home role summaries come from `jobs[id][lang].summary`; details prefer `overview` if present. Maintain the prescribed distinction for Bosch rather than copying divergent prose into Home JSX.
 - Keep `employers` grouping and role IDs consistent with `jobs`; do not duplicate SGOD or infer its overall tenure from the selective CV's Data Engineer-only line. Role badges remain separate from titles.
 - Weather's four stages and three stat slots must remain meaningful. Add approved detail inside existing slots without losing joins, time keys, source provenance, historical/freshness limits or the snapshot caveat. Keep Tiki replay/commit trade-offs and all three role pages.
-- Research needs four unique IDs; the renderer keys by `id`, not venue, because STAIS occurs twice. Preserve chronological order, original titles and source evidence. Add/change an entry only with owner-confirmed evidence and corresponding checks.
+- Research needs four unique IDs because STAIS occurs twice. Keep publications in reverse chronological order and preserve original titles and source evidence. Records with a localized `award` appear under Honors. Add or change records only with owner-confirmed evidence and corresponding checks.
 - Foundry fixture changes require matching EN/VI feedback and model tests. Do not conflate synthetic totals with real project metrics.
 - A Notes key automatically feeds the index and `#/notes/<key>` route via content-ID guards. There are currently three articles; the validator checks each article's sections but does not enforce that article count. An authorized addition needs EN/VI regression review and an update to the validator's fixed success message. Adding a project is not data-only: its renderer and route guard must support the new case.
 
@@ -41,7 +41,7 @@ For an approved replacement, validate the actual PDF (text, page rendering and e
 ## Coastal artwork and branding
 
 1. Keep the approved master, responsive variants, provenance and inventory in the Git-ignored `.design-input/coastal-design-kit/`. Keep a recoverable copy of unique sources before replacing a kit.
-2. Decode and hash each approved WebP, then copy the five `hero-desktop-*.webp` and `hero-mobile-*.webp` variants byte for byte into `public/assets/coastal/background/`. Preserve filenames and the 800/1200/1672 desktop and 720/941 mobile source widths. Document portrait crop and resampling in the kit inventory. The welcome blur reuses the responsive image via CSS.
+2. Decode and hash each approved WebP, then copy the five `hero-desktop-*.webp` and `hero-mobile-*.webp` variants byte for byte into `public/assets/coastal/background/`. Preserve filenames and the 800/1200/1672 desktop and 720/941 mobile source widths. Document portrait crop and resampling in the kit inventory. The animated welcome uses small derivatives of those crops. Their source, blur radius, dimensions and hashes are recorded in the [runtime asset inventory](THIRD_PARTY.md#coastal-welcome-derivatives).
 3. If the social preview uses the old scene, update the kit's `social-preview/index.html` with the approved master. Export at 1200×630 using the kit README. Review both full size and thumbnail size before replacing `public/social-preview.png`. Keep the shared OG/Twitter URL and dimensions in `index.html`, and describe the new artwork accurately in both alt fields.
 4. Keep the approved logo, name lettering, orbit and favicon byte-identical unless a branding change is separately authorized. The editable composition references those SVGs directly. `docs/assets/social-preview.svg` remains the historical Foundry preview source.
 5. Compare source and destination hashes, run the full checks, and inspect the welcome, reveal, settled Cover and boundary in both themes at mobile and desktop widths. Sample the composited image behind letters at bright placements. Adjust the feathered scene treatment in `src/styles/intro.css` as needed and keep the letterforms clean. Vite copies tracked runtime exports.

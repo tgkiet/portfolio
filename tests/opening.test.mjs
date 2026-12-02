@@ -1,7 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { typeGreeting } from '../src/components/layout/opening.ts';
 import { ui } from '../src/content/ui.ts';
+
+test('Both approved crops have lightweight WebP exports for the welcome layer', () => {
+  for (const orientation of ['desktop', 'mobile']) {
+    const file = new URL(`../public/assets/coastal/background/hero-soft-${orientation}.webp`, import.meta.url);
+    const image = readFileSync(file);
+    assert.equal(image.toString('ascii', 0, 4), 'RIFF');
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.ok(image.length < 4 * 1024, `${orientation} welcome image must stay under 4 KiB`);
+  }
+});
 
 test('The opening types complete graphemes in order and reveals after the hold', t => {
   t.mock.timers.enable({ apis: ['setTimeout'] });

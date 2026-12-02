@@ -27,7 +27,7 @@ Earlier source material included the Data & Analytics Engineer CV/LaTeX, two Wea
 
 ## Research and honors
 
-`src/content/research.ts` is an ordered shared-title list, not two independently translated paper-title sets. Maintain exactly four distinct stable IDs and their full original English titles. EN/VI award labels are localized.
+`src/content/research.ts` is an ordered shared-title list, not two independently translated paper-title sets. Maintain exactly four distinct stable IDs and their full original English titles. Date and award labels are localized in EN/VI.
 
 | ID | Date | Record / evidence |
 | --- | --- | --- |

@@ -57,7 +57,7 @@ test('Weather keeps three stat slots and provenance while adding the historical 
 test('Four distinct research records preserve both STAIS papers and the CV evidence links', () => {
   assert.deepEqual(research.map(r => r.id), ['stais-2026', 'stais-2025', 'aiking-2025', 'huit-2024']);
   assert.equal(new Set(research.map(r => r.id)).size, 4);
-  assert.deepEqual(research.map(r => r.date), ['October 2026', 'September 2025', 'July 2025', 'August 2024']);
+  assert.deepEqual(research.map(r => r.date.en), ['October 2026', 'September 2025', 'July 2025', 'August 2024']);
   assert.equal(research[0].title, 'EG-cDAGAN: Epsilon-Greedy Difficulty-Aware Curriculum Learning for Conditional Image Generation');
   assert.match(research[0].subtitle, /Proceedings p\. 57/);
   assert.equal(research[0].url, 'https://drive.google.com/file/d/1UK7NdSjTFGZviwvW9CSVm-Tg2hyG3L2G/view');
@@ -66,6 +66,10 @@ test('Four distinct research records preserve both STAIS papers and the CV evide
   assert.equal(research[3].url, 'https://drive.google.com/file/d/12CBoaIlmaeWJiF1ZY4lmaEVhLI_7jrzn/view');
   assert.deepEqual(research[3].award, { en: 'Third Prize', vi: 'Giải Ba' });
   assert.equal('award' in research[0], false);
+});
+
+test('Vietnamese research dates retain the exact publication and award months', () => {
+  assert.deepEqual(research.map(r => r.date.vi), ['Tháng 10/2026', 'Tháng 9/2025', 'Tháng 7/2025', 'Tháng 8/2024']);
 });
 
 test('Four skills groups retain backend tools while including the approved CV tool coverage', () => {

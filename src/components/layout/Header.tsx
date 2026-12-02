@@ -20,7 +20,7 @@ export function Header({ copy, lang, theme, setLang, setTheme, route, scrollTo }
     return () => window.removeEventListener('keydown', closeOnEscape);
   }, [menuOpen]);
   const activeSection = route.startsWith('/projects/') ? 'work' : route.startsWith('/experience/') ? 'experience' : null;
-  const links = [['work', copy.nav.work], ['experience', copy.nav.experience], ['research', copy.nav.research], ['about', copy.nav.about]] as const;
+  const links = [['experience', copy.nav.experience], ['work', copy.nav.work], ['research', copy.nav.research], ['about', copy.nav.about]] as const;
   function section(name: HomeSection) { scrollTo(name); setMenuOpen(false) ;}
   return <header className="site-header"><div className="container header-inner">
     <button className="logo" onClick={() => section('top')} aria-label={copy.nav.home}><img src={`${import.meta.env.BASE_URL}assets/coastal/branding/logo-horizontal-${theme}.svg`} width="913" height="147" alt="gkinocean" /></button>

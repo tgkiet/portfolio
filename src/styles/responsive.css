@@ -34,11 +34,11 @@
   .hero-copy>p {
     max-width: 660px;
   }
-  .split,.work-intro,.about-intro,.about-content {
+  .work-intro {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .section-heading p,.work-intro p,.about-intro p {
+  .section-heading p,.work-intro p {
     max-width: 690px;
   }
   .project-showcase .showcase-link,.project-showcase.reversed .showcase-link {
@@ -56,18 +56,6 @@
   }
   .work-art {
     min-height: 310px;
-  }
-  .about-content {
-    gap: 45px;
-  }
-  .tool-grid {
-    gap: 0 24px;
-  }
-  .education-panel {
-    max-width: 690px;
-  }
-  .research-item {
-    grid-template-columns: 86px 1fr;
   }
 }
 @media (max-width:620px) {
@@ -90,7 +78,7 @@
   .section {
     padding-block: 75px;
   }
-  .section-heading h2,.work-intro h2,.about-intro h2 {
+  .section-heading h2,.work-intro h2 {
     font-size: clamp(33px,8vw,44px);
   }
   .project-showcase .showcase-link,.project-showcase.reversed .showcase-link {
@@ -110,18 +98,6 @@
   .showcase-description h3 {
     font-size: clamp(24px,6.8vw,28px);
     margin: 13px 0;
-  }
-  .research-item {
-    grid-template-columns: 1fr;
-    gap: 5px;
-    padding: 20px 0;
-  }
-  .research-date {
-    flex-direction: row;
-    gap: 12px;
-  }
-  .tool-grid {
-    grid-template-columns: 1fr;
   }
   .case-header h1 {
     font-size: clamp(36px,9vw,52px);

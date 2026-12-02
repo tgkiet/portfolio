@@ -5,6 +5,7 @@ import { typeGreeting } from './opening';
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/coastal/${path}`;
 const motionQuery = '(prefers-reduced-motion: reduce)';
+const portraitArtwork = '(max-width: 600px), (max-width: 850px) and (orientation: portrait)';
 const revealDuration = 1000;
 
 type Phase = 'welcome' | 'reveal' | 'settled';
@@ -17,10 +18,37 @@ type Props = {
   onExplore: () => void;
 };
 
-function Artwork({ soft = false, eager }: { soft?: boolean; eager: boolean }) {
-  return <picture className={soft ? 'intro-picture intro-picture-soft' : 'intro-picture'} aria-hidden="true">
-    <source media="(max-width: 600px), (max-width: 850px) and (orientation: portrait)" srcSet={`${asset('background/hero-mobile-720.webp')} 720w, ${asset('background/hero-mobile-941.webp')} 941w`} sizes="100vw" />
-    <img src={asset('background/hero-desktop-1672.webp')} srcSet={`${asset('background/hero-desktop-800.webp')} 800w, ${asset('background/hero-desktop-1200.webp')} 1200w, ${asset('background/hero-desktop-1672.webp')} 1672w`} sizes="(max-aspect-ratio: 1672/941) 178svh, 100vw" alt="" width="1672" height="941" fetchPriority={eager ? 'high' : 'auto'} onError={event => { event.currentTarget.hidden = true; }} />
+function Artwork({ eager, onReady }: { eager: boolean; onReady: (ready: boolean) => void }) {
+  return <picture className="intro-picture" aria-hidden="true">
+    <source media={portraitArtwork} srcSet={`${asset('background/hero-mobile-720.webp')} 720w, ${asset('background/hero-mobile-941.webp')} 941w`} sizes="100vw" />
+    <img
+      src={asset('background/hero-desktop-1672.webp')}
+      srcSet={`${asset('background/hero-desktop-800.webp')} 800w, ${asset('background/hero-desktop-1200.webp')} 1200w, ${asset('background/hero-desktop-1672.webp')} 1672w`}
+      sizes="(max-aspect-ratio: 1672/941) 178svh, 100vw"
+      alt=""
+      width="1672"
+      height="941"
+      fetchPriority={eager ? 'high' : 'auto'}
+      onLoad={() => onReady(true)}
+      onError={() => onReady(false)}
+    />
+  </picture>;
+}
+
+function SoftArtwork({ onFaded }: { onFaded: () => void }) {
+  return <picture className="intro-picture intro-picture-soft" aria-hidden="true" onTransitionEnd={event => {
+    if (event.target === event.currentTarget && event.propertyName === 'opacity') onFaded();
+  }}>
+    <source media={portraitArtwork} srcSet={asset('background/hero-soft-mobile.webp')} />
+    <img
+      src={asset('background/hero-soft-desktop.webp')}
+      alt=""
+      width="360"
+      height="203"
+      fetchPriority="high"
+      onLoad={event => { event.currentTarget.dataset.ready = ''; }}
+      onError={event => { delete event.currentTarget.dataset.ready; }}
+    />
   </picture>;
 }
 
@@ -52,7 +80,9 @@ export function Intro({ copy, eagerArtwork, playOpening, enteredHomepage, onOpen
   const cover = useRef<HTMLElement>(null);
   const [loadArtwork, setLoadArtwork] = useState(eagerArtwork);
   const [letteringFailed, setLetteringFailed] = useState(false);
-  const [step, setStep] = useState<Phase>(() => playOpening && !window.matchMedia(motionQuery).matches ? 'welcome' : 'settled');
+  const [showSoftArtwork, setShowSoftArtwork] = useState(() => playOpening && !window.matchMedia(motionQuery).matches);
+  const [step, setStep] = useState<Phase>(showSoftArtwork ? 'welcome' : 'settled');
+  const [sharpReady, setSharpReady] = useState(false);
   const [greeting] = useState(() => copy.intro.lines);
   const phase = enteredHomepage ? 'settled' : step;
   const reveal = useCallback(() => setStep('reveal'), []);
@@ -62,13 +92,17 @@ export function Intro({ copy, eagerArtwork, playOpening, enteredHomepage, onOpen
   }, [playOpening, onOpeningConsumed]);
 
   useEffect(() => {
-    if (phase === 'settled') return;
     const preference = window.matchMedia(motionQuery);
-    const settleIfReduced = () => { if (preference.matches) setStep('settled'); };
+    const settleIfReduced = () => {
+      if (preference.matches) {
+        setShowSoftArtwork(false);
+        setStep('settled');
+      }
+    };
     settleIfReduced();
     preference.addEventListener('change', settleIfReduced);
     return () => preference.removeEventListener('change', settleIfReduced);
-  }, [phase]);
+  }, []);
 
   useEffect(() => {
     if (phase !== 'reveal') return;
@@ -88,9 +122,11 @@ export function Intro({ copy, eagerArtwork, playOpening, enteredHomepage, onOpen
     return () => observer.disconnect();
   }, [loadArtwork]);
 
-  return <section ref={cover} className="intro-cover" aria-label={copy.intro.label} data-opening={phase}>
-    {loadArtwork && <Artwork eager={eagerArtwork} />}
-    {loadArtwork && phase !== 'settled' && <Artwork soft eager={eagerArtwork} />}
+  return <section ref={cover} className="intro-cover" aria-label={copy.intro.label} data-opening={phase} data-sharp-ready={sharpReady ? '' : undefined}>
+    {loadArtwork && showSoftArtwork && <SoftArtwork onFaded={() => {
+      if (sharpReady) setShowSoftArtwork(false);
+    }} />}
+    {loadArtwork && <Artwork eager={eagerArtwork && !showSoftArtwork} onReady={setSharpReady} />}
     <div className="intro-brand container header-inner">
       <img src={asset('branding/logo-horizontal-dark.svg')} alt="gkinocean" width="913" height="147" />
     </div>

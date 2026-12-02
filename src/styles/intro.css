@@ -16,19 +16,28 @@
   height: 100%;
 }
 .intro-picture { z-index: -3; }
-.intro-picture img { object-fit: cover; object-position: center; }
+.intro-picture img {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+}
+.intro-picture-soft img[data-ready],
+.intro-cover[data-sharp-ready] .intro-picture:not(.intro-picture-soft) img { opacity: 1; }
+.intro-cover[data-opening='settled'] .intro-picture:not(.intro-picture-soft) img {
+  transition: opacity .24s var(--intro-reveal-ease);
+}
 .intro-picture-soft {
   z-index: -2;
   overflow: clip;
   background: #103e55;
+  transition: opacity 1s var(--intro-reveal-ease);
 }
 .intro-picture-soft img {
-  /* Overscan only the soft layer to keep the blur opaque at the edges. */
+  /* Match the approved soft layer's crop. */
   inset: -18px;
   width: calc(100% + 36px);
   max-width: none;
   height: calc(100% + 36px);
-  filter: blur(10px);
 }
 .intro-picture::after,.intro-cover::after {
   content: '';
@@ -114,6 +123,12 @@
   text-align: start;
 }
 .intro-greeting-line { display: grid; }
+.intro-greeting-line:lang(vi) {
+  /* Center the reserved full line so each typed prefix starts in place. */
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
 .intro-greeting-line > span { grid-area: 1 / 1; }
 .intro-greeting-space { visibility: hidden; }
 .intro-caret {
@@ -128,7 +143,7 @@
 .intro-cover[data-opening='welcome'] .intro-name,
 .intro-cover[data-opening='welcome'] .intro-role { opacity: 0; }
 .intro-cover[data-opening='reveal'] .intro-greeting { animation: intro-fade-out .4s ease-out both; }
-.intro-cover[data-opening='reveal'] .intro-picture-soft { animation: intro-fade-out 1s var(--intro-reveal-ease) both; }
+.intro-cover[data-sharp-ready]:not([data-opening='welcome']) .intro-picture-soft { opacity: 0; }
 /* Keep the identity hidden until the 400ms greeting fade finishes. */
 .intro-cover[data-opening='reveal'] .intro-name { animation: intro-name-in .58s .4s var(--intro-reveal-ease) both; }
 .intro-cover[data-opening='reveal'] .intro-role { animation: intro-role-in .46s .53s var(--intro-reveal-ease) both; }
@@ -176,17 +191,19 @@
 }
 @media (max-width: 600px) {
   .intro-stage { padding-block: 20px clamp(56px, 13svh, 108px); }
-  .intro-greeting { font-size: clamp(18px, 4.7vw, 24px); translate: -8px calc(-14px - var(--intro-sky-lift)); }
+  .intro-greeting { font-size: clamp(18px, 4.7vw, 24px); translate: var(--intro-greeting-x, -8px) calc(-14px - var(--intro-sky-lift)); }
+  .intro-greeting:lang(vi) { --intro-greeting-x: 0px; }
   .intro-role { letter-spacing: .25em; }
 }
 @media (max-width: 390px) {
   .intro-greeting {
     /* Reclaim the 80%-width stage's side space while keeping small gutters. */
     width: calc(125% - 12px);
-    translate: 0 calc(-14px - var(--intro-sky-lift));
+    --intro-greeting-x: 0px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .intro-cover[data-opening='settled'] .intro-picture:not(.intro-picture-soft) img { transition: none; }
   .intro-cover .intro-greeting,.intro-cover .intro-picture-soft { display: none; }
   .intro-cover[data-opening] .intro-name,.intro-cover[data-opening] .intro-role {
     opacity: 1;

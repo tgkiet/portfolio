@@ -24,7 +24,7 @@ npm run preview -- --host 127.0.0.1
 
 ## Website
 
-- Home: introduction, interactive ELT/ETL Data Foundry, selected work, grouped Experience timeline, Research & Honors, education, four tool groups and Contact.
+- Home: Coastal Cover, Header, Hero with the interactive ELT/ETL Data Foundry, Experience timeline, Selected Work, Research & Honors, About with education and four toolkit groups, then Contact.
 - Two independent project case studies: Vietnam Weather & Air Quality Analytics Platform and the SGOD Tiki collection pipeline.
 - Three role pages: Bosch, SGOD Data Engineer and SGOD Back End Developer. Both SGOD roles share one employer group.
 - Four research/honor entries: STAIS 2026, STAIS 2025, AIKING 2025 and HUIT 2024. Three independent Engineering Notes articles.
